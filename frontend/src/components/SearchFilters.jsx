@@ -65,8 +65,8 @@ export default function SearchFilters({ filters, onChange }) {
 
       {/* Location */}
       <div>
-        <label className="label">Location</label>
-        <input
+        <label htmlFor="f-location" className="label">Location</label>
+        <input id="f-location"
           type="text"
           className="input"
           placeholder="City, country, or remote"
@@ -89,7 +89,7 @@ export default function SearchFilters({ filters, onChange }) {
                 onChange={() => update('job_type', value)}
                 className="accent-brand-600 w-4 h-4"
               />
-              <span className={`text-sm ${localFilters.job_type === value ? 'text-brand-700 font-medium' : 'text-gray-600 group-hover:text-gray-900'}`}>
+              <span className={`text-sm ${localFilters.job_type === value ? 'text-brand-400 font-medium' : 'text-gray-600 group-hover:text-gray-900'}`}>
                 {label}
               </span>
             </label>
@@ -99,8 +99,8 @@ export default function SearchFilters({ filters, onChange }) {
 
       {/* Experience */}
       <div>
-        <label className="label">Experience Level</label>
-        <select
+        <label htmlFor="f-experience-level" className="label">Experience Level</label>
+        <select id="f-experience-level"
           className="input"
           value={localFilters.experience_level || ''}
           onChange={(e) => update('experience_level', e.target.value)}
@@ -122,7 +122,7 @@ export default function SearchFilters({ filters, onChange }) {
               className={`px-3 py-1.5 rounded-lg text-sm font-medium border transition-all ${
                 localFilters.work_mode === value
                   ? 'bg-brand-600 text-white border-brand-600'
-                  : 'bg-white text-gray-600 border-gray-200 hover:border-brand-300'
+                  : 'bg-surface text-gray-600 border-gray-200 hover:border-brand-300'
               }`}
             >
               {label}

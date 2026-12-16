@@ -8,9 +8,9 @@ Why cookies instead of localStorage:
 
 Falls back to Authorization header so the Swagger UI and API clients still work.
 """
-from rest_framework_simplejwt.authentication import JWTAuthentication
-from rest_framework_simplejwt.exceptions import TokenError, InvalidToken
 from django.conf import settings
+from rest_framework_simplejwt.authentication import JWTAuthentication
+from rest_framework_simplejwt.exceptions import InvalidToken, TokenError
 
 
 class CookieJWTAuthentication(JWTAuthentication):
@@ -25,7 +25,7 @@ class CookieJWTAuthentication(JWTAuthentication):
         )
         if access_token:
             try:
-                validated = self.get_validated_token(access_token)
+                validated = self.get_validated_token(access_token.encode())
                 return self.get_user(validated), validated
             except (TokenError, InvalidToken):
                 # Token expired or invalid — fall through to header check

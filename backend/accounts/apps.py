@@ -7,4 +7,4 @@ class AccountsConfig(AppConfig):
     verbose_name = 'Accounts'
 
     def ready(self):
-        import accounts.signals  # noqa: F401 — wire up signal handlers
+        import accounts.signals  # noqa: F401  # pyright: ignore[reportUnusedImport] - registers signal handlers

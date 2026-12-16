@@ -191,7 +191,7 @@ class Command(BaseCommand):
         parser.add_argument('--clear', action='store_true', help='Delete existing seed data first.')
 
     def handle(self, *args, **options):
-        from accounts.models import User, CandidateProfile, RecruiterProfile
+        from accounts.models import CandidateProfile, RecruiterProfile, User
         from applications.models import Application, ApplicationStatusHistory
         from jobs.models import Job
 
@@ -243,7 +243,7 @@ class Command(BaseCommand):
             self.stdout.write('')
 
             # ── Jobs ──────────────────────────────────────────────────────────
-            job_map: dict[str, 'Job'] = {}
+            job_map: dict[str, Job] = {}
             jobs_created = 0
             for job_data in JOBS:
                 recruiter = recruiter_users[job_data.pop('company_idx')]

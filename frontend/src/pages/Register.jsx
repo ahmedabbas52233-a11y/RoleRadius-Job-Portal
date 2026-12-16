@@ -30,11 +30,32 @@ export default function Register() {
 
     setLoading(true)
     try {
-      const user = await register(form)
+      // Only recruiters send a company name
+      const payload = { ...form }
+      if (payload.role !== 'recruiter') delete payload.company_name
+      const user = await register(payload)
       toast.success(`Welcome to RoleRadius, ${user.full_name.split(' ')[0]}! 🎉`)
       navigate(user.role === 'recruiter' ? '/recruiter/dashboard' : '/dashboard')
     } catch (err) {
-      setErrors(err.response?.data || {})
+      const status = err.response?.status
+      const data = err.response?.data
+      // Field-level validation errors (400) arrive as an object keyed by field name
+      if (status === 400 && data && typeof data === 'object') {
+        setErrors(data)
+        // If the error is for a field this form doesn't show, put it in a toast so it isn't lost
+        const shown = ['full_name', 'email', 'password', 'confirm_password', 'non_field_errors', 'detail']
+        if (form.role === 'recruiter') shown.push('company_name')
+        const hidden = Object.keys(data).find(k => !shown.includes(k))
+        if (hidden) {
+          const msg = Array.isArray(data[hidden]) ? data[hidden][0] : String(data[hidden])
+          toast.error(`${hidden.replace('_', ' ')}: ${msg}`)
+        }
+      }
+      // Everything else used to fail silently -- show a real message instead
+      if (!err.response) toast.error('Cannot reach the server. Is the backend running on port 8000?')
+      else if (status === 429) toast.error(data?.detail || 'Too many attempts. Please wait a while and try again.')
+      else if (status >= 500) toast.error('Server error while creating your account. Check the Django terminal for the traceback (often an unapplied migration).')
+      else if (status !== 400 && data?.detail) toast.error(data.detail)
     } finally {
       setLoading(false)
     }
@@ -57,7 +78,7 @@ export default function Register() {
             {[{v:'candidate',Icon:Users,label:'Job Seeker'},{v:'recruiter',Icon:Building2,label:'Recruiter'}].map(({v,Icon,label})=>(
               <button key={v} type="button" onClick={()=>setForm(f=>({...f,role:v}))} aria-pressed={form.role===v}
                 className="flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all"
-                style={form.role===v ? {background:'white',color:'var(--primary)',boxShadow:'0 1px 4px rgba(0,0,0,.08)'} : {color:'var(--text-2)'}}>
+                style={form.role===v ? {background:'var(--surface)',color:'var(--primary-text)',boxShadow:'0 1px 4px rgba(0,0,0,.08)'} : {color:'var(--text-2)'}}>
                 <Icon className="w-4 h-4" aria-hidden="true"/> {label}
               </button>
             ))}
@@ -65,7 +86,7 @@ export default function Register() {
 
           {(errors.non_field_errors || errors.detail) && (
             <div className="flex items-center gap-2 text-sm px-4 py-3 rounded-xl mb-4" role="alert"
-              style={{background:'#fef2f2',color:'#991b1b',border:'1px solid #fecaca'}}>
+              style={{background:'rgba(248,113,113,.10)',color:'#fca5a5',border:'1px solid #fecaca'}}>
               <AlertCircle className="w-4 h-4 flex-shrink-0"/>{errors.non_field_errors?.[0]||errors.detail}
             </div>
           )}
@@ -73,7 +94,7 @@ export default function Register() {
           <form onSubmit={handle} noValidate className="flex flex-col gap-4">
             <div>
               <label htmlFor="name" className="label">Full name</label>
-              <input id="name" type="text" required autoComplete="name" placeholder="Ahmad Abbas Hussain"
+              <input id="name" type="text" required autoComplete="name" placeholder="Jane Smith"
                 value={form.full_name} onChange={e=>setForm(f=>({...f,full_name:e.target.value}))}
                 className={`input${errors.full_name ? ' input-error' : ''}`} />
               {errors.full_name && <p className="error-msg">{errors.full_name[0]}</p>}
@@ -81,7 +102,7 @@ export default function Register() {
 
             <div>
               <label htmlFor="email" className="label">Email address</label>
-              <input id="email" type="email" required autoComplete="email" placeholder="you@example.com"
+              <input id="email" type="email" required autoComplete="off" placeholder="you@example.com"
                 value={form.email} onChange={e=>setForm(f=>({...f,email:e.target.value}))}
                 className={`input${errors.email ? ' input-error' : ''}`} />
               {errors.email && <p className="error-msg">{errors.email[0]}</p>}
@@ -104,7 +125,7 @@ export default function Register() {
                   value={form.password} onChange={e=>setForm(f=>({...f,password:e.target.value}))}
                   className={`input pr-11${errors.password ? ' input-error' : ''}`} />
                 <button type="button" onClick={()=>setShowPw(!showPw)} aria-label={showPw?'Hide password':'Show password'}
-                  className="absolute right-3 top-1/2 -translate-y-1/2" style={{color:'var(--text-3)'}}>
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 tap-target w-8 h-8 rounded-md" style={{color:'var(--text-3)'}}>
                   {showPw ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}
                 </button>
               </div>
@@ -118,7 +139,7 @@ export default function Register() {
                   value={form.confirm_password} onChange={e=>setForm(f=>({...f,confirm_password:e.target.value}))}
                   className={`input pr-11${errors.confirm_password ? ' input-error' : ''}`} />
                 <button type="button" onClick={()=>setShowPw2(!showPw2)} aria-label={showPw2?'Hide password':'Show password'}
-                  className="absolute right-3 top-1/2 -translate-y-1/2" style={{color:'var(--text-3)'}}>
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 tap-target w-8 h-8 rounded-md" style={{color:'var(--text-3)'}}>
                   {showPw2 ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}
                 </button>
               </div>
@@ -134,7 +155,7 @@ export default function Register() {
         </div>
 
         <p className="text-center text-sm mt-6" style={{color:'var(--text-2)'}}>
-          Already have an account? <Link to="/login" className="font-bold" style={{color:'var(--primary)'}}>Sign in →</Link>
+          Already have an account? <Link to="/login" className="font-bold" style={{color:'var(--primary-text)'}}>Sign in →</Link>
         </p>
       </div>
     </div>

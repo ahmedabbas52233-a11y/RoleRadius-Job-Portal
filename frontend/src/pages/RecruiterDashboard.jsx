@@ -13,21 +13,20 @@ import {
 import { formatDistanceToNow, format } from 'date-fns'
 import toast from 'react-hot-toast'
 
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
+
 const STATUS_META = {
-  pending:        { bg: '#f3f4f6', color: '#374151', label: 'Pending' },
-  reviewing:      { bg: '#dbeafe', color: '#1e40af', label: 'Reviewing' },
-  shortlisted:    { bg: '#ede9fe', color: '#6d28d9', label: 'Shortlisted' },
-  interview:      { bg: '#ffedd5', color: '#c2410c', label: 'Interview' },
-  offered:        { bg: '#d1fae5', color: '#065f46', label: 'Offered 🎉' },
-  hired:          { bg: '#bbf7d0', color: '#166534', label: 'Hired ✅' },
-  offer_declined: { bg: '#fef3c7', color: '#92400e', label: 'Offer Declined' },
-  rejected:       { bg: '#fee2e2', color: '#991b1b', label: 'Rejected' },
-  withdrawn:      { bg: '#f3f4f6', color: '#4b5563', label: 'Withdrawn' },
+  pending:        { bg: '#2a2a2a', color: '#c4c4c4', label: 'Pending' },
+  reviewing:      { bg: 'rgba(96,165,250,.14)', color: '#93c5fd', label: 'Reviewing' },
+  shortlisted:    { bg: 'rgba(167,139,250,.14)', color: '#93c5fd', label: 'Shortlisted' },
+  interview:      { bg: 'rgba(251,146,60,.14)', color: '#fdba74', label: 'Interview' },
+  offered:        { bg: 'rgba(52,211,153,.14)', color: '#6ee7b7', label: 'Offered 🎉' },
+  hired:          { bg: 'rgba(52,211,153,.25)', color: '#6ee7b7', label: 'Hired ✅' },
+  offer_declined: { bg: 'rgba(251,191,36,.14)', color: '#fcd34d', label: 'Offer Declined' },
+  rejected:       { bg: 'rgba(248,113,113,.14)', color: '#fca5a5', label: 'Rejected' },
+  withdrawn:      { bg: '#2a2a2a', color: '#aaaaaa', label: 'Withdrawn' },
 }
 
-// Mirrors Application.VALID_TRANSITIONS on the backend (which is the source
-// of truth and re-validates regardless). Kept in sync here purely so the UI
-// only ever shows buttons that will actually succeed.
 const ACTIVE_FORWARD = ['reviewing', 'shortlisted', 'interview', 'offered', 'rejected']
 const TRANSITIONS = {
   pending: ACTIVE_FORWARD,
@@ -88,9 +87,9 @@ function ApplicantCard({ app, onUpdate, selected, onToggleSelect }) {
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
           <button onClick={() => onToggleSelect(app.id)} className="mt-1 flex-shrink-0" aria-label={selected ? 'Deselect applicant' : 'Select applicant'}>
-            {selected ? <CheckSquare className="w-4 h-4" style={{ color: 'var(--primary)' }} aria-hidden="true" /> : <Square className="w-4 h-4" style={{ color: 'var(--text-3)' }} aria-hidden="true" />}
+            {selected ? <CheckSquare className="w-4 h-4" style={{ color: 'var(--primary-text)' }} aria-hidden="true" /> : <Square className="w-4 h-4" style={{ color: 'var(--text-3)' }} aria-hidden="true" />}
           </button>
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 font-bold text-sm text-white" style={{ background: 'linear-gradient(135deg,#6366f1,#a855f7)' }}>
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 font-bold text-sm text-white" style={{ background: 'var(--primary)' }}>
             {app.candidate?.full_name?.[0]?.toUpperCase()}
           </div>
           <div className="min-w-0">
@@ -103,7 +102,7 @@ function ApplicantCard({ app, onUpdate, selected, onToggleSelect }) {
         <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
           <span className="badge text-xs" style={{ background: meta.bg, color: meta.color }}>{meta.label}</span>
           {app.match_score != null && (
-            <span className="flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-lg" style={{ background: 'var(--primary-light)', color: 'var(--primary)' }}>
+            <span className="flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-lg" style={{ background: 'var(--primary-light)', color: 'var(--primary-text)' }}>
               <Zap className="w-3 h-3" aria-hidden="true" />{Math.round(app.match_score)}%
             </span>
           )}
@@ -120,7 +119,7 @@ function ApplicantCard({ app, onUpdate, selected, onToggleSelect }) {
 
       <div className="flex items-center justify-between mt-3">
         <span className="text-xs" style={{ color: 'var(--text-3)' }}>{formatDistanceToNow(new Date(app.applied_at), { addSuffix: true })}</span>
-        <button onClick={() => setOpen(!open)} className="flex items-center gap-1 text-xs font-semibold transition-colors" style={{ color: 'var(--primary)' }} aria-expanded={open}>
+        <button onClick={() => setOpen(!open)} className="flex items-center gap-1 text-xs font-semibold transition-colors" style={{ color: 'var(--primary-text)' }} aria-expanded={open}>
           Details <ChevronRight className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-90' : ''}`} aria-hidden="true" />
         </button>
       </div>
@@ -174,8 +173,8 @@ function ApplicantCard({ app, onUpdate, selected, onToggleSelect }) {
           )}
 
           {pendingMove === 'rejected' && (
-            <div className="mt-3 p-3 rounded-xl animate-fade-up" style={{ background: '#fef2f2', border: '1px solid #fecaca' }}>
-              <label className="text-xs font-semibold mb-1 block" style={{ color: '#991b1b' }}>Reason for rejection (optional, kept private):</label>
+            <div className="mt-3 p-3 rounded-xl animate-fade-up" style={{ background: 'rgba(248,113,113,.10)', border: '1px solid #fecaca' }}>
+              <label className="text-xs font-semibold mb-1 block" style={{ color: '#fca5a5' }}>Reason for rejection (optional, kept private):</label>
               <textarea value={reasonText} onChange={(e) => setReasonText(e.target.value)} className="input text-xs h-16 resize-none" placeholder="e.g. Not enough backend experience for this role" />
               <div className="flex gap-2 mt-2">
                 <button onClick={() => applyMove('rejected', { rejection_reason: reasonText })} disabled={updating} className="btn-danger text-xs px-3 py-1.5">Confirm Reject</button>
@@ -185,8 +184,8 @@ function ApplicantCard({ app, onUpdate, selected, onToggleSelect }) {
           )}
 
           {pendingMove === 'interview' && (
-            <div className="mt-3 p-3 rounded-xl animate-fade-up" style={{ background: '#fff7ed', border: '1px solid #fed7aa' }}>
-              <label className="text-xs font-semibold mb-1 block" style={{ color: '#c2410c' }}>Interview date &amp; time:</label>
+            <div className="mt-3 p-3 rounded-xl animate-fade-up" style={{ background: 'rgba(251,146,60,.10)', border: '1px solid #fed7aa' }}>
+              <label className="text-xs font-semibold mb-1 block" style={{ color: '#fdba74' }}>Interview date &amp; time:</label>
               <input type="datetime-local" value={interviewDate} onChange={(e) => setInterviewDate(e.target.value)} className="input text-xs" />
               <div className="flex gap-2 mt-2">
                 <button onClick={() => applyMove('interview', interviewDate ? { interview_date: interviewDate } : {})} disabled={updating} className="btn-primary text-xs px-3 py-1.5">Confirm Interview</button>
@@ -238,16 +237,19 @@ function JobRow({ job, isSelected, onSelect, onToggle, onDelete }) {
 
   return (
     <>
+      {/* The whole card is clickable with a mouse; keyboard and screen-reader
+          users get a real button on the title, so no controls are nested. */}
       <div onClick={onSelect} className={`card p-4 cursor-pointer transition-all ${isSelected?'ring-2':''} ${!active?'opacity-60':''}`}
-        style={isSelected?{'--tw-ring-color':'var(--primary)',borderColor:'var(--primary)'}:{}}
-        role="button" tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' ')onSelect()}}
-        aria-selected={isSelected} aria-label={`Select ${job.title}`}>
+        style={isSelected?{'--tw-ring-color':'var(--primary)',borderColor:'var(--primary)'}:{}}>
         <div className="flex items-start justify-between gap-2">
           <div className="flex-1 min-w-0">
-            <p className="font-semibold text-sm truncate" style={{color:'var(--text-1)'}}>{job.title}</p>
+            <button type="button" onClick={e=>{e.stopPropagation();onSelect()}} aria-pressed={isSelected}
+              className="block w-full text-left font-semibold text-sm break-words lg:truncate py-0.5" style={{color:'var(--text-1)'}}>
+              <span className="sr-only">Show applicants for </span>{job.title}
+            </button>
             <div className="flex items-center gap-3 mt-1 text-xs" style={{color:'var(--text-3)'}}>
-              <span>{job.application_count||0} applicants</span>
-              <span>{job.views_count||0} views</span>
+              <span>{plural(job.application_count||0, 'applicant')}</span>
+              <span>{plural(job.views_count||0, 'view')}</span>
             </div>
           </div>
           <div className="flex items-center gap-1 flex-shrink-0">
@@ -256,7 +258,7 @@ function JobRow({ job, isSelected, onSelect, onToggle, onDelete }) {
             </Link>
             <button onClick={toggle} disabled={toggling}
               className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg font-semibold transition-all disabled:opacity-50"
-              style={active?{background:'#d1fae5',color:'#065f46'}:{background:'#f3f4f6',color:'#6b7280'}}
+              style={active?{background:'rgba(52,211,153,.14)',color:'#6ee7b7'}:{background:'#2a2a2a',color:'#aaaaaa'}}
               aria-label={active?'Pause job':'Activate job'}>
               {active ? <Eye className="w-3 h-3" aria-hidden="true"/> : <EyeOff className="w-3 h-3" aria-hidden="true"/>}
               {active ? 'Live' : 'Paused'}
@@ -366,15 +368,15 @@ export default function RecruiterDashboard() {
   )
 
   const STATS = [
-    {label:'Active Jobs',  v:stats?.active_jobs??'—',                      color:'#6366f1',bg:'#eef2ff', Icon:Briefcase},
-    {label:'Applications', v:stats?.total_applications??'—',                color:'#7c3aed',bg:'#ede9fe', Icon:Users},
-    {label:'Shortlisted',  v:stats?.status_breakdown?.shortlisted??'—',    color:'#d97706',bg:'#fef3c7', Icon:Star},
-    {label:'Offers',       v:stats?.status_breakdown?.offered??'—',        color:'#059669',bg:'#d1fae5', Icon:Award},
+    {label:'Active Jobs',  v:stats?.active_jobs??'—',                      color:'#f06ba8',bg:'rgba(96,165,250,.10)', Icon:Briefcase},
+    {label:'Applications', v:stats?.total_applications??'—',                color:'#93c5fd',bg:'rgba(167,139,250,.14)', Icon:Users},
+    {label:'Shortlisted',  v:stats?.status_breakdown?.shortlisted??'—',    color:'#fbbf24',bg:'rgba(251,191,36,.14)', Icon:Star},
+    {label:'Offers',       v:stats?.status_breakdown?.offered??'—',        color:'#34d399',bg:'rgba(52,211,153,.14)', Icon:Award},
   ]
 
   return (
     <div style={{background:'var(--surface-2)',minHeight:'100vh'}}>
-      <div style={{background:'linear-gradient(135deg,#1e1b4b,#4c1d95)',padding:'32px 0 80px'}}>
+      <div style={{background:'linear-gradient(180deg,#202020,#1c1c1c)',padding:'32px 0 80px'}}>
         <div className="page-container">
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div className="flex items-center gap-3">
@@ -382,7 +384,7 @@ export default function RecruiterDashboard() {
                 <Building2 className="w-6 h-6 text-white" aria-hidden="true"/>
               </div>
               <div>
-                <p className="text-sm font-semibold" style={{color:'rgba(165,180,252,.8)'}}>{profile?.company_name||'Company'}</p>
+                <p className="text-sm font-semibold" style={{color:'var(--primary-text)'}}>{profile?.company_name||'Company'}</p>
                 <h1 className="font-extrabold text-white" style={{fontSize:'clamp(1.25rem,3vw,1.75rem)',letterSpacing:'-.02em'}}>Recruiter Dashboard</h1>
               </div>
             </div>
@@ -421,31 +423,35 @@ export default function RecruiterDashboard() {
           </div>
         ) : (
           <div className="grid lg:grid-cols-5 gap-5">
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-2 min-w-0">
               <div className="flex items-center justify-between mb-3">
                 <h2 className="font-bold" style={{color:'var(--text-1)'}}>Your Jobs</h2>
-                <Link to="/recruiter/post-job" className="flex items-center gap-1 text-xs font-semibold" style={{color:'var(--primary)'}}>
+                <Link to="/recruiter/post-job" className="flex items-center gap-1 text-xs font-semibold min-h-[24px]" style={{color:'var(--primary-text)'}}>
                   <PlusCircle className="w-3.5 h-3.5" aria-hidden="true"/> New
                 </Link>
               </div>
               <div className="space-y-2">
                 {jobs.map(job=>(
-                  <JobRow key={job.id} job={job} isSelected={selectedJob?.id===job.id} onSelect={()=>setSelectedJob(job)}
+                  <JobRow key={job.id} job={job} isSelected={selectedJob?.id===job.id} onSelect={()=>{
+                    setSelectedJob(job)
+                    // On phones and tablets the applicants sit below the job list, so bring them into view
+                    if (window.innerWidth < 1024) setTimeout(() => document.getElementById('applicants-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
+                  }}
                     onToggle={(id,a)=>setJobs(prev=>prev.map(j=>j.id===id?{...j,is_active:a}:j))}
                     onDelete={handleJobDelete} />
                 ))}
               </div>
             </div>
-            <div className="lg:col-span-3">
+            <div id="applicants-panel" className="lg:col-span-3 min-w-0 scroll-mt-20">
               {selectedJob ? (
                 <>
                   <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
                     <div>
                       <h2 className="font-bold" style={{color:'var(--text-1)'}}>{selectedJob.title}</h2>
-                      <p className="text-xs" style={{color:'var(--text-3)'}}>{applications.length} applicants</p>
+                      <p className="text-xs" style={{color:'var(--text-3)'}}>{plural(applications.length, 'applicant')}</p>
                     </div>
                     <div className="flex flex-wrap gap-1">
-                      {['','reviewing','shortlisted','interview','offered','hired'].map(s=>(
+                      {['','pending','reviewing','shortlisted','interview','offered','hired','rejected'].map(s=>(
                         <button key={s} onClick={()=>setStatusFilter(s)} className="text-xs px-2.5 py-1 rounded-lg font-semibold transition-all"
                           style={statusFilter===s ? {background:'var(--primary)',color:'white'} : {background:'var(--surface)',color:'var(--text-2)',border:'1px solid var(--border)'}}>
                           {s===''?'All':(STATUS_META[s]?.label||s)}
@@ -468,7 +474,7 @@ export default function RecruiterDashboard() {
                       style={{ color: 'var(--text-3)' }}
                     >
                       {applications.every(a => selectedIds.has(a.id)) ? (
-                        <><CheckSquare className="w-3.5 h-3.5" style={{ color: 'var(--primary)' }} aria-hidden="true" /> Deselect all</>
+                        <><CheckSquare className="w-3.5 h-3.5" style={{ color: 'var(--primary-text)' }} aria-hidden="true" /> Deselect all</>
                       ) : (
                         <><Square className="w-3.5 h-3.5" aria-hidden="true" /> Select all {applications.length} visible</>
                       )}

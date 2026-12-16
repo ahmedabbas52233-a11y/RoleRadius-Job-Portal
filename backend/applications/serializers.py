@@ -1,7 +1,10 @@
+from django.core.exceptions import ObjectDoesNotExist
 from rest_framework import serializers
-from .models import Application, ApplicationStatusHistory, InterviewRound
-from jobs.serializers import JobListSerializer
+
 from accounts.serializers import UserSerializer
+from jobs.serializers import JobListSerializer
+
+from .models import Application, ApplicationStatusHistory, InterviewRound
 
 
 class ApplicationStatusHistorySerializer(serializers.ModelSerializer):
@@ -23,6 +26,11 @@ class InterviewRoundRecruiterSerializer(serializers.ModelSerializer):
             'outcome', 'outcome_display', 'created_at', 'updated_at',
         ]
         read_only_fields = ['id', 'round_number', 'created_at', 'updated_at']
+
+    def validate_score(self, value):
+        if value is not None and not 1 <= value <= 5:
+            raise serializers.ValidationError('Score must be between 1 and 5.')
+        return value
 
 
 class InterviewRoundCandidateSerializer(serializers.ModelSerializer):
@@ -71,11 +79,9 @@ def _get_match_breakdown(candidate, job):
     list, but if PAGE_SIZE is ever raised substantially this should move
     to a prefetched/batched computation instead of one fit per row.
     """
-    try:
-        from matching.engine import compute_match_breakdown
-        return compute_match_breakdown(candidate, job)
-    except Exception:
-        return None
+    # compute_match_breakdown handles and logs its own failures.
+    from matching.engine import compute_match_breakdown
+    return compute_match_breakdown(candidate, job)
 
 
 class ApplicationCandidateSerializer(serializers.ModelSerializer):
@@ -135,7 +141,7 @@ class ApplicationRecruiterSerializer(serializers.ModelSerializer):
                 'website': profile.website,
                 'avatar_url': profile.avatar.url if profile.avatar else None,
             }
-        except Exception:
+        except ObjectDoesNotExist:
             return None
 
     def get_cv_download_url(self, obj):
@@ -144,7 +150,7 @@ class ApplicationRecruiterSerializer(serializers.ModelSerializer):
         try:
             cv = obj.candidate.candidate_profile.cv
             return cv.url if cv else None
-        except Exception:
+        except ObjectDoesNotExist:
             return None
 
     def get_match_breakdown(self, obj):

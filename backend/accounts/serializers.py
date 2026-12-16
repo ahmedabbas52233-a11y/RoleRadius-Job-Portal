@@ -1,13 +1,15 @@
-from rest_framework import serializers
 from django.contrib.auth import authenticate
-from .models import User, CandidateProfile, RecruiterProfile, Company
+from rest_framework import serializers
+
+from .models import CandidateProfile, Company, RecruiterProfile, User
 
 
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, min_length=8)
     confirm_password = serializers.CharField(write_only=True)
     role = serializers.ChoiceField(choices=[User.CANDIDATE, User.RECRUITER])
-    company_name = serializers.CharField(required=False, write_only=True)
+    # Only recruiters need a company name; candidates may send it blank or omit it.
+    company_name = serializers.CharField(required=False, allow_blank=True, write_only=True)
 
     class Meta:
         model = User
@@ -16,7 +18,7 @@ class RegisterSerializer(serializers.ModelSerializer):
     def validate(self, data):
         if data['password'] != data['confirm_password']:
             raise serializers.ValidationError({'confirm_password': 'Passwords do not match.'})
-        if data['role'] == User.RECRUITER and not data.get('company_name'):
+        if data['role'] == User.RECRUITER and not data.get('company_name', '').strip():
             raise serializers.ValidationError({'company_name': 'Company name is required for recruiters.'})
         return data
 
@@ -66,13 +68,14 @@ class CandidateSearchResultSerializer(serializers.ModelSerializer):
     user_id = serializers.UUIDField(source='user.id', read_only=True)
     full_name = serializers.CharField(source='user.full_name', read_only=True)
     avatar_url = serializers.SerializerMethodField()
+    visibility_display = serializers.CharField(source='get_visibility_display', read_only=True)
 
     class Meta:
         model = CandidateProfile
         fields = [
             'user_id', 'full_name', 'headline', 'bio', 'location',
             'skills', 'experience_years', 'avatar_url', 'open_to_work',
-            'linkedin', 'github',
+            'visibility', 'visibility_display', 'linkedin', 'github',
         ]
 
     def get_avatar_url(self, obj):
@@ -83,6 +86,7 @@ class CandidateProfileSerializer(serializers.ModelSerializer):
     user = UserSerializer(read_only=True)
     avatar_url = serializers.SerializerMethodField()
     cv_url = serializers.SerializerMethodField()
+    visibility_display = serializers.CharField(source='get_visibility_display', read_only=True)
 
     class Meta:
         model = CandidateProfile
@@ -103,11 +107,28 @@ class CandidateProfileUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = CandidateProfile
         exclude = ['user', 'cv_text', 'created_at', 'updated_at']
+        # open_to_work is read-only here: it's now a derived signal kept in
+        # sync with `visibility` (see update() below), not something a
+        # client should set independently -- doing so could leave the two
+        # fields telling different stories (e.g. open_to_work=True but
+        # visibility='not_visible'). Every existing query that filters on
+        # open_to_work directly (matching engine, talent search, etc.)
+        # keeps working unchanged, since it's still a real, accurate column.
+        read_only_fields = ['open_to_work']
 
     def validate_skills(self, value):
         if not isinstance(value, list):
             raise serializers.ValidationError('Skills must be a list.')
         return value
+
+    def validate(self, attrs):
+        lo = attrs.get('desired_salary_min', getattr(self.instance, 'desired_salary_min', None))
+        hi = attrs.get('desired_salary_max', getattr(self.instance, 'desired_salary_max', None))
+        if lo is not None and hi is not None and lo > hi:
+            raise serializers.ValidationError(
+                {'desired_salary_max': 'The top of your salary range must be at least the bottom.'}
+            )
+        return attrs
 
     def validate_desired_job_types(self, value):
         if not isinstance(value, list):
@@ -120,14 +141,13 @@ class CandidateProfileUpdateSerializer(serializers.ModelSerializer):
             )
         return value
 
+    def update(self, instance, validated_data):
+        if 'visibility' in validated_data:
+            instance.open_to_work = validated_data['visibility'] != CandidateProfile.NOT_VISIBLE
+        return super().update(instance, validated_data)
+
 
 class CompanyTeammateSerializer(serializers.ModelSerializer):
-<<<<<<< Updated upstream
-    """Minimal teammate info shown to other members of the same Company -- name/email only."""
-    class Meta:
-        model = User
-        fields = ['id', 'full_name', 'email']
-=======
     """Minimal teammate info shown to other members of the same Company -- name/email/role."""
     id = serializers.UUIDField(source='user.id', read_only=True)
     full_name = serializers.CharField(source='user.full_name', read_only=True)
@@ -137,24 +157,15 @@ class CompanyTeammateSerializer(serializers.ModelSerializer):
     class Meta:
         model = RecruiterProfile
         fields = ['id', 'full_name', 'email', 'role']
->>>>>>> Stashed changes
 
 
 class CompanySerializer(serializers.ModelSerializer):
     """
-<<<<<<< Updated upstream
-    Full detail view -- includes join_code and the teammate roster. Only
-    ever returned to a recruiter who is themselves a member of this
-    Company (enforced in the view, not here), so exposing join_code here
-    is safe: a non-member never reaches a serializer instance for a
-    Company they don't belong to.
-=======
     Full detail view -- includes join_code and the teammate roster (each
     with their role). Only ever returned to a recruiter who is themselves
     a member of this Company (enforced in the view, not here), so exposing
     join_code here is safe: a non-member never reaches a serializer
     instance for a Company they don't belong to.
->>>>>>> Stashed changes
     """
     logo_url = serializers.SerializerMethodField()
     teammates = serializers.SerializerMethodField()
@@ -170,13 +181,8 @@ class CompanySerializer(serializers.ModelSerializer):
         return obj.logo.url if obj.logo else None
 
     def get_teammates(self, obj):
-<<<<<<< Updated upstream
-        teammates = User.objects.filter(recruiter_profile__company=obj).order_by('full_name')
-        return CompanyTeammateSerializer(teammates, many=True).data
-=======
         profiles = RecruiterProfile.objects.filter(company=obj).select_related('user').order_by('user__full_name')
         return CompanyTeammateSerializer(profiles, many=True).data
->>>>>>> Stashed changes
 
 
 class CompanyCreateSerializer(serializers.ModelSerializer):

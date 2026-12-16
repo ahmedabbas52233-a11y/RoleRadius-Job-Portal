@@ -1,33 +1,74 @@
+import contextlib
 import logging
+from typing import Any, cast
 
-from rest_framework import generics, status, permissions, filters as drf_filters
-from rest_framework.response import Response
-from rest_framework.views import APIView
-from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
-from rest_framework_simplejwt.tokens import RefreshToken
-from django_filters.rest_framework import DjangoFilterBackend, FilterSet, CharFilter, NumberFilter
+from django.conf import settings
 from django.core import signing
 from django.core.mail import send_mail
-from django.conf import settings
 from django.db import models
 from django.shortcuts import get_object_or_404
+from django_filters.rest_framework import (
+    CharFilter,
+    DjangoFilterBackend,
+    FilterSet,
+    NumberFilter,
+)
+from rest_framework import filters as drf_filters
+from rest_framework import generics, permissions, status
+from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from rest_framework_simplejwt.exceptions import TokenError
+from rest_framework_simplejwt.tokens import RefreshToken
 
-from .models import User, CandidateProfile, RecruiterProfile, PasswordResetToken, Company
 from applications.models import Application
-from .serializers import (
-    RegisterSerializer, LoginSerializer, UserSerializer,
-    CandidateProfileSerializer, CandidateProfileUpdateSerializer,
-    CandidateSearchResultSerializer,
-    RecruiterProfileSerializer, RecruiterProfileUpdateSerializer,
-    ChangePasswordSerializer, PasswordResetRequestSerializer,
-    PasswordResetConfirmSerializer,
-    CompanySerializer, CompanyCreateSerializer, CompanyJoinSerializer,
+
+from .models import (
+    CandidateProfile,
+    Company,
+    PasswordResetToken,
+    RecruiterProfile,
+    User,
 )
 from .permissions import IsRecruiter
-from .throttles import LoginRateThrottle, PasswordResetRateThrottle, RegisterRateThrottle
-from .utils import extract_text_from_cv, send_verification_email, make_cookie_response, clear_cookie_response
+from .serializers import (
+    CandidateProfileSerializer,
+    CandidateProfileUpdateSerializer,
+    CandidateSearchResultSerializer,
+    ChangePasswordSerializer,
+    CompanyCreateSerializer,
+    CompanyJoinSerializer,
+    CompanySerializer,
+    LoginSerializer,
+    PasswordResetConfirmSerializer,
+    PasswordResetRequestSerializer,
+    RecruiterProfileSerializer,
+    RecruiterProfileUpdateSerializer,
+    RegisterSerializer,
+    UserSerializer,
+)
+from .throttles import (
+    LoginRateThrottle,
+    PasswordResetRateThrottle,
+    RegisterRateThrottle,
+)
+from .utils import (
+    clear_cookie_response,
+    extract_text_from_cv,
+    make_cookie_response,
+    send_verification_email,
+)
 
 logger = logging.getLogger('roleradius')
+
+
+def _validated(serializer) -> dict[str, Any]:
+    """validated_data as a plain dict (call only after is_valid()).
+
+    The DRF type stubs declare validated_data as possibly empty, which makes
+    the type checker flag every subscript even though is_valid() has run.
+    """
+    return cast(dict[str, Any], serializer.validated_data)
 
 
 def axes_lockout_response(request, credentials, *args, **kwargs):
@@ -67,7 +108,7 @@ class LoginView(APIView):
     def post(self, request):
         serializer = LoginSerializer(data=request.data, context={'request': request})
         serializer.is_valid(raise_exception=True)
-        user = serializer.validated_data['user']
+        user = _validated(serializer)['user']
         refresh = RefreshToken.for_user(user)
         response = Response({'user': UserSerializer(user).data})
         return make_cookie_response(response, refresh)
@@ -77,12 +118,11 @@ class LogoutView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
-        try:
+        # An expired or already-blacklisted token is fine on logout.
+        with contextlib.suppress(TokenError):
             refresh_token = request.COOKIES.get(settings.JWT_COOKIE_REFRESH_NAME) or request.data.get('refresh')
             if refresh_token:
                 RefreshToken(refresh_token).blacklist()
-        except Exception:
-            pass
         response = Response({'detail': 'Logged out successfully.'})
         return clear_cookie_response(response)
 
@@ -99,7 +139,7 @@ class TokenRefreshCookieView(APIView):
             refresh = RefreshToken(refresh_token)
             response = Response({'detail': 'Token refreshed.'})
             return make_cookie_response(response, refresh)
-        except Exception:
+        except TokenError:
             return Response({'detail': 'Invalid or expired refresh token.'}, status=status.HTTP_401_UNAUTHORIZED)
 
 
@@ -191,19 +231,23 @@ class CVUploadView(APIView):
             header = cv_file.read(2048)
             cv_file.seek(0)
             mime = magic.from_buffer(header, mime=True)
-            allowed_mimes = [
-                'application/pdf',
-                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                'application/msword',
-                'text/plain',
-            ]
-            if mime not in allowed_mimes:
+            ext = '.' + name_lower.rsplit('.', 1)[-1]
+            allowed_by_ext = {
+                '.pdf': {'application/pdf'},
+                '.docx': {
+                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                    'application/zip',  # libmagic may report a DOCX as a plain zip container
+                },
+                '.txt': {'text/plain'},
+            }
+            if mime not in allowed_by_ext[ext]:
                 return Response({'detail': 'File content does not match its extension.'}, status=400)
         except ImportError:
-            # python-magic not available — extension check is sufficient fallback
-            pass
+            # python-magic (or libmagic on Windows) not installed: fall back to
+            # the extension check above.
+            logger.info('python-magic unavailable; CV content type not checked')
         except Exception:
-            pass
+            logger.warning('CV content-type check failed', exc_info=True)
 
         profile = request.user.candidate_profile
         profile.cv = cv_file
@@ -212,8 +256,9 @@ class CVUploadView(APIView):
         cv_url = None
         try:
             cv_url = profile.cv.url
-        except Exception:
-            pass
+        except (ValueError, OSError):
+            # Storage backend could not build a URL; the file is still saved.
+            logger.warning('Could not build CV URL for user %s', request.user.id, exc_info=True)
         return Response({'cv_url': cv_url, 'detail': 'CV uploaded and indexed for AI matching.'})
 
 
@@ -244,9 +289,9 @@ class ChangePasswordView(APIView):
     def post(self, request):
         serializer = ChangePasswordSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        if not request.user.check_password(serializer.validated_data['old_password']):
+        if not request.user.check_password(_validated(serializer)['old_password']):
             return Response({'old_password': 'Incorrect password.'}, status=400)
-        request.user.set_password(serializer.validated_data['new_password'])
+        request.user.set_password(_validated(serializer)['new_password'])
         request.user.save()
         return Response({'detail': 'Password changed successfully.'})
 
@@ -271,12 +316,10 @@ class DeleteAccountView(APIView):
 
         user = request.user
         email = user.email
-        try:
+        with contextlib.suppress(TokenError):
             refresh_token = request.COOKIES.get(settings.JWT_COOKIE_REFRESH_NAME)
             if refresh_token:
                 RefreshToken(refresh_token).blacklist()
-        except Exception:
-            pass
 
         user.delete()
         logger = logging.getLogger('roleradius')
@@ -294,7 +337,7 @@ class PasswordResetRequestView(APIView):
         serializer = PasswordResetRequestSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         try:
-            user = User.objects.get(email=serializer.validated_data['email'])
+            user = User.objects.get(email=_validated(serializer)['email'])
             token_obj = PasswordResetToken.objects.create(user=user)
             reset_url = f"{settings.FRONTEND_URL}/reset-password/{token_obj.token}"
             send_mail(
@@ -316,12 +359,12 @@ class PasswordResetConfirmView(APIView):
         serializer = PasswordResetConfirmSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         try:
-            token_obj = PasswordResetToken.objects.get(token=serializer.validated_data['token'])
+            token_obj = PasswordResetToken.objects.get(token=_validated(serializer)['token'])
         except PasswordResetToken.DoesNotExist:
             return Response({'detail': 'Invalid reset token.'}, status=400)
         if not token_obj.is_valid():
             return Response({'detail': 'This reset link has expired or already been used.'}, status=400)
-        token_obj.user.set_password(serializer.validated_data['new_password'])
+        token_obj.user.set_password(_validated(serializer)['new_password'])
         token_obj.user.save()
         token_obj.used = True
         token_obj.save()
@@ -398,7 +441,7 @@ class CandidateSearchView(generics.ListAPIView):
     """
     serializer_class = CandidateSearchResultSerializer
     permission_classes = [IsRecruiter]
-    filter_backends = [DjangoFilterBackend, drf_filters.SearchFilter, drf_filters.OrderingFilter]
+    filter_backends = [DjangoFilterBackend, drf_filters.SearchFilter, drf_filters.OrderingFilter]  # pyright: ignore[reportAssignmentType]  # django-filter's backend does not match DRF's stub protocol
     filterset_class = CandidateSearchFilter
     search_fields = ['headline', 'bio', 'location']
     ordering_fields = ['experience_years', 'created_at']
@@ -420,29 +463,20 @@ class CandidateSearchView(generics.ListAPIView):
 class MyCompanyView(APIView):
     """
     GET the requesting recruiter's own Company (with join_code and teammate
-    roster) if they belong to one. 404 with a clear message if they're
-    still a solo recruiter -- not an error, just an honest "you don't have
-    one yet" so the frontend can show a create/join prompt instead of a
-    broken-looking screen.
+    roster) if they belong to one. A solo recruiter gets 204 No Content, so
+    the frontend shows the create/join prompt without a console error.
     """
     permission_classes = [IsRecruiter]
 
     def get(self, request):
         profile = request.user.recruiter_profile
         if profile.company is None:
-            return Response(
-                {'detail': 'You are not part of a company/team yet.'},
-                status=status.HTTP_404_NOT_FOUND
-            )
-<<<<<<< Updated upstream
-        return Response(CompanySerializer(profile.company).data)
-=======
-        data = CompanySerializer(profile.company).data
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        data = dict(CompanySerializer(profile.company).data)
         data['my_role'] = profile.company_role
         data['can_manage_jobs'] = profile.can_manage_jobs
         data['can_manage_teammates'] = profile.can_manage_teammates
         return Response(data)
->>>>>>> Stashed changes
 
 
 class CreateCompanyView(APIView):
@@ -460,12 +494,8 @@ class CreateCompanyView(APIView):
         serializer.is_valid(raise_exception=True)
         company = serializer.save(created_by=request.user)
         profile.company = company
-<<<<<<< Updated upstream
-        profile.save(update_fields=['company'])
-=======
         profile.company_role = RecruiterProfile.OWNER
         profile.save(update_fields=['company', 'company_role'])
->>>>>>> Stashed changes
         return Response(CompanySerializer(company).data, status=status.HTTP_201_CREATED)
 
 
@@ -482,18 +512,14 @@ class JoinCompanyView(APIView):
             )
         serializer = CompanyJoinSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        join_code = serializer.validated_data['join_code']
+        join_code = _validated(serializer)['join_code']
         try:
             company = Company.objects.get(join_code=join_code)
         except Company.DoesNotExist:
             return Response({'join_code': 'No company found with that code.'}, status=status.HTTP_404_NOT_FOUND)
         profile.company = company
-<<<<<<< Updated upstream
-        profile.save(update_fields=['company'])
-=======
         profile.company_role = RecruiterProfile.MEMBER
         profile.save(update_fields=['company', 'company_role'])
->>>>>>> Stashed changes
         return Response(CompanySerializer(company).data)
 
 
@@ -515,10 +541,6 @@ class LeaveCompanyView(APIView):
         if profile.company is None:
             return Response({'detail': 'You are not part of a company.'}, status=status.HTTP_400_BAD_REQUEST)
         profile.company = None
-<<<<<<< Updated upstream
-        profile.save(update_fields=['company'])
-        return Response({'detail': 'You have left the company.'})
-=======
         profile.company_role = ''
         profile.save(update_fields=['company', 'company_role'])
         return Response({'detail': 'You have left the company.'})
@@ -589,4 +611,3 @@ class UpdateTeammateRoleView(APIView):
         target.company_role = new_role
         target.save(update_fields=['company_role'])
         return Response({'detail': f'{target.user.full_name} is now {new_role}.'})
->>>>>>> Stashed changes

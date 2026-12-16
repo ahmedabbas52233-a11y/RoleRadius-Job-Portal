@@ -1,6 +1,7 @@
 import os
-from pathlib import Path
 from datetime import timedelta
+from pathlib import Path
+
 import dj_database_url
 from dotenv import load_dotenv
 
@@ -76,6 +77,16 @@ TEMPLATES = [{
 WSGI_APPLICATION = 'roleradius.wsgi.application'
 
 # ── Database ──────────────────────────────────────────────────────────────────
+# Postgres only -- no SQLite fallback. Either set DATABASE_URL (a plain
+# postgres://user:pass@host:port/dbname connection string -- a generic,
+# platform-agnostic format, not tied to any specific host) or the discrete
+# DB_* vars below, which point at a local Postgres server by default.
+#
+# Easiest way to get a working local Postgres without any manual install/
+# password setup: `docker compose up db` (see docker-compose.yml) starts a
+# self-contained Postgres container with known credentials matching the
+# defaults below -- no system-wide install, no guessing your local
+# Postgres password.
 DATABASE_URL = os.getenv('DATABASE_URL')
 if DATABASE_URL:
     DATABASES = {'default': dj_database_url.parse(DATABASE_URL)}
@@ -205,7 +216,7 @@ CSP_FORM_ACTION  = ("'self'",)
 # ── Email ─────────────────────────────────────────────────────────────────────
 EMAIL_BACKEND   = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
 EMAIL_HOST      = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
-EMAIL_PORT      = int(os.getenv('EMAIL_PORT', 587))
+EMAIL_PORT      = int(os.getenv('EMAIL_PORT', '587'))
 EMAIL_USE_TLS   = True
 EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
@@ -236,8 +247,8 @@ LOGS_DIR.mkdir(exist_ok=True)
 # matching/engine.py) instead of re-fitting a vectorizer on every request.
 #
 # Defaults to Django's in-process LocMemCache — zero config, works out of the
-# box in Docker/Railway with no extra services. If a managed Redis instance is
-# attached (Railway's Redis plugin, or any REDIS_URL), the cache automatically
+# box in Docker with no extra services. If a Redis instance is
+# available (set REDIS_URL), the cache automatically
 # becomes shared across all gunicorn workers instead of per-process, which
 # matters once you scale past a single worker — but nothing breaks if it's
 # absent; LocMemCache is a fully correct fallback, just per-process.

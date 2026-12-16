@@ -7,4 +7,4 @@ class JobsConfig(AppConfig):
     verbose_name = 'Jobs'
 
     def ready(self):
-        import jobs.signals  # noqa: F401
+        import jobs.signals  # noqa: F401  # pyright: ignore[reportUnusedImport] - registers signal handlers

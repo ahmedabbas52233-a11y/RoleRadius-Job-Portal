@@ -1,4 +1,6 @@
+from django.core.exceptions import ObjectDoesNotExist
 from rest_framework import serializers
+
 from .models import Job, SavedJob
 
 
@@ -58,7 +60,7 @@ class JobListSerializer(serializers.ModelSerializer):
         try:
             logo = obj.recruiter.recruiter_profile.company_logo
             return logo.url if logo else None
-        except Exception:
+        except ObjectDoesNotExist:
             return None
 
 
@@ -80,11 +82,10 @@ class JobCreateUpdateSerializer(serializers.ModelSerializer):
         return value
 
     def validate(self, data):
-        if data.get('salary_min') and data.get('salary_max'):
-            if data['salary_min'] > data['salary_max']:
-                raise serializers.ValidationError(
-                    {'salary_min': 'Min salary cannot exceed max salary.'}
-                )
+        if data.get('salary_min') and data.get('salary_max') and data['salary_min'] > data['salary_max']:
+            raise serializers.ValidationError(
+                {'salary_min': 'Min salary cannot exceed max salary.'}
+            )
         return data
 
 

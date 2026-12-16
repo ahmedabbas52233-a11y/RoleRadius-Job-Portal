@@ -1,11 +1,11 @@
 # Core — Python 3.12 compatible
 setuptools>=69.0.3
-Django==4.2.13
-djangorestframework==3.15.2
-djangorestframework-simplejwt==5.4.0
+Django==4.2.30   # last 4.2 LTS release; 4.2 support ended April 2026, next step is 5.2 LTS
+djangorestframework==3.17.2
+djangorestframework-simplejwt==5.5.1
 django-cors-headers==4.3.1
 psycopg2-binary==2.9.9
-python-dotenv==1.0.0
+python-dotenv==1.2.4
 
 # Security
 django-axes==6.4.0
@@ -14,16 +14,16 @@ django-csp==3.8
 # File storage
 cloudinary==1.36.0
 django-cloudinary-storage==0.3.0
-Pillow==10.1.0
+Pillow==13.0.0
 
 # CV text extraction
-pdfminer.six==20221105
+pdfminer.six==20260107
 python-docx==1.1.0
 python-magic-bin==0.4.14; sys_platform == "win32"
 python-magic==0.4.27; sys_platform != "win32"
 
 # ML matching
-scikit-learn==1.4.2
+scikit-learn==1.7.2
 scipy==1.17.1
 numpy==1.26.4
 

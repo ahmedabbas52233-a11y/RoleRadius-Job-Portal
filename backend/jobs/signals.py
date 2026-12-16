@@ -10,10 +10,10 @@ so candidate match scores never reflect a stale job list.
 """
 import logging
 
-from django.db.models.signals import post_save, post_delete
-from django.dispatch import receiver
 from django.conf import settings
 from django.core.mail import send_mail
+from django.db.models.signals import post_delete, post_save
+from django.dispatch import receiver
 
 logger = logging.getLogger('roleradius')
 
@@ -81,11 +81,11 @@ def notify_matching_candidates_on_new_job(sender, instance, created: bool, **kwa
                 )
                 sent += 1
             except Exception as exc:
-                logger.warning('Job alert email failed for %s: %s', user.email, exc)
+                logger.warning('Job alert email failed for %s: %s', user.email, exc, exc_info=True)
 
         logger.info(
             'Job alerts sent: %d candidates notified for job %s (%s)',
             sent, instance.id, instance.title
         )
     except Exception as exc:
-        logger.warning('notify_matching_candidates_on_new_job failed: %s', exc)
+        logger.warning('notify_matching_candidates_on_new_job failed: %s', exc, exc_info=True)

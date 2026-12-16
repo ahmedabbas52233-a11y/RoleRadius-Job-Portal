@@ -33,7 +33,7 @@ export default function ResetPassword() {
         <div className="card p-6 sm:p-8 text-center">
           {state === 'success' ? (
             <>
-              <CheckCircle className="w-12 h-12 text-brand-600 mx-auto mb-4" />
+              <CheckCircle className="w-12 h-12 text-brand-400 mx-auto mb-4" />
               <h2 className="text-lg font-bold mb-2">Password reset!</h2>
               <p className="text-sm text-gray-500">Redirecting you to sign in…</p>
             </>

@@ -1,4 +1,5 @@
 from django.urls import path
+
 from . import views
 
 urlpatterns = [
@@ -11,8 +12,10 @@ urlpatterns = [
     path('me/change-password/', views.ChangePasswordView.as_view(),     name='change_password'),
     path('me/delete/',        views.DeleteAccountView.as_view(),        name='delete_account'),
 
-    path('verify-email/<str:token>/', views.VerifyEmailView.as_view(),  name='verify_email'),
+    # NOTE: the literal 'resend/' route must come BEFORE the <str:token> catch-all,
+    # otherwise Django matches 'resend' as a token and the resend button gets a 405.
     path('verify-email/resend/',      views.ResendVerificationEmailView.as_view(), name='resend_verification'),
+    path('verify-email/<str:token>/', views.VerifyEmailView.as_view(),  name='verify_email'),
 
     path('profile/candidate/',     views.CandidateProfileView.as_view(),  name='candidate_profile'),
     path('profile/candidate/cv/',  views.CVUploadView.as_view(),          name='cv_upload'),
@@ -29,9 +32,6 @@ urlpatterns = [
     path('company/create/', views.CreateCompanyView.as_view(),  name='create_company'),
     path('company/join/',   views.JoinCompanyView.as_view(),    name='join_company'),
     path('company/leave/',  views.LeaveCompanyView.as_view(),   name='leave_company'),
-<<<<<<< Updated upstream
-=======
     path('company/teammates/<uuid:user_id>/remove/', views.RemoveTeammateView.as_view(), name='remove_teammate'),
     path('company/teammates/<uuid:user_id>/role/',    views.UpdateTeammateRoleView.as_view(), name='update_teammate_role'),
->>>>>>> Stashed changes
 ]

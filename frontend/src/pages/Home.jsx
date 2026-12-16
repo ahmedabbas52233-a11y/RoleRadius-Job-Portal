@@ -1,222 +1,541 @@
-import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { jobsAPI } from '../services/api'
-import JobCard from '../components/JobCard'
-import { Search, ArrowRight, Zap, Shield, TrendingUp, Star, CheckCircle } from 'lucide-react'
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import toast from 'react-hot-toast'
+import {
+  Search, ArrowRight, Upload, RefreshCw, FileText, X, Plus, Minus, Sparkles, LayoutGrid, Building2, ListChecks,
+  Code2, BarChart3, Palette, Megaphone, HeartPulse, Landmark, Hotel, Scale, Gamepad2,
+  ShoppingBag, Heart, HardHat, Newspaper, Leaf, GraduationCap, Server, Smartphone, Briefcase,
+} from 'lucide-react'
+import { jobsAPI, matchingAPI, authAPI } from '../services/api'
+import { useAuth } from '../contexts/AuthContext'
+import MatchBreakdown from '../components/MatchBreakdown'
+import CompanyMark from '../components/CompanyMark'
+import JobCard, { MatchPill, scoreTone } from '../components/JobCard'
+import { formatSalary, JOB_TYPE_LABEL, WORK_MODE_LABEL } from '../utils/format'
 
-const CATEGORIES = [
-  {label:'Software Engineering', emoji:'💻', gradient:'linear-gradient(135deg,#6366f1,#8b5cf6)'},
-  {label:'Data Science',         emoji:'📊', gradient:'linear-gradient(135deg,#8b5cf6,#a855f7)'},
-  {label:'Design & UX',         emoji:'🎨', gradient:'linear-gradient(135deg,#ec4899,#f43f5e)'},
-  {label:'Marketing',           emoji:'📢', gradient:'linear-gradient(135deg,#f59e0b,#ef4444)'},
-  {label:'Healthcare Technology',emoji:'🏥', gradient:'linear-gradient(135deg,#10b981,#06b6d4)'},
-  {label:'Finance & Fintech',   emoji:'💰', gradient:'linear-gradient(135deg,#06b6d4,#3b82f6)'},
-  {label:'Hospitality & Tourism',emoji:'🏨', gradient:'linear-gradient(135deg,#f59e0b,#fb923c)'},
-  {label:'Legal Services',      emoji:'⚖️', gradient:'linear-gradient(135deg,#64748b,#475569)'},
-  {label:'Gaming',              emoji:'🎮', gradient:'linear-gradient(135deg,#6366f1,#ec4899)'},
-  {label:'Retail & E-commerce', emoji:'🛍️', gradient:'linear-gradient(135deg,#f43f5e,#f59e0b)'},
-  {label:'Charity & Non-profit',emoji:'💚', gradient:'linear-gradient(135deg,#10b981,#84cc16)'},
-  {label:'Architecture & Construction',emoji:'🏗️',gradient:'linear-gradient(135deg,#78716c,#a8a29e)'},
-  {label:'Media & Journalism',  emoji:'📰', gradient:'linear-gradient(135deg,#0ea5e9,#6366f1)'},
-  {label:'Sustainability',      emoji:'🌱', gradient:'linear-gradient(135deg,#22c55e,#10b981)'},
-  {label:'Education Technology',emoji:'📚', gradient:'linear-gradient(135deg,#8b5cf6,#6366f1)'},
-  {label:'DevOps & Infrastructure',emoji:'⚙️',gradient:'linear-gradient(135deg,#374151,#6366f1)'},
+// Keep in step with WEIGHTS in backend/matching/engine.py.
+const SCORE_PARTS = [
+  { label: 'CV and job text similarity', weight: 40 },
+  { label: 'Required skills you have', weight: 25 },
+  { label: 'Location and work mode', weight: 15 },
+  { label: 'Experience level', weight: 10 },
+  { label: 'Job type', weight: 5 },
+  { label: 'Salary', weight: 5 },
 ]
-const FEATURES = [
-  {icon:Zap,    title:'AI Match Score',   desc:'Every job gets a 0–100% compatibility score based on your CV and skills.', color:'#6366f1'},
-  {icon:Shield, title:'Verified Roles',   desc:'108+ real jobs across 14 companies spanning 8 diverse industries.', color:'#10b981'},
-  {icon:TrendingUp,title:'Career Growth', desc:'From internships to executive roles — find where you fit right now.', color:'#f59e0b'},
-]
-const TRUSTEDBY = ['TechCorp','DataVentures','HealthTech UK','FinanceHub','LearnPath','EcoSystems','PixelForge','CreativeAgency']
 
+const INDUSTRY_ICONS = {
+  'Software Engineering': Code2, 'Data Science': BarChart3, 'Design & UX': Palette,
+  'Marketing': Megaphone, 'Healthcare Technology': HeartPulse, 'Finance & Fintech': Landmark,
+  'Hospitality & Tourism': Hotel, 'Legal Services': Scale, 'Gaming': Gamepad2,
+  'Retail & E-commerce': ShoppingBag, 'Charity & Non-profit': Heart,
+  'Architecture & Construction': HardHat, 'Media & Journalism': Newspaper,
+  'Sustainability': Leaf, 'Education Technology': GraduationCap,
+  'DevOps & Infrastructure': Server, 'Mobile Development': Smartphone,
+}
+
+const QUICK_FILTERS = [
+  { label: 'Python', params: { search: 'Python' } },
+  { label: 'React', params: { search: 'React' } },
+  { label: 'Remote', params: { work_mode: 'remote' } },
+  { label: 'Internship', params: { job_type: 'internship' } },
+  { label: 'Healthcare', params: { category: 'Healthcare' } },
+  { label: 'Finance', params: { category: 'Finance' } },
+]
+
+const FAQS = [
+  ['Is RoleRadius free for job seekers?', 'Yes. Creating an account, uploading a CV, seeing match scores and applying are all free.'],
+  ['How is a match score worked out?', 'Each score is out of 100. 40% comes from how closely the wording of your CV matches the job advert. The rest comes from five checks: your skills (25%), location and work mode (15%), experience level (10%), job type (5%) and salary (5%).'],
+  ['What CV files can I upload?', 'PDF, DOCX or TXT files up to 5 MB. The file is checked to make sure its content matches its type, then its text is used for matching.'],
+  ['Who can see my profile?', 'You choose. "Actively looking" and "Open to offers" let recruiters find you in talent search. "Not visible" hides you from search; recruiters still see your details on jobs you apply to.'],
+  ['Can companies post jobs?', 'Yes. Recruiters create an account, post jobs, move applicants through each stage and record interview rounds. Teams can share jobs using a company join code.'],
+]
+
+function cvFileName(url) {
+  if (!url) return null
+  try { return decodeURIComponent(url.split('?')[0].split('/').pop()) } catch { return null }
+}
+
+function Eyebrow({ icon: Icon, children }) {
+  return (
+    <p className="eyebrow mb-3">
+      <Icon className="w-3.5 h-3.5" aria-hidden="true" /> {children}
+    </p>
+  )
+}
+
+function SectionHead({ icon, eyebrow, title, sub, center = true }) {
+  return (
+    <div className={`mb-10 ${center ? 'text-center mx-auto' : ''} max-w-2xl`}>
+      <Eyebrow icon={icon}>{eyebrow}</Eyebrow>
+      <h2 className="font-semibold tracking-[-0.04em]" style={{ fontSize: 'clamp(1.9rem,4vw,3rem)', lineHeight: 1.15, color: 'var(--text-1)' }}>{title}</h2>
+      {sub && <p className="mt-3 text-lg" style={{ color: 'var(--text-2)' }}>{sub}</p>}
+    </div>
+  )
+}
+
+/* ── Signed-in candidate: personal match card ───────────────────────── */
+function CandidateMatchCard({ profile, matches, loading, updatedAt, onRescore, onUpload, uploading }) {
+  const fileRef = useRef(null)
+  const cvName = cvFileName(profile?.cv_url)
+  const skills = profile?.skills || []
+  const top = matches.slice(0, 3)
+
+  return (
+    <div className="card p-5 sm:p-6">
+      <div className="flex items-start justify-between gap-3 mb-4">
+        <div className="min-w-0">
+          <p className="text-sm font-medium" style={{ color: 'var(--text-1)' }}>Your match preview</p>
+          <p className="mt-1 flex items-center gap-1.5 text-sm" style={{ color: 'var(--text-2)' }}>
+            <FileText className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--primary-text)' }} aria-hidden="true" />
+            <span className="truncate">{cvName || 'No CV uploaded yet'}</span>
+          </p>
+        </div>
+        <button type="button" onClick={onRescore} disabled={loading} className="btn-secondary px-3 py-1.5 text-xs" aria-label="Recalculate my match scores">
+          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" /> Re-score
+        </button>
+      </div>
+
+      {skills.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 mb-5" aria-label="Skills on your profile">
+          {skills.slice(0, 6).map((s) => (
+            <span key={s} className="px-2.5 py-0.5 rounded-full text-xs" style={{ background: 'var(--surface-3)', color: 'var(--text-2)' }}>{s}</span>
+          ))}
+          {skills.length > 6 && <span className="px-1 py-0.5 text-xs" style={{ color: 'var(--text-3)' }}>+{skills.length - 6}</span>}
+        </div>
+      )}
+
+      <div aria-live="polite">
+        {loading && top.length === 0 ? (
+          <div className="space-y-3">{[0, 1, 2].map((i) => <div key={i} className="skeleton h-12" aria-hidden="true" />)}</div>
+        ) : top.length === 0 ? (
+          <p className="text-sm" style={{ color: 'var(--text-2)' }}>
+            No scores yet. <Link to="/profile" className="font-medium" style={{ color: 'var(--primary-text)' }}>Add skills or upload a CV</Link> and your best matches show here.
+          </p>
+        ) : (
+          <ol className="space-y-4">
+            {top.map((m) => (
+              <li key={m.id}>
+                <div className="flex items-baseline justify-between gap-3 mb-1.5">
+                  <Link to={`/jobs/${m.id}`} className="text-sm font-medium truncate hover:underline py-0.5" style={{ color: 'var(--text-1)' }}>{m.title}</Link>
+                  <span className="text-sm font-semibold tabular" style={{ color: scoreTone(m.match_score).color }}>{Math.round(m.match_score)}%</span>
+                </div>
+                <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--surface-3)' }}>
+                  <div className="h-full rounded-full transition-all duration-700" style={{ width: `${Math.min(100, m.match_score)}%`, background: scoreTone(m.match_score).color }} />
+                </div>
+                <p className="text-xs mt-1.5" style={{ color: 'var(--text-3)' }}>{m.company_name} · {m.matched_skills?.length || 0} of your skills match</p>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+
+      <div className="mt-5 pt-4 border-t flex items-center justify-between gap-3 flex-wrap" style={{ borderColor: 'var(--border)' }}>
+        <span className="text-xs" style={{ color: 'var(--text-3)' }}>
+          {updatedAt ? `Scored at ${updatedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}
+        </span>
+        <input ref={fileRef} type="file" accept=".pdf,.docx,.txt" className="hidden"
+          onChange={(e) => { const f = e.target.files?.[0]; if (f) onUpload(f); e.target.value = '' }} />
+        <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading} className="btn-ghost text-xs px-2 py-1.5">
+          <Upload className="w-3.5 h-3.5" aria-hidden="true" /> {uploading ? 'Uploading…' : cvName ? 'Replace CV' : 'Upload CV'}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+/* ── Visitors and recruiters: how a score is built ──────────────────── */
+function ScoreRecipeCard({ isRecruiter }) {
+  return (
+    <div className="card p-5 sm:p-6">
+      <p className="text-sm font-medium mb-1" style={{ color: 'var(--text-1)' }}>How a score is worked out</p>
+      <p className="text-sm mb-5" style={{ color: 'var(--text-2)' }}>Each job gets a score from 0 to 100, made of six parts:</p>
+      <ul className="space-y-3">
+        {SCORE_PARTS.map(({ label, weight }) => (
+          <li key={label}>
+            <div className="flex justify-between gap-3 text-sm mb-1">
+              <span style={{ color: 'var(--text-1)' }}>{label}</span>
+              <span className="tabular" style={{ color: 'var(--text-2)' }}>{weight}%</span>
+            </div>
+            <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--surface-3)' }}>
+              <div className="h-full rounded-full" style={{ width: `${weight * 2.5}%`, background: 'var(--primary)' }} />
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="text-xs mt-5 pt-4 border-t" style={{ color: 'var(--text-3)', borderColor: 'var(--border)' }}>
+        {isRecruiter
+          ? <>Recruiters see the same breakdown for each applicant on the <Link to="/recruiter/dashboard" className="font-medium" style={{ color: 'var(--primary-text)' }}>dashboard</Link>.</>
+          : <><Link to="/login" className="font-medium" style={{ color: 'var(--primary-text)' }}>Sign in</Link> as a candidate to see your own scores.</>}
+      </p>
+    </div>
+  )
+}
+
+/* ── Quick-look side panel ──────────────────────────────────────────── */
+function RolePreview({ job, match, isCandidate, onClose }) {
+  const closeRef = useRef(null)
+  useEffect(() => {
+    closeRef.current?.focus()
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
+  }, [onClose])
+
+  return (
+    <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+      <div className="absolute inset-0 bg-black/60" onClick={onClose} aria-hidden="true" />
+      <div className="relative w-full max-w-md h-full overflow-y-auto p-6 animate-fade-up border-l" style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}>
+        <div className="flex items-start justify-between gap-3 mb-1">
+          <h2 id="preview-title" className="text-xl font-semibold leading-snug" style={{ color: 'var(--text-1)' }}>{job.title}</h2>
+          <button ref={closeRef} type="button" onClick={onClose} className="btn-ghost p-2" aria-label="Close preview"><X className="w-5 h-5" aria-hidden="true" /></button>
+        </div>
+        <p className="text-sm mb-5" style={{ color: 'var(--text-2)' }}>{job.company_name} · {job.location}</p>
+
+        <dl className="grid grid-cols-2 gap-2.5 text-sm mb-6">
+          {[
+            ['Type', JOB_TYPE_LABEL[job.job_type] || job.job_type],
+            ['Work mode', WORK_MODE_LABEL[job.work_mode] || job.work_mode],
+            ['Salary', formatSalary(job)],
+            ['Industry', job.category || '—'],
+          ].map(([k, v]) => (
+            <div key={k} className="p-3 rounded-lg" style={{ background: 'var(--surface-3)' }}>
+              <dt className="text-xs" style={{ color: 'var(--text-3)' }}>{k}</dt>
+              <dd className="font-medium tabular" style={{ color: 'var(--text-1)' }}>{v}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {match ? (
+          <div className="mb-6">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-sm font-medium" style={{ color: 'var(--text-1)' }}>Your match</h3>
+              <MatchPill score={match.match_score} />
+            </div>
+            <MatchBreakdown breakdown={match} />
+          </div>
+        ) : (
+          <div className="mb-6">
+            <h3 className="text-sm font-medium mb-2" style={{ color: 'var(--text-1)' }}>Skills asked for</h3>
+            <div className="flex flex-wrap gap-1.5">
+              {(job.skills_required || []).map((s) => (
+                <span key={s} className="px-2.5 py-0.5 rounded-full text-xs" style={{ background: 'var(--surface-3)', color: 'var(--text-2)' }}>{s}</span>
+              ))}
+            </div>
+            {!isCandidate && (
+              <p className="text-xs mt-3" style={{ color: 'var(--text-3)' }}>
+                <Link to="/login" className="font-medium" style={{ color: 'var(--primary-text)' }}>Sign in</Link> as a candidate to see which of these you match.
+              </p>
+            )}
+          </div>
+        )}
+
+        <Link to={`/jobs/${job.id}`} className="btn-primary w-full">Open full job <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
+      </div>
+    </div>
+  )
+}
+
+function Faq({ q, a }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="card">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
+        className="w-full flex items-center justify-between gap-4 text-left px-5 py-4">
+        <span className="font-medium text-[15px]" style={{ color: 'var(--text-1)' }}>{q}</span>
+        {open ? <Minus className="w-4 h-4 flex-shrink-0" aria-hidden="true" /> : <Plus className="w-4 h-4 flex-shrink-0" aria-hidden="true" />}
+      </button>
+      {open && <p className="px-5 pb-4 -mt-1 text-sm leading-relaxed" style={{ color: 'var(--text-2)' }}>{a}</p>}
+    </div>
+  )
+}
+
+/* ── Page ───────────────────────────────────────────────────────────── */
 export default function Home() {
-  const [search, setSearch]   = useState('')
-  const [latest, setLatest]   = useState([])
-  const [loading, setLoading] = useState(true)
-  const [stats, setStats]     = useState({jobs:0, companies:0})
+  const navigate = useNavigate()
+  const { profile, isCandidate, isRecruiter, isAuthenticated, refreshProfile } = useAuth()
+
+  const [search, setSearch] = useState('')
+  const [all, setAll] = useState({ count: null, rows: [] })
+  const [filter, setFilter] = useState(null)
+  const [feed, setFeed] = useState([])
+  const [feedLoading, setFeedLoading] = useState(true)
+  const [matches, setMatches] = useState([])
+  const [matchLoading, setMatchLoading] = useState(false)
+  const [scoredAt, setScoredAt] = useState(null)
+  const [uploading, setUploading] = useState(false)
+  const [preview, setPreview] = useState(null)
+
+  // Real listings power the counts, industries and companies sections.
+  useEffect(() => {
+    jobsAPI.list({ page_size: 100 })
+      .then(({ data }) => setAll({ count: data.count ?? 0, rows: data.results || [] }))
+      .catch(() => {})
+  }, [])
 
   useEffect(() => {
-    jobsAPI.list({page_size:6, ordering:'-created_at'})
-      .then(({data}) => { setLatest(data.results||[]); setStats({jobs:data.count||0,companies:14}) })
-      .catch(()=>{})
-      .finally(()=>setLoading(false))
-  },[])
+    setFeedLoading(true)
+    jobsAPI.list({ page_size: 5, ordering: '-created_at', ...(filter?.params || {}) })
+      .then(({ data }) => setFeed(data.results || []))
+      .catch(() => setFeed([]))
+      .finally(() => setFeedLoading(false))
+  }, [filter])
 
-  const handleSearch = e => {
-    e.preventDefault()
-    if (search.trim()) window.location.href = `/jobs?search=${encodeURIComponent(search.trim())}`
+  const loadMatches = useCallback(() => {
+    if (!isCandidate) return
+    setMatchLoading(true)
+    matchingAPI.matchedJobs({ top: 50, min_score: 0 })
+      .then(({ data }) => { setMatches(data.results || []); setScoredAt(new Date()) })
+      .catch(() => {})
+      .finally(() => setMatchLoading(false))
+  }, [isCandidate])
+  useEffect(() => { loadMatches() }, [loadMatches])
+
+  const matchById = useMemo(() => Object.fromEntries(matches.map((m) => [m.id, m])), [matches])
+
+  const industries = useMemo(() => {
+    const c = {}
+    all.rows.forEach((j) => { if (j.category) c[j.category] = (c[j.category] || 0) + 1 })
+    return Object.entries(c).sort((a, b) => b[1] - a[1])
+  }, [all.rows])
+
+  const companies = useMemo(() => {
+    const c = {}
+    all.rows.forEach((j) => {
+      const e = c[j.company_name] || (c[j.company_name] = { name: j.company_name, logo: j.company_logo, jobs: 0, cats: {} })
+      e.jobs += 1
+      if (j.category) e.cats[j.category] = (e.cats[j.category] || 0) + 1
+    })
+    return Object.values(c).sort((a, b) => b.jobs - a.jobs).slice(0, 9)
+      .map((e) => ({ ...e, top: Object.entries(e.cats).sort((a, b) => b[1] - a[1])[0]?.[0] }))
+  }, [all.rows])
+
+  const handleUpload = async (file) => {
+    setUploading(true)
+    try {
+      await authAPI.uploadCV(file)
+      toast.success('CV uploaded. Scores updated.')
+      refreshProfile()
+      loadMatches()
+    } catch (err) {
+      toast.error(err.response?.data?.detail || 'Upload failed. Use a PDF, DOCX or TXT file under 5 MB.')
+    } finally { setUploading(false) }
   }
+
+  const goSearch = (e) => {
+    e.preventDefault()
+    const q = search.trim()
+    navigate(q ? `/jobs?search=${encodeURIComponent(q)}` : '/jobs')
+  }
+
+  const applyFilter = (f) => {
+    setFilter((cur) => (cur?.label === f.label ? null : f))
+    document.getElementById('latest')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const viewAllHref = filter ? `/jobs?${new URLSearchParams(filter.params).toString()}` : '/jobs'
+  const companyCount = new Set(all.rows.map((j) => j.company_name)).size
 
   return (
     <div>
-      <section className="relative overflow-hidden" style={{background:'linear-gradient(135deg,#1e1b4b 0%,#312e81 35%,#4c1d95 65%,#6d28d9 100%)'}}>
-        <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div style={{position:'absolute',top:'-80px',right:'-80px',width:'400px',height:'400px',borderRadius:'50%',background:'rgba(99,102,241,.25)',filter:'blur(60px)'}} />
-          <div style={{position:'absolute',bottom:'-60px',left:'-60px',width:'300px',height:'300px',borderRadius:'50%',background:'rgba(168,85,247,.2)',filter:'blur(50px)'}} />
-          <div style={{position:'absolute',top:'40%',left:'45%',width:'200px',height:'200px',borderRadius:'50%',background:'rgba(236,72,153,.15)',filter:'blur(40px)'}} />
-        </div>
-        <div className="page-container py-20 sm:py-28 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full text-sm font-semibold"
-            style={{background:'rgba(255,255,255,.1)',color:'rgba(255,255,255,.9)',backdropFilter:'blur(8px)',border:'1px solid rgba(255,255,255,.15)'}}>
-            <Zap className="w-4 h-4 text-yellow-300" aria-hidden="true" /> AI-powered job matching — free forever
-          </div>
-          <h1 className="font-extrabold leading-tight mb-5 text-white px-4" style={{fontSize:'clamp(2rem,6vw,3.5rem)',letterSpacing:'-.03em'}}>
-            Your dream job is<br/>
-            <span style={{background:'linear-gradient(135deg,#a5b4fc,#f9a8d4)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>
-              closer than you think
-            </span>
+      {/* Hero */}
+      <section className="hero-band">
+        <div className="page-container pt-16 pb-16 sm:pt-24 sm:pb-24">
+          <p className="inline-flex items-center gap-2 text-sm mb-6 px-3 py-1 rounded-full border" style={{ color: 'var(--text-2)', borderColor: 'var(--border)' }}>
+            <Sparkles className="w-3.5 h-3.5" style={{ color: 'var(--primary-text)' }} aria-hidden="true" /> Free for job seekers
+          </p>
+          <h1 className="display-title max-w-4xl">
+            Your dream job is <span style={{ color: '#8f8f8f' }}>closer than you think.</span>
           </h1>
-          <p className="text-lg sm:text-xl mb-10 max-w-2xl mx-auto px-4" style={{color:'rgba(255,255,255,.75)'}}>
-            Upload your CV and get instant AI match scores across 108 jobs in tech, law, healthcare, hospitality, retail, gaming and more.
+          <p className="mt-6 text-lg sm:text-xl max-w-2xl" style={{ color: 'var(--text-2)' }}>
+            Upload your CV and see a match score for {all.count ? <span className="tabular">each of our {all.count} live jobs</span> : 'every live job'}, with the reasons behind it.
           </p>
-          <form onSubmit={handleSearch} className="flex gap-2 max-w-lg mx-auto px-4 mb-8">
-            <div className="flex-1 relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 pointer-events-none" style={{color:'rgba(99,102,241,.6)'}} aria-hidden="true" />
-              <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Job title, skill, or industry..." aria-label="Search jobs"
-                className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white text-gray-900 text-sm font-medium placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white/50 shadow-lg" />
-            </div>
-            <button type="submit" className="px-6 py-3.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all"
-              style={{background:'linear-gradient(135deg,#818cf8,#a855f7)',color:'white',boxShadow:'0 4px 16px rgba(129,140,248,.5)'}}>
-              Search
-            </button>
-          </form>
-          <div className="flex flex-wrap justify-center gap-2 px-4">
-            {['Python','React','Remote','Internship','Healthcare','Finance'].map(tag => (
-              <Link key={tag} to={`/jobs?search=${tag}`} className="px-3 py-1.5 rounded-full text-xs font-semibold transition-all"
-                style={{background:'rgba(255,255,255,.1)',color:'rgba(255,255,255,.85)',border:'1px solid rgba(255,255,255,.15)'}}>
-                {tag}
-              </Link>
-            ))}
+          <div className="flex flex-wrap gap-3 mt-8">
+            <Link to="/jobs" className="btn-primary"><Search className="w-4 h-4" aria-hidden="true" /> Browse all jobs</Link>
+            {isCandidate ? (
+              <Link to="/profile" className="btn-secondary"><Upload className="w-4 h-4" aria-hidden="true" /> Update CV</Link>
+            ) : isRecruiter ? (
+              <Link to="/recruiter/post-job" className="btn-secondary"><Plus className="w-4 h-4" aria-hidden="true" /> Post a job</Link>
+            ) : (
+              <Link to="/register" className="btn-secondary"><Upload className="w-4 h-4" aria-hidden="true" /> Upload your CV</Link>
+            )}
           </div>
-          <div className="flex flex-wrap justify-center gap-6 mt-10 px-4">
-            {[{n:stats.jobs||'108+',label:'Live jobs'},{n:'14',label:'Companies'},{n:'8',label:'Industries'},{n:'AI',label:'Matching'}].map(({n,label}) => (
-              <div key={label} className="text-center">
-                <div className="text-2xl font-extrabold text-white">{n}</div>
-                <div className="text-xs mt-0.5" style={{color:'rgba(255,255,255,.6)'}}>{label}</div>
-              </div>
-            ))}
+          {all.count != null && (
+            <p className="mt-8 text-sm tabular" style={{ color: 'var(--text-3)' }}>
+              {all.count} live jobs · {companyCount} companies · {industries.length} industries
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* Latest jobs */}
+      <section id="latest" className="page-container py-20 scroll-mt-16" aria-labelledby="latest-title">
+        <div className="text-center mx-auto max-w-2xl mb-8">
+          <Eyebrow icon={Briefcase}>Recently posted</Eyebrow>
+          <h2 id="latest-title" className="font-semibold tracking-[-0.04em]" style={{ fontSize: 'clamp(1.9rem,4vw,3rem)', lineHeight: 1.15, color: 'var(--text-1)' }}>
+            Latest jobs{filter ? `: ${filter.label}` : ''}
+          </h2>
+        </div>
+        <form onSubmit={goSearch} role="search" className="relative max-w-md mx-auto mb-4">
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search all jobs" aria-label="Search all jobs" className="input" style={{ paddingRight: '2.75rem', borderRadius: 999 }} />
+          <button type="submit" className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 rounded-full hover:bg-surface-3" aria-label="Search"><Search className="w-4 h-4" aria-hidden="true" /></button>
+        </form>
+        <div className="flex flex-wrap justify-center gap-2 mb-8" role="group" aria-label="Filter the latest jobs">
+          {QUICK_FILTERS.map((f) => {
+            const active = filter?.label === f.label
+            return (
+              <button key={f.label} type="button" onClick={() => applyFilter(f)} aria-pressed={active}
+                className="px-3.5 py-1.5 rounded-full text-sm border transition-colors"
+                style={active ? { background: 'var(--primary)', color: '#fff', borderColor: 'var(--primary)' } : { color: 'var(--text-2)', borderColor: 'var(--border)' }}>
+                {f.label}
+              </button>
+            )
+          })}
+          {filter && <button type="button" onClick={() => setFilter(null)} className="px-2 text-sm" style={{ color: 'var(--primary-text)' }}>Clear</button>}
+        </div>
+
+        <div className="max-w-3xl mx-auto" aria-live="polite" aria-busy={feedLoading}>
+          {feedLoading ? (
+            <div className="space-y-3">{Array(5).fill(0).map((_, i) => <div key={i} className="skeleton h-[112px]" aria-hidden="true" />)}</div>
+          ) : feed.length === 0 ? (
+            <div className="card p-10 text-center text-sm" style={{ color: 'var(--text-2)' }}>
+              {filter ? `No live jobs match "${filter.label}" right now.` : 'No jobs have been posted yet.'}
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {feed.map((job) => <JobCard key={job.id} job={job} match={matchById[job.id]} onView={setPreview} />)}
+            </div>
+          )}
+          <div className="text-center mt-8">
+            <Link to={viewAllHref} className="btn-primary">Show all jobs <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
           </div>
         </div>
       </section>
 
-      <section className="bg-white border-b" style={{borderColor:'var(--border)'}} aria-label="Companies using RoleRadius">
-        <div className="page-container py-6">
-          <p className="text-center text-xs font-semibold mb-4" style={{color:'var(--text-3)',letterSpacing:'.08em',textTransform:'uppercase'}}>Featuring roles from</p>
-          <div className="flex flex-wrap justify-center gap-x-8 gap-y-2">
-            {TRUSTEDBY.map(co => <span key={co} className="text-sm font-semibold" style={{color:'var(--text-3)'}}>{co}</span>)}
+      {/* Score explanation / personal matches */}
+      <section className="border-y" style={{ borderColor: '#262626', background: '#1e1e1e' }} aria-labelledby="score-title">
+        <div className="page-container py-20 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div className="order-2 lg:order-1 min-w-0">
+            {isCandidate ? (
+              <CandidateMatchCard profile={profile} matches={matches} loading={matchLoading} updatedAt={scoredAt}
+                onRescore={loadMatches} onUpload={handleUpload} uploading={uploading} />
+            ) : (
+              <ScoreRecipeCard isRecruiter={isRecruiter} />
+            )}
+          </div>
+          <div className="order-1 lg:order-2">
+            <Eyebrow icon={ListChecks}>Why RoleRadius</Eyebrow>
+            <h2 id="score-title" className="font-semibold tracking-[-0.04em]" style={{ fontSize: 'clamp(1.9rem,4vw,2.75rem)', lineHeight: 1.15, color: 'var(--text-1)' }}>
+              A score you can check
+            </h2>
+            <p className="mt-4 text-lg" style={{ color: 'var(--text-2)' }}>
+              Each score compares the wording of your CV with the job advert, then checks your skills, location, experience, preferred job type and salary.
+            </p>
+            <ul className="mt-6 space-y-3 text-[15px]" style={{ color: 'var(--text-2)' }}>
+              <li className="flex gap-3"><span style={{ color: 'var(--primary-text)' }}>01</span> Every live job gets a score from 0 to 100.</li>
+              <li className="flex gap-3"><span style={{ color: 'var(--primary-text)' }}>02</span> Open any job to see the skills you have and the ones you are missing.</li>
+              <li className="flex gap-3"><span style={{ color: 'var(--primary-text)' }}>03</span> Re-score straight away after you update your CV.</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="page-container py-16 sm:py-20" aria-label="Key features">
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 mb-3 px-3 py-1.5 rounded-full text-xs font-semibold" style={{background:'var(--primary-light)',color:'var(--primary)'}}>
-            <Star className="w-3.5 h-3.5" aria-hidden="true" /> Why RoleRadius
-          </div>
-          <h2 className="section-title mb-3">Not just another job board</h2>
-          <p className="max-w-xl mx-auto" style={{color:'var(--text-2)'}}>
-            We use the same text similarity algorithm as document search engines — applied to recruitment — so you see exactly why you fit a role.
-          </p>
+      {/* Industries */}
+      <section className="page-container py-20" aria-labelledby="industry-title">
+        <SectionHead icon={LayoutGrid} eyebrow="Explore jobs" title={<span id="industry-title">Job categories</span>}
+          sub={industries.length ? `${industries.length} industries, from gaming studios to law firms.` : 'From gaming studios to law firms.'} />
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          {industries.map(([name, count]) => {
+            const Icon = INDUSTRY_ICONS[name] || Briefcase
+            const f = { label: name, params: { category: name } }
+            return (
+              <button key={name} type="button" onClick={() => applyFilter(f)} aria-pressed={filter?.label === name}
+                className="card flex flex-col items-center justify-center text-center gap-2.5 px-3 py-6 min-h-[132px] hover:bg-surface-3">
+                <Icon className="w-6 h-6" style={{ color: 'var(--primary-text)' }} aria-hidden="true" />
+                <span className="text-sm font-medium leading-tight" style={{ color: 'var(--text-1)' }}>{name}</span>
+                <span className="text-xs tabular" style={{ color: 'var(--text-3)' }}>{count} {count === 1 ? 'job' : 'jobs'}</span>
+              </button>
+            )
+          })}
+          {industries.length === 0 && Array(8).fill(0).map((_, i) => <div key={i} className="skeleton h-[132px]" aria-hidden="true" />)}
         </div>
-        <div className="grid sm:grid-cols-3 gap-6 stagger">
-          {FEATURES.map(({icon:Icon, title, desc, color}) => (
-            <div key={title} className="card card-hover-lift p-6 text-center animate-fade-up">
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style={{background:`${color}15`}}>
-                <Icon className="w-7 h-7" style={{color}} aria-hidden="true" />
-              </div>
-              <h3 className="font-bold text-base mb-2" style={{color:'var(--text-1)'}}>{title}</h3>
-              <p className="text-sm leading-relaxed" style={{color:'var(--text-2)'}}>{desc}</p>
+      </section>
+
+      {/* Companies */}
+      {companies.length > 0 && (
+        <section className="border-y" style={{ borderColor: '#262626', background: '#1e1e1e' }} aria-labelledby="companies-title">
+          <div className="page-container py-20">
+            <SectionHead icon={Building2} eyebrow="Hiring now" title={<span id="companies-title">Companies hiring</span>} sub="Companies with live roles on RoleRadius." />
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {companies.map((c) => (
+                <Link key={c.name} to={`/jobs?search=${encodeURIComponent(c.name)}`} className="card p-5 flex items-start gap-4 hover:bg-surface-3">
+                  <CompanyMark name={c.name} logo={c.logo} size={44} />
+                  <span className="min-w-0">
+                    <span className="block font-medium truncate" style={{ color: 'var(--text-1)' }}>{c.name}</span>
+                    <span className="block text-sm mt-0.5" style={{ color: 'var(--text-2)' }}>{c.top || 'Various roles'}</span>
+                    <span className="block text-sm mt-2 tabular" style={{ color: 'var(--text-3)' }}>{c.jobs} live {c.jobs === 1 ? 'job' : 'jobs'}</span>
+                  </span>
+                </Link>
+              ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* How it works */}
+      <section className="page-container py-20" aria-labelledby="how-title">
+        <SectionHead icon={Sparkles} eyebrow="How it works" title={<span id="how-title">From sign-up to a ranked list of jobs</span>} />
+        <ol className="grid md:grid-cols-3 gap-4">
+          {[
+            ['01', 'Build your profile', 'Add your skills and upload your CV as a PDF, DOCX or TXT file.'],
+            ['02', 'Get your scores', 'RoleRadius compares your CV and profile with every live job and gives each one a score.'],
+            ['03', 'Apply where you fit', 'Check the score and the reasons before you apply, then follow each application on your dashboard.'],
+          ].map(([n, title, desc]) => (
+            <li key={n} className="card p-6">
+              <span className="text-sm font-medium tabular" style={{ color: 'var(--primary-text)' }}>{n}</span>
+              <h3 className="font-semibold text-lg mt-3 mb-2" style={{ color: 'var(--text-1)' }}>{title}</h3>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-2)' }}>{desc}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      <section style={{background:'var(--surface-2)'}} aria-label="Browse by industry">
-        <div className="page-container py-16 sm:py-20">
-          <div className="text-center mb-10">
-            <h2 className="section-title mb-2">Every industry. Every role.</h2>
-            <p style={{color:'var(--text-2)'}}>From gaming studios to law firms — opportunities everywhere.</p>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            {CATEGORIES.map(({label, emoji, gradient}) => (
-              <Link key={label} to={`/jobs?category=${encodeURIComponent(label)}`}
-                className="group relative overflow-hidden rounded-xl p-4 flex items-center gap-3 transition-all duration-200 hover:scale-105 hover:shadow-card-md"
-                style={{background:'var(--surface)',border:'1px solid var(--border)'}}>
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0" style={{background:gradient}}>{emoji}</div>
-                <span className="text-sm font-semibold leading-tight" style={{color:'var(--text-1)'}}>{label}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="page-container py-16 sm:py-20" aria-label="Latest jobs">
-        <div className="flex items-end justify-between mb-8 flex-wrap gap-4">
+      {/* FAQ */}
+      <section className="border-t" style={{ borderColor: '#262626' }} aria-labelledby="faq-title">
+        <div className="page-container py-20 grid lg:grid-cols-[1fr_1.3fr] gap-10">
           <div>
-            <div className="inline-flex items-center gap-2 mb-2 px-3 py-1.5 rounded-full text-xs font-semibold" style={{background:'var(--primary-light)',color:'var(--primary)'}}>
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" aria-hidden="true" /> New today
-            </div>
-            <h2 className="section-title">Latest Opportunities</h2>
+            <h2 id="faq-title" className="font-semibold tracking-[-0.04em]" style={{ fontSize: 'clamp(1.9rem,4vw,2.75rem)', lineHeight: 1.15, color: 'var(--text-1)' }}>
+              Frequently asked questions
+            </h2>
+            <p className="mt-3" style={{ color: 'var(--text-2)' }}>How scores, CVs and profile visibility work.</p>
           </div>
-          <Link to="/jobs" className="btn-secondary text-sm hidden sm:flex items-center gap-2">View all <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
-        </div>
-        {loading ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{Array(6).fill(0).map((_,i)=><div key={i} className="skeleton h-56 rounded-2xl" aria-hidden="true" />)}</div>
-        ) : latest.length === 0 ? (
-          <div className="card p-16 text-center">
-            <p className="text-sm mb-3" style={{color:'var(--text-2)'}}>No jobs yet.</p>
-            <code className="text-xs px-3 py-2 rounded-lg" style={{background:'var(--surface-3)',color:'var(--text-2)'}}>python manage.py seed_jobs</code>
-          </div>
-        ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 stagger">{latest.map(job => <JobCard key={job.id} job={job} />)}</div>
-        )}
-        <div className="mt-8 text-center sm:hidden">
-          <Link to="/jobs" className="btn-primary w-full justify-center">View all jobs <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
+          <div className="space-y-3">{FAQS.map(([q, a]) => <Faq key={q} q={q} a={a} />)}</div>
         </div>
       </section>
 
-      <section style={{background:'var(--surface-2)'}} aria-label="How RoleRadius works">
-        <div className="page-container py-16 sm:py-20">
-          <div className="text-center mb-12">
-            <h2 className="section-title mb-2">How it works</h2>
-            <p style={{color:'var(--text-2)'}}>Three steps from sign-up to your perfect match.</p>
-          </div>
-          <div className="grid sm:grid-cols-3 gap-6 relative">
-            {[
-              {step:'01', title:'Create profile', desc:'Add your skills, headline, and upload your CV in PDF, DOCX, or TXT format.', color:'#6366f1'},
-              {step:'02', title:'AI scores every job', desc:'Our TF-IDF engine computes a compatibility score for every active listing instantly.', color:'#8b5cf6'},
-              {step:'03', title:'Apply with confidence', desc:'See your match score before applying. Focus your energy where you fit best.', color:'#a855f7'},
-            ].map(({step, title, desc, color}, i) => (
-              <div key={step} className="relative">
-                {i < 2 && <div aria-hidden="true" className="hidden sm:block absolute top-8 left-full w-full h-0.5 z-0" style={{background:'linear-gradient(to right,var(--border),transparent)',transform:'translateX(-50%)'}} />}
-                <div className="card p-6 relative z-10">
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center text-white font-extrabold text-base mb-4" style={{background:color}}>{step}</div>
-                  <h3 className="font-bold mb-2" style={{color:'var(--text-1)'}}>{title}</h3>
-                  <p className="text-sm leading-relaxed" style={{color:'var(--text-2)'}}>{desc}</p>
-                </div>
-              </div>
-            ))}
+      {/* Call to action */}
+      <section className="page-container pb-20">
+        <div className="card px-6 py-14 sm:py-16 text-center" style={{ background: '#202020' }}>
+          <h2 className="font-semibold tracking-[-0.04em]" style={{ fontSize: 'clamp(1.75rem,4vw,2.5rem)', color: 'var(--text-1)' }}>
+            {isAuthenticated ? 'Ready for your next role?' : 'Ready to find your next role?'}
+          </h2>
+          <p className="mt-3 mb-8 max-w-md mx-auto" style={{ color: 'var(--text-2)' }}>
+            {isCandidate ? 'Keep your CV up to date so your scores stay accurate.'
+              : isRecruiter ? 'Post a job and see how well each applicant matches it.'
+              : 'Create a free account, upload your CV and your scores appear straight away.'}
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            {isCandidate ? <Link to="/dashboard" className="btn-primary">Go to my dashboard</Link>
+              : isRecruiter ? <Link to="/recruiter/post-job" className="btn-primary">Post a job</Link>
+              : <Link to="/register" className="btn-primary">Create free account</Link>}
+            <Link to="/jobs" className="btn-secondary">Browse all jobs</Link>
           </div>
         </div>
       </section>
 
-      <section className="page-container py-12 sm:py-16">
-        <div className="rounded-3xl p-8 sm:p-14 text-center relative overflow-hidden" style={{background:'linear-gradient(135deg,#1e1b4b,#4c1d95,#6d28d9)'}}>
-          <div aria-hidden="true" style={{position:'absolute',top:'-40px',right:'-40px',width:'250px',height:'250px',borderRadius:'50%',background:'rgba(168,85,247,.3)',filter:'blur(50px)'}} />
-          <div aria-hidden="true" style={{position:'absolute',bottom:'-30px',left:'-30px',width:'200px',height:'200px',borderRadius:'50%',background:'rgba(99,102,241,.25)',filter:'blur(40px)'}} />
-          <div className="relative z-10">
-            <div className="flex items-center justify-center gap-2 mb-4">
-              {[CheckCircle,CheckCircle,CheckCircle].map((Icon,i)=><Icon key={i} className="w-5 h-5 text-green-400" aria-hidden="true" />)}
-            </div>
-            <h2 className="font-extrabold text-white mb-3" style={{fontSize:'clamp(1.5rem,4vw,2.25rem)',letterSpacing:'-.02em'}}>Start for free. No credit card.</h2>
-            <p className="mb-8 max-w-lg mx-auto" style={{color:'rgba(255,255,255,.75)'}}>Join thousands of candidates using AI match scores to apply smarter — not harder.</p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/register" className="px-8 py-3.5 rounded-xl font-bold text-sm transition-all hover:scale-105" style={{background:'white',color:'var(--primary)'}}>Create Free Account</Link>
-              <Link to="/jobs" className="px-8 py-3.5 rounded-xl font-semibold text-sm border transition-all" style={{background:'rgba(255,255,255,.1)',color:'rgba(255,255,255,.9)',border:'1px solid rgba(255,255,255,.2)'}}>Browse Jobs First</Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      {preview && (
+        <RolePreview job={preview} match={matchById[preview.id]} isCandidate={isCandidate} onClose={() => setPreview(null)} />
+      )}
     </div>
   )
 }

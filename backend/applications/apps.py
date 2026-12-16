@@ -7,4 +7,4 @@ class ApplicationsConfig(AppConfig):
     verbose_name = 'Applications'
 
     def ready(self):
-        import applications.signals  # noqa: F401
+        import applications.signals  # noqa: F401  # pyright: ignore[reportUnusedImport] - registers signal handlers

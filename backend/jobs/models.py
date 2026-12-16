@@ -1,6 +1,7 @@
+import uuid
+
 from django.db import models
 from django.utils import timezone
-import uuid
 
 
 class JobQuerySet(models.QuerySet):
@@ -22,7 +23,9 @@ class JobQuerySet(models.QuerySet):
         company = getattr(profile, 'company', None) if profile else None
         if company is not None:
             query |= models.Q(recruiter__recruiter_profile__company=company)
-        return self.filter(query)
+        # Soft-deleted jobs are gone as far as recruiters are concerned: they
+        # must not come back in the dashboard, or be re-published with "Live".
+        return self.filter(query, deleted_at__isnull=True)
 
 
 class Job(models.Model):

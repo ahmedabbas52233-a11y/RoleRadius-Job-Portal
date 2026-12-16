@@ -1,5 +1,6 @@
-from django.db import models
 import uuid
+
+from django.db import models
 
 
 class Application(models.Model):
@@ -184,7 +185,7 @@ class InterviewRound(models.Model):
             # here rather than "fixed" by switching to a param name that
             # would break at runtime.
             models.CheckConstraint(  # pyright: ignore[reportCallIssue]
-                check=models.Q(score__gte=1, score__lte=5) | models.Q(score__isnull=True),
+                check=models.Q(score__gte=1, score__lte=5) | models.Q(score__isnull=True),  # pyright: ignore[reportCallIssue]
                 name='interview_round_score_range',
             ),
         ]

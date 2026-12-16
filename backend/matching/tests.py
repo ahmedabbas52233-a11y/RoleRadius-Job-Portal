@@ -11,28 +11,28 @@ roughly 30%-70% (see WEIGHTS) -- the assertions below reflect that
 range rather than the old 0-100 range a pure-text engine had.
 """
 from unittest.mock import MagicMock
-from django.test import TestCase
 
-from matching.engine import (
-    clean_text,
-    compute_match_score,
-    compute_match_breakdown,
-    get_matched_jobs_for_candidate,
-    get_matched_candidates_for_job,
-    _fit_transform,
-    _skills_overlap,
-    _canonicalize_skill,
-    _location_compatibility,
-    _salary_compatibility,
-    _job_type_compatibility,
-    _experience_fit,
-    _years_to_band,
-    WEIGHTS,
-)
+from django.test import TestCase
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from accounts.models import User, CandidateProfile, RecruiterProfile
+from accounts.models import CandidateProfile, RecruiterProfile, User
 from jobs.models import Job
+from matching.engine import (
+    WEIGHTS,
+    _canonicalize_skill,
+    _experience_fit,
+    _fit_transform,
+    _job_type_compatibility,
+    _location_compatibility,
+    _salary_compatibility,
+    _skills_overlap,
+    _years_to_band,
+    clean_text,
+    compute_match_breakdown,
+    compute_match_score,
+    get_matched_candidates_for_job,
+    get_matched_jobs_for_candidate,
+)
 
 
 class CleanTextTests(TestCase):
@@ -118,8 +118,6 @@ class SkillSynonymTests(TestCase):
         score, _, _ = _skills_overlap(['AWS'], ['Amazon Web Services'])
         self.assertEqual(score, 1.0)
 
-<<<<<<< Updated upstream
-=======
     def test_job_requires_nextjs_candidate_lists_next(self):
         score, _, _ = _skills_overlap(['Next.js'], ['NextJS'])
         self.assertEqual(score, 1.0)
@@ -132,7 +130,6 @@ class SkillSynonymTests(TestCase):
         score, _, _ = _skills_overlap(['SEO'], ['Search Engine Optimization'])
         self.assertEqual(score, 1.0)
 
->>>>>>> Stashed changes
     def test_synonym_matching_does_not_create_false_positives(self):
         """Two genuinely unrelated skills must never be conflated by canonicalization."""
         score, _, missing = _skills_overlap(['Python'], ['JavaScript'])
@@ -221,11 +218,11 @@ class ExperienceFitTests(TestCase):
         self.assertEqual(label, 'good fit')
 
     def test_far_under_qualified(self):
-        score, label = _experience_fit('executive', 1)
+        _score, label = _experience_fit('executive', 1)
         self.assertEqual(label, 'under-qualified')
 
     def test_far_over_qualified(self):
-        score, label = _experience_fit('entry', 20)
+        _score, label = _experience_fit('entry', 20)
         self.assertEqual(label, 'over-qualified')
 
     def test_missing_years_is_unknown(self):
@@ -360,14 +357,14 @@ class EndToEndHybridMatchTests(TestCase):
         )
 
     def _make_job(self, **overrides):
-        defaults = dict(
-            recruiter=self.recruiter, title='Backend Engineer', company_name='HybridCo',
-            description='Build APIs with Python and Django.',
-            requirements='Python, Django, PostgreSQL',
-            skills_required=['Python', 'Django', 'PostgreSQL'],
-            work_mode='onsite', experience_level='mid', location='London, UK',
-            salary_min=55000, salary_max=75000, job_type='full_time',
-        )
+        defaults = {
+            'recruiter': self.recruiter, 'title': 'Backend Engineer', 'company_name': 'HybridCo',
+            'description': 'Build APIs with Python and Django.',
+            'requirements': 'Python, Django, PostgreSQL',
+            'skills_required': ['Python', 'Django', 'PostgreSQL'],
+            'work_mode': 'onsite', 'experience_level': 'mid', 'location': 'London, UK',
+            'salary_min': 55000, 'salary_max': 75000, 'job_type': 'full_time',
+        }
         defaults.update(overrides)
         return Job.objects.create(**defaults)
 
@@ -431,3 +428,27 @@ class EndToEndHybridMatchTests(TestCase):
         self.assertIn('matched_skills', results[0])
         self.assertIn('location_compatible', results[0])
         self.assertIn('job_type_compatible', results[0])
+
+
+class MatchEndpointAccessTests(TestCase):
+    """Regression: AI-match endpoints enforce role and ownership."""
+    def setUp(self):
+        from rest_framework.test import APIClient
+
+        from accounts.models import CandidateProfile, RecruiterProfile, User
+        self.client = APIClient()
+        self.cand = User.objects.create_user(email='m.c@test.com', password='x12345678', full_name='C', role=User.CANDIDATE)
+        CandidateProfile.objects.create(user=self.cand)
+        self.rec = User.objects.create_user(email='m.r@test.com', password='x12345678', full_name='R', role=User.RECRUITER)
+        RecruiterProfile.objects.create(user=self.rec, company_name='Co')
+
+    def test_candidate_gets_matched_jobs(self):
+        self.client.force_authenticate(user=self.cand)
+        self.assertEqual(self.client.get('/api/matching/jobs/').status_code, 200)
+
+    def test_recruiter_cannot_use_candidate_matches(self):
+        self.client.force_authenticate(user=self.rec)
+        self.assertEqual(self.client.get('/api/matching/jobs/').status_code, 403)
+
+    def test_anonymous_rejected(self):
+        self.assertIn(self.client.get('/api/matching/jobs/').status_code, (401, 403))

@@ -52,4 +52,4 @@ def notify_candidate_on_status_change(sender, instance, created: bool, **kwargs)
             candidate.email, application.id, status
         )
     except Exception as exc:
-        logger.warning('Could not send status notification: %s', exc)
+        logger.warning('Could not send status notification: %s', exc, exc_info=True)

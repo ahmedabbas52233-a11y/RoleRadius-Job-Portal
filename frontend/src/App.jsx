@@ -3,6 +3,8 @@ import { Routes, Route } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import { AuthProvider } from './contexts/AuthContext'
 import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import ScrollToTop from './components/ScrollToTop'
 import ProtectedRoute from './components/ProtectedRoute'
 import ErrorBoundary from './components/ErrorBoundary'
 import EmailVerificationBanner from './components/EmailVerificationBanner'
@@ -17,10 +19,7 @@ const RecruiterDashboard = lazy(() => import('./pages/RecruiterDashboard'))
 const PostJob            = lazy(() => import('./pages/PostJob'))
 const EditJob            = lazy(() => import('./pages/EditJob'))
 const TalentSearch       = lazy(() => import('./pages/TalentSearch'))
-<<<<<<< Updated upstream
-=======
 const TeamSettings       = lazy(() => import('./pages/TeamSettings'))
->>>>>>> Stashed changes
 const CandidateProfileView = lazy(() => import('./pages/CandidateProfileView'))
 const Profile            = lazy(() => import('./pages/Profile'))
 const ForgotPassword     = lazy(() => import('./pages/ForgotPassword'))
@@ -41,7 +40,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <AuthProvider>
-        <div className="min-h-screen flex flex-col bg-gray-50">
+        <div className="min-h-screen flex flex-col">
 
           {/* Skip navigation for keyboard/screen reader users */}
           <a href="#main-content"
@@ -49,10 +48,12 @@ export default function App() {
             Skip to main content
           </a>
 
+          <ScrollToTop />
           <Navbar />
           <EmailVerificationBanner />
 
-          <main id="main-content" className="flex-1" tabIndex={-1}>
+          {/* min-h-screen keeps the footer below the fold while a page loads, so it doesn't jump */}
+          <main id="main-content" className="flex-1 min-h-screen" tabIndex={-1}>
             <ErrorBoundary>
               <Suspense fallback={<PageLoader />}>
                 <Routes>
@@ -99,14 +100,11 @@ export default function App() {
                       <TalentSearch />
                     </ProtectedRoute>
                   } />
-<<<<<<< Updated upstream
-=======
                   <Route path="/recruiter/team" element={
                     <ProtectedRoute role="recruiter">
                       <TeamSettings />
                     </ProtectedRoute>
                   } />
->>>>>>> Stashed changes
                   <Route path="/recruiter/candidates/:id" element={
                     <ProtectedRoute role="recruiter">
                       <CandidateProfileView />
@@ -118,11 +116,13 @@ export default function App() {
               </Suspense>
             </ErrorBoundary>
           </main>
+
+          <Footer />
         </div>
 
         <Toaster
           position="top-right"
-          toastOptions={{ duration: 4000, style: { fontFamily: 'Sora, sans-serif', fontSize: '14px' } }}
+          toastOptions={{ duration: 4000, style: { fontFamily: '"Plus Jakarta Sans", sans-serif', fontSize: '14px' } }}
         />
       </AuthProvider>
     </ErrorBoundary>

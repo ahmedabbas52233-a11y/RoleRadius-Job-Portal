@@ -1,9 +1,10 @@
+from django.db import IntegrityError, transaction
 from django.test import TestCase
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
 
-from accounts.models import User, CandidateProfile, RecruiterProfile
+from accounts.models import CandidateProfile, RecruiterProfile, User
 from applications.models import Application, ApplicationStatusHistory, InterviewRound
 from jobs.models import Job
 
@@ -406,9 +407,8 @@ class InterviewRoundTests(TestCase):
         """The CheckConstraint enforces 1-5 at the database level as a defense-in-depth backstop."""
         round_obj = InterviewRound.objects.create(application=self.app, round_number=1)
         round_obj.score = 10
-        with self.assertRaises(Exception):
+        with self.assertRaises(IntegrityError), transaction.atomic():
             round_obj.save()
-            round_obj.full_clean()
 
     def test_recruiter_can_delete_round(self):
         self.client.force_authenticate(user=self.recruiter)
@@ -446,3 +446,27 @@ class InterviewRoundTests(TestCase):
         self.assertEqual(round_data['feedback'], 'Great candidate')
         self.assertEqual(round_data['score'], 5)
         self.assertEqual(round_data['interviewer_name'], 'Jane Doe')
+
+
+class InterviewScoreValidationTests(TestCase):
+    """Regression: score outside 1-5 must be a clean 400, not stored / a DB 500."""
+    def setUp(self):
+        self.client = APIClient()
+        self.recruiter = make_recruiter('score.rec@test.com')
+        self.candidate = make_candidate('score.cand@test.com')
+        self.app = make_application(self.candidate, make_job(self.recruiter))
+        self.client.force_authenticate(user=self.recruiter)
+        res = self.client.post(reverse('interview_rounds', kwargs={'application_pk': self.app.pk}),
+                               {'round_type': 'screen'}, format='json')
+        self.url = reverse('interview_round_detail', kwargs={'application_pk': self.app.pk, 'round_pk': res.data['id']})
+
+    def test_score_above_range_rejected(self):
+        self.assertEqual(self.client.patch(self.url, {'score': 9}, format='json').status_code, 400)
+
+    def test_score_zero_rejected(self):
+        self.assertEqual(self.client.patch(self.url, {'score': 0}, format='json').status_code, 400)
+
+    def test_valid_score_saved(self):
+        res = self.client.patch(self.url, {'score': 4}, format='json')
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.data['score'], 4)

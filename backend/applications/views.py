@@ -1,24 +1,26 @@
 import logging
+from typing import Any, cast
 
-from rest_framework import generics, status
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
+from django.core.exceptions import ObjectDoesNotExist
+from django.db import models, transaction
 from django.shortcuts import get_object_or_404
-from django.db import transaction, models
+from rest_framework import generics, status
+from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from accounts.permissions import CanManageJobs, IsCandidate, IsRecruiter
+from jobs.models import Job
 
 from .models import Application, ApplicationStatusHistory, InterviewRound
 from .serializers import (
-    ApplicationCreateSerializer, ApplicationCandidateSerializer,
-    ApplicationRecruiterSerializer, ApplicationStatusUpdateSerializer,
-    InterviewRoundRecruiterSerializer, InterviewRoundCreateSerializer,
+    ApplicationCandidateSerializer,
+    ApplicationCreateSerializer,
+    ApplicationRecruiterSerializer,
+    ApplicationStatusUpdateSerializer,
+    InterviewRoundCreateSerializer,
+    InterviewRoundRecruiterSerializer,
 )
-from jobs.models import Job
-<<<<<<< Updated upstream
-from accounts.permissions import IsCandidate, IsRecruiter
-=======
-from accounts.permissions import IsCandidate, IsRecruiter, CanManageJobs
->>>>>>> Stashed changes
 
 logger = logging.getLogger('roleradius')
 
@@ -41,7 +43,7 @@ class ApplyToJobView(APIView):
             from matching.engine import compute_match_score
             match_score = compute_match_score(request.user, job)
         except Exception as exc:
-            logger.warning('Match score failed for user %s / job %s: %s', request.user.id, job_id, exc)
+            logger.warning('Match score failed for user %s / job %s: %s', request.user.id, job_id, exc, exc_info=True)
 
         application = serializer.save(
             job=job,
@@ -56,8 +58,8 @@ class ApplyToJobView(APIView):
                 if profile.cv:
                     application.cv_url = profile.cv.url
                     application.save(update_fields=['cv_url'])
-            except Exception:
-                pass
+            except ObjectDoesNotExist:
+                logger.info('User %s has no candidate profile; no CV linked', request.user.id)
 
         ApplicationStatusHistory.objects.create(
             application=application,
@@ -147,13 +149,14 @@ class UpdateApplicationStatusView(APIView):
         )
         serializer.is_valid(raise_exception=True)
         old_status = application.status
-        new_status = serializer.validated_data.get('status', old_status)
+        validated = cast(dict[str, Any], serializer.validated_data)
+        new_status = validated.get('status', old_status)
         if not application.can_transition_to(new_status):
             return Response(
                 {'detail': f'Cannot move from "{old_status}" to "{new_status}".'},
                 status=400,
             )
-        note = serializer.validated_data.pop('note', '')
+        note = validated.pop('note', '')
         serializer.save()
         if old_status != application.status:
             ApplicationStatusHistory.objects.create(
@@ -178,11 +181,7 @@ class BulkUpdateApplicationStatusView(APIView):
     skipped and reported back, not silently forced or allowed to break the
     whole batch.
     """
-<<<<<<< Updated upstream
-    permission_classes = [IsRecruiter]
-=======
     permission_classes = [IsRecruiter, CanManageJobs]
->>>>>>> Stashed changes
 
     @transaction.atomic
     def patch(self, request):
@@ -302,8 +301,6 @@ class InterviewRoundListCreateView(APIView):
         return Response(InterviewRoundRecruiterSerializer(rounds, many=True).data)
 
     def post(self, request, application_pk):
-<<<<<<< Updated upstream
-=======
         # GET stays open to a team's read-only VIEWER role (they should be
         # able to see the interview schedule); only creating a round is
         # gated -- checked explicitly here rather than at class level,
@@ -314,7 +311,6 @@ class InterviewRoundListCreateView(APIView):
                 {'detail': 'Your role on this team is read-only and cannot make changes.'},
                 status=status.HTTP_403_FORBIDDEN
             )
->>>>>>> Stashed changes
         application = get_object_or_404(
             Application, pk=application_pk, job__in=Job.objects.manageable_by(request.user)
         )
@@ -337,11 +333,7 @@ class InterviewRoundListCreateView(APIView):
 
 class InterviewRoundDetailView(APIView):
     """Update (outcome/feedback/score/reschedule) or delete a single interview round."""
-<<<<<<< Updated upstream
-    permission_classes = [IsRecruiter]
-=======
     permission_classes = [IsRecruiter, CanManageJobs]
->>>>>>> Stashed changes
 
     def _get_round(self, request, application_pk, round_pk):
         return get_object_or_404(

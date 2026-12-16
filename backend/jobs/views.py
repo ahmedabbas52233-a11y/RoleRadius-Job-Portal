@@ -1,22 +1,27 @@
-from rest_framework import generics, filters, status, permissions
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from django_filters.rest_framework import DjangoFilterBackend, FilterSet, CharFilter, ChoiceFilter, BooleanFilter
 from django.db.models import Count
 from django.shortcuts import get_object_or_404
 from django_filters import rest_framework as django_filters
+from django_filters.rest_framework import (
+    BooleanFilter,
+    CharFilter,
+    ChoiceFilter,
+    DjangoFilterBackend,
+    FilterSet,
+)
+from rest_framework import filters, generics, permissions, status
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from accounts.models import User
+from accounts.permissions import CanManageJobs, IsRecruiter
 
 from .models import Job, SavedJob
 from .serializers import (
-    JobListSerializer, JobDetailSerializer,
-    JobCreateUpdateSerializer, SavedJobSerializer
+    JobCreateUpdateSerializer,
+    JobDetailSerializer,
+    JobListSerializer,
+    SavedJobSerializer,
 )
-from accounts.models import User
-<<<<<<< Updated upstream
-from accounts.permissions import IsRecruiter
-=======
-from accounts.permissions import IsRecruiter, CanManageJobs
->>>>>>> Stashed changes
 
 
 class JobFilter(FilterSet):
@@ -61,7 +66,7 @@ def _annotate_jobs(queryset, user):
 class JobListView(generics.ListAPIView):
     serializer_class = JobListSerializer
     permission_classes = [permissions.AllowAny]
-    filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]  # pyright: ignore[reportAssignmentType]  # django-filter's backend does not match DRF's stub protocol
     filterset_class = JobFilter
     search_fields = ['title', 'company_name', 'description', 'skills_required', 'location', 'category']
     ordering_fields = ['created_at', 'salary_min', 'views_count']

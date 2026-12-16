@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
-from .models import User, CandidateProfile, RecruiterProfile, PasswordResetToken
+
+from .models import CandidateProfile, PasswordResetToken, RecruiterProfile, User
 
 
 @admin.register(User)

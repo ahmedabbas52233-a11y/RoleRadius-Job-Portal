@@ -167,9 +167,9 @@ export default function EditJob() {
             <div className="flex flex-wrap gap-2 mb-3">
               {skills.map(s => (
                 <span key={s} className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-sm font-medium"
-                  style={{ background: 'var(--primary-light)', color: 'var(--primary-dark)', border: '1px solid rgba(99,102,241,.2)' }}>
+                  style={{ background: 'var(--primary-light)', color:'var(--primary-text)', border: '1px solid rgba(0,0,0,.25)' }}>
                   {s}
-                  <button type="button" onClick={() => setSkills(p => p.filter(x => x !== s))} aria-label={`Remove ${s}`} className="hover:text-red-500">
+                  <button type="button" onClick={() => setSkills(p => p.filter(x => x !== s))} aria-label={`Remove ${s}`} className="hover:text-red-500 tap-target -my-1 -mr-1.5">
                     <X className="w-3.5 h-3.5" />
                   </button>
                 </span>
@@ -179,7 +179,7 @@ export default function EditJob() {
               <input value={skillInput} onChange={e => setSkillInput(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addSkill(skillInput) } }}
                 className="input flex-1" placeholder="Add required skill (Enter to add)" />
-              <button type="button" onClick={() => addSkill(skillInput)} className="btn-secondary px-3">
+              <button type="button" onClick={() => addSkill(skillInput)} className="btn-secondary px-3" aria-label="Add skill">
                 <PlusCircle className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>

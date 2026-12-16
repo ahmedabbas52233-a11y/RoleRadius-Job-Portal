@@ -1,0 +1,10 @@
+# RoleRadius: public job pages can be indexed; private areas cannot.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /recruiter/
+Disallow: /reset-password/
+Disallow: /verify-email/

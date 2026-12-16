@@ -3,7 +3,7 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
 
-from accounts.models import User, CandidateProfile, RecruiterProfile
+from accounts.models import CandidateProfile, RecruiterProfile, User
 from jobs.models import Job, SavedJob
 
 
@@ -129,6 +129,17 @@ class JobUpdateDeleteTests(TestCase):
         self.assertEqual(res.status_code, status.HTTP_200_OK)
         self.assertFalse(res.data['is_active'])
 
+    def test_deleted_job_leaves_dashboard_and_cannot_be_republished(self):
+        self.client.force_authenticate(user=self.recruiter)
+        res = self.client.delete(reverse('job_delete', kwargs={'pk': self.job.pk}))
+        self.assertEqual(res.status_code, status.HTTP_204_NO_CONTENT)
+        mine = self.client.get(reverse('my_jobs')).data
+        rows = mine.get('results', mine) if isinstance(mine, dict) else mine
+        self.assertNotIn(str(self.job.pk), [str(j['id']) for j in rows])
+        # Toggling it back to "Live" must not resurrect it
+        res = self.client.post(reverse('job_toggle', kwargs={'pk': self.job.pk}))
+        self.assertEqual(res.status_code, status.HTTP_404_NOT_FOUND)
+
 
 class SaveJobTests(TestCase):
     def setUp(self):
@@ -193,8 +204,10 @@ class JobUpdateRescoresApplicationsTests(TestCase):
         )
         self.assertEqual(res.status_code, status.HTTP_200_OK)
         self.app.refresh_from_db()
-        self.assertIsNotNone(self.app.match_score)
-        self.assertGreater(self.app.match_score, 1.0)
+        score = self.app.match_score
+        if score is None:
+            self.fail('match_score was not computed')
+        self.assertGreater(score, 1.0)
 
 
 class JobTypeChoicesConsistencyTests(TestCase):
@@ -244,7 +257,7 @@ class JobListOrderingRegressionTests(TestCase):
         second = make_job(recruiter, title='Newer Job')
 
         res = client.get(reverse('my_jobs'))
-        results = res.data['results'] if 'results' in res.data else res.data
+        results = res.data.get('results', res.data) if isinstance(res.data, dict) else res.data
         ids_in_order = [r['id'] for r in results]
         self.assertEqual(
             ids_in_order.index(str(second.id)),
@@ -262,7 +275,7 @@ class JobListOrderingRegressionTests(TestCase):
         second = make_job(recruiter, title='Newer Public Job')
 
         res = client.get(reverse('job_list'))
-        results = res.data['results'] if 'results' in res.data else res.data
+        results = res.data.get('results', res.data) if isinstance(res.data, dict) else res.data
         ids_in_order = [r['id'] for r in results]
         self.assertEqual(
             ids_in_order.index(str(second.id)),

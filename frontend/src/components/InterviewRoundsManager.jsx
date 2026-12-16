@@ -13,9 +13,9 @@ const ROUND_TYPES = [
 ]
 
 const OUTCOME_META = {
-  pending: { color: '#6b7280', bg: '#f3f4f6', label: 'Pending' },
-  passed:  { color: '#065f46', bg: '#d1fae5', label: 'Passed' },
-  failed:  { color: '#991b1b', bg: '#fee2e2', label: 'Failed' },
+  pending: { color: '#aaaaaa', bg: '#2a2a2a', label: 'Pending' },
+  passed:  { color: '#6ee7b7', bg: 'rgba(52,211,153,.14)', label: 'Passed' },
+  failed:  { color: '#fca5a5', bg: 'rgba(248,113,113,.14)', label: 'Failed' },
 }
 
 function RoundRow({ applicationId, round, onUpdated, onDeleted }) {
@@ -81,7 +81,7 @@ function RoundRow({ applicationId, round, onUpdated, onDeleted }) {
             {OUTCOME_META[o].label}
           </button>
         ))}
-        <button onClick={() => setEditingFeedback(!editingFeedback)} className="text-xs px-2 py-1 rounded-lg font-semibold ml-auto" style={{ color: 'var(--primary)' }}>
+        <button onClick={() => setEditingFeedback(!editingFeedback)} className="text-xs px-2 py-1 rounded-lg font-semibold ml-auto" style={{ color: 'var(--primary-text)' }}>
           {round.feedback || round.score ? 'Edit feedback' : '+ Feedback'}
         </button>
       </div>
@@ -109,13 +109,6 @@ function RoundRow({ applicationId, round, onUpdated, onDeleted }) {
   )
 }
 
-/**
- * Recruiter-facing interview round manager. Full CRUD: add a round, set
- * outcome, leave private scorecard feedback, delete a round. This is the
- * "real" structured-interview feature — Application.interview_date (the
- * single datetime field) still exists for the simple one-shot flow, this
- * is the richer opt-in layer on top of it.
- */
 export default function InterviewRoundsManager({ applicationId, rounds: initialRounds }) {
   const [rounds, setRounds] = useState(initialRounds || [])
   const [showAdd, setShowAdd] = useState(false)
@@ -152,7 +145,7 @@ export default function InterviewRoundsManager({ applicationId, rounds: initialR
         <p className="text-xs font-semibold flex items-center gap-1.5" style={{ color: 'var(--text-2)' }}>
           <CalendarClock className="w-3.5 h-3.5" aria-hidden="true" /> Interview rounds
         </p>
-        <button onClick={() => setShowAdd(!showAdd)} className="flex items-center gap-1 text-xs font-semibold" style={{ color: 'var(--primary)' }}>
+        <button onClick={() => setShowAdd(!showAdd)} className="flex items-center gap-1 text-xs font-semibold" style={{ color: 'var(--primary-text)' }}>
           <Plus className="w-3 h-3" aria-hidden="true" /> Add round
         </button>
       </div>

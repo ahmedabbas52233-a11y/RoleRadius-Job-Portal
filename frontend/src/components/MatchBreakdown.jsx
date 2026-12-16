@@ -1,20 +1,20 @@
 import { Check, X, Minus } from 'lucide-react'
 
 const EXPERIENCE_FIT_COLOR = {
-  'good fit':                 { bg: '#d1fae5', color: '#065f46' },
-  'slightly under-qualified': { bg: '#fef3c7', color: '#92400e' },
-  'slightly over-qualified':  { bg: '#fef3c7', color: '#92400e' },
-  'under-qualified':          { bg: '#fee2e2', color: '#991b1b' },
-  'over-qualified':           { bg: '#fee2e2', color: '#991b1b' },
-  unknown:                    { bg: '#f3f4f6', color: '#6b7280' },
+  'good fit':                 { bg: 'rgba(52,211,153,.14)', color: '#6ee7b7' },
+  'slightly under-qualified': { bg: 'rgba(251,191,36,.14)', color: '#fcd34d' },
+  'slightly over-qualified':  { bg: 'rgba(251,191,36,.14)', color: '#fcd34d' },
+  'under-qualified':          { bg: 'rgba(248,113,113,.14)', color: '#fca5a5' },
+  'over-qualified':           { bg: 'rgba(248,113,113,.14)', color: '#fca5a5' },
+  unknown:                    { bg: '#2a2a2a', color: '#aaaaaa' },
 }
 
 function CompatChip({ label, state }) {
   const cfg = state === true
-    ? { bg: '#d1fae5', color: '#065f46', Icon: Check }
+    ? { bg: 'rgba(52,211,153,.14)', color: '#6ee7b7', Icon: Check }
     : state === false
-      ? { bg: '#fee2e2', color: '#991b1b', Icon: X }
-      : { bg: '#f3f4f6', color: '#6b7280', Icon: Minus }
+      ? { bg: 'rgba(248,113,113,.14)', color: '#fca5a5', Icon: X }
+      : { bg: '#2a2a2a', color: '#aaaaaa', Icon: Minus }
   return (
     <span className="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium" style={{ background: cfg.bg, color: cfg.color }}>
       <cfg.Icon className="w-3 h-3" aria-hidden="true" />{label}
@@ -39,12 +39,12 @@ export default function MatchBreakdown({ breakdown }) {
       {hasSkills && (
         <div className="flex flex-wrap gap-1.5 mb-2">
           {breakdown.matched_skills?.map((s) => (
-            <span key={`m-${s}`} className="flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium" style={{ background: '#d1fae5', color: '#065f46' }}>
+            <span key={`m-${s}`} className="flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium" style={{ background: 'rgba(52,211,153,.14)', color: '#6ee7b7' }}>
               <Check className="w-2.5 h-2.5" aria-hidden="true" />{s}
             </span>
           ))}
           {breakdown.missing_skills?.map((s) => (
-            <span key={`x-${s}`} className="flex items-center gap-1 px-2 py-0.5 rounded-md text-xs" style={{ background: '#f3f4f6', color: '#9ca3af', textDecoration: 'line-through' }}>
+            <span key={`x-${s}`} className="flex items-center gap-1 px-2 py-0.5 rounded-md text-xs" style={{ background: '#2a2a2a', color: '#999999', textDecoration: 'line-through' }}>
               {s}
             </span>
           ))}
@@ -56,8 +56,15 @@ export default function MatchBreakdown({ breakdown }) {
           state={breakdown.location_compatible}
         />
         <span className="px-2 py-1 rounded-lg text-xs font-medium capitalize" style={{ background: fitColor.bg, color: fitColor.color }}>{breakdown.experience_fit}</span>
+        {breakdown.job_type_compatible !== undefined && (
+          <CompatChip
+            label={breakdown.job_type_compatible === true ? 'Job type match' : breakdown.job_type_compatible === false ? 'Job type mismatch' : 'Job type not compared'}
+            state={breakdown.job_type_compatible}
+          />
+        )}
+        {/* null means the job or your profile has no salary, so it was not compared */}
         <CompatChip
-          label={breakdown.salary_compatible === true ? 'Salary in range' : breakdown.salary_compatible === false ? 'Salary mismatch' : 'Salary unknown'}
+          label={breakdown.salary_compatible === true ? 'Salary in range' : breakdown.salary_compatible === false ? 'Salary mismatch' : 'Salary not compared'}
           state={breakdown.salary_compatible}
         />
       </div>

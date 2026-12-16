@@ -51,13 +51,15 @@ safety net in case a signal is ever missed.
 """
 from __future__ import annotations
 
+import logging
 import re
-from typing import Optional
 
 from django.core.cache import cache
 from scipy.sparse import csr_matrix
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+
+logger = logging.getLogger('roleradius')
 
 CACHE_TTL = 600  # 10 minutes -- safety net on top of signal-driven invalidation
 JOB_CORPUS_CACHE_KEY = 'matching:job_corpus:v3'
@@ -79,7 +81,7 @@ WEIGHTS = {
 }
 
 
-def clean_text(text: Optional[str]) -> str:
+def clean_text(text: str | None) -> str:
     """Normalise text for TF-IDF processing."""
     if not text:
         return ""
@@ -106,7 +108,7 @@ def invalidate_candidate_corpus_cache() -> None:
 
 # -- Structured compatibility signals ----------------------------------------
 
-def _years_to_band(years: Optional[int]) -> Optional[str]:
+def _years_to_band(years: int | None) -> str | None:
     """Bucket raw years-of-experience into the same bands Job.experience_level uses.
 
     This is a heuristic, not a precise mapping -- "Lead/Principal" or
@@ -126,7 +128,7 @@ def _years_to_band(years: Optional[int]) -> Optional[str]:
     return 'executive'
 
 
-def _experience_fit(job_level: str, years: Optional[int]) -> tuple[float, str]:
+def _experience_fit(job_level: str, years: int | None) -> tuple[float, str]:
     """Return (score 0-1, human label) for how a candidate's experience fits a job's level."""
     band = _years_to_band(years)
     if band is None or not job_level:
@@ -150,7 +152,7 @@ def _experience_fit(job_level: str, years: Optional[int]) -> tuple[float, str]:
 
 def _location_compatibility(
     job_location: str, job_work_mode: str, candidate_location: str
-) -> tuple[float, Optional[bool]]:
+) -> tuple[float, bool | None]:
     """Return (score 0-1, True/False/None-unknown) for location fit.
 
     Remote jobs are always location-compatible. Otherwise compares the
@@ -173,9 +175,9 @@ def _location_compatibility(
 
 
 def _salary_compatibility(
-    job_min: Optional[int], job_max: Optional[int],
-    cand_min: Optional[int], cand_max: Optional[int],
-) -> tuple[float, Optional[bool]]:
+    job_min: int | None, job_max: int | None,
+    cand_min: int | None, cand_max: int | None,
+) -> tuple[float, bool | None]:
     """Return (score 0-1, True/False/None-unknown) for salary range overlap.
 
     None (neutral, unknown) when either side hasn't stated a number -- a
@@ -195,7 +197,7 @@ def _salary_compatibility(
     return 0.2, False
 
 
-def _job_type_compatibility(job_type: str, desired_job_types: Optional[list]) -> tuple[float, Optional[bool]]:
+def _job_type_compatibility(job_type: str, desired_job_types: list | None) -> tuple[float, bool | None]:
     """Return (score 0-1, True/False/None-unknown) for job-type fit.
 
     None (neutral, unknown) when the candidate hasn't stated any
@@ -248,8 +250,6 @@ SKILL_SYNONYMS: dict[str, list[str]] = {
     'power bi': ['powerbi'],
     'scikit-learn': ['sklearn', 'scikit learn'],
     'pytorch': ['torch'],
-<<<<<<< Updated upstream
-=======
     # -- Added: frontend frameworks/tooling --
     'next.js': ['nextjs', 'next js'],
     'nuxt.js': ['nuxtjs', 'nuxt js'],
@@ -282,7 +282,6 @@ SKILL_SYNONYMS: dict[str, list[str]] = {
     'search engine optimization': ['seo'],
     'user acceptance testing': ['uat'],
     'agile software development': ['agile'],
->>>>>>> Stashed changes
 }
 
 
@@ -389,9 +388,9 @@ _JOB_FIELDS = [
     'work_mode', 'experience_level', 'location', 'salary_min', 'salary_max', 'job_type',
 ]
 _CANDIDATE_FIELDS = [
-    'id', 'headline', 'bio', 'skills', 'cv_text',
+    'id', 'headline', 'bio', 'skills', 'cv_text', 'avatar',
     'location', 'experience_years', 'desired_salary_min', 'desired_salary_max',
-    'desired_job_types', 'user__id', 'user__full_name',
+    'desired_job_types', 'open_to_work', 'visibility', 'user__id', 'user__full_name',
 ]
 
 
@@ -497,6 +496,13 @@ def compute_match_breakdown(candidate_user, job) -> dict:
             'salary_compatible': signals['salary_compatible'],
         }
     except Exception:
+        # Deliberately broad: this is a defensive boundary for a
+        # list-rendering endpoint -- one malformed candidate profile or
+        # job (missing relation, unexpected TF-IDF/sklearn edge case)
+        # should degrade this one match to "unknown" rather than crash the
+        # whole applicant list for a recruiter. Logged so failures stay
+        # observable instead of silently disappearing.
+        logger.exception('compute_match_breakdown failed for candidate=%s job=%s', getattr(candidate_user, 'id', None), getattr(job, 'id', None))
         return {
             'score': 0.0, 'matched_skills': [], 'missing_skills': [],
             'location_compatible': None, 'experience_fit': 'unknown',
@@ -579,6 +585,11 @@ def get_matched_jobs_for_candidate(
             })
         return results
     except Exception:
+        # Deliberately broad -- see compute_match_breakdown's comment above.
+        # A failure ranking one candidate's matches shouldn't 500 their
+        # whole "Matches for you" page; degrading to an empty list is the
+        # right fallback, but it's logged so the failure is still visible.
+        logger.exception('get_matched_jobs_for_candidate failed for candidate=%s', getattr(candidate_user, 'id', None))
         return []
 
 
@@ -651,6 +662,10 @@ def get_matched_candidates_for_job(
             })
         return results
     except Exception:
+        # Deliberately broad -- same rationale as the two matching
+        # functions above: a failure ranking candidates for one job
+        # shouldn't 500 a recruiter's whole matched-candidates view.
+        logger.exception('get_matched_candidates_for_job failed for job=%s', getattr(job, 'id', None))
         return []
 
 
@@ -667,4 +682,12 @@ def batch_score_applications(job) -> None:
             application.match_score = score
             application.save(update_fields=['match_score'])
         except Exception:
+            # Deliberately broad -- one candidate's malformed profile
+            # shouldn't stop the rest of the batch from being re-scored
+            # after a job edit. Logged (not silently swallowed) so a
+            # systematic failure across many applications is still visible.
+            logger.exception(
+                'batch_score_applications failed to re-score application=%s job=%s',
+                getattr(application, 'id', None), getattr(job, 'id', None)
+            )
             continue

@@ -9,10 +9,10 @@ import toast from 'react-hot-toast'
 import ConfirmDialog from '../components/ConfirmDialog'
 
 const ROLE_META = {
-  owner:  { label: 'Owner',  color: '#92400e', bg: '#fef3c7', Icon: Crown },
-  admin:  { label: 'Admin',  color: '#1e40af', bg: '#dbeafe', Icon: Shield },
-  member: { label: 'Member', color: '#374151', bg: '#f3f4f6', Icon: Users },
-  viewer: { label: 'Viewer', color: '#6b7280', bg: '#f3f4f6', Icon: Eye },
+  owner:  { label: 'Owner',  color: '#fcd34d', bg: 'rgba(251,191,36,.14)', Icon: Crown },
+  admin:  { label: 'Admin',  color: '#93c5fd', bg: 'rgba(96,165,250,.14)', Icon: Shield },
+  member: { label: 'Member', color: '#c4c4c4', bg: '#2a2a2a', Icon: Users },
+  viewer: { label: 'Viewer', color: '#aaaaaa', bg: '#2a2a2a', Icon: Eye },
 }
 
 const ASSIGNABLE_ROLES = ['admin', 'member', 'viewer']
@@ -62,7 +62,7 @@ function TeammateRow({ teammate, myRole, myUserId, onRemoved, onRoleChanged }) {
     <>
       <div className="flex items-center justify-between gap-3 p-3 rounded-xl" style={{ background: 'var(--surface-2)' }}>
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 font-bold text-sm text-white" style={{ background: 'linear-gradient(135deg,#6366f1,#a855f7)' }}>
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 font-bold text-sm text-white" style={{ background: 'var(--primary)' }}>
             {teammate.full_name?.[0]?.toUpperCase()}
           </div>
           <div className="min-w-0">
@@ -210,7 +210,7 @@ export default function TeamSettings() {
   const load = useCallback(() => {
     setLoading(true)
     authAPI.getMyCompany()
-      .then(({ data }) => setCompany(data))
+      .then(({ status, data }) => setCompany(status === 204 ? null : data))
       .catch((err) => { if (err.response?.status === 404) setCompany(null) })
       .finally(() => setLoading(false))
   }, [])
@@ -250,14 +250,14 @@ export default function TeamSettings() {
 
   return (
     <div style={{ background: 'var(--surface-2)', minHeight: '100vh' }}>
-      <div style={{ background: 'linear-gradient(135deg,#1e1b4b,#4c1d95)', padding: '32px 0 56px' }}>
+      <div style={{ background: 'linear-gradient(180deg,#202020,#1c1c1c)', padding: '32px 0 56px' }}>
         <div className="page-container">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: 'rgba(255,255,255,.15)' }}>
               <Users className="w-6 h-6 text-white" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-sm font-semibold" style={{ color: 'rgba(165,180,252,.8)' }}>Recruiting team</p>
+              <p className="text-sm font-semibold" style={{ color: 'var(--primary-text)' }}>Recruiting team</p>
               <h1 className="font-extrabold text-white" style={{ fontSize: 'clamp(1.25rem,3vw,1.75rem)', letterSpacing: '-.02em' }}>Team Settings</h1>
             </div>
           </div>
@@ -292,7 +292,7 @@ export default function TeamSettings() {
                 </div>
               )}
 
-              <button onClick={() => setLeaveConfirm(true)} className="flex items-center gap-1.5 text-xs font-semibold mt-4" style={{ color: '#dc2626' }}>
+              <button onClick={() => setLeaveConfirm(true)} className="flex items-center gap-1.5 text-xs font-semibold mt-4" style={{ color: '#f87171' }}>
                 <LogOut className="w-3.5 h-3.5" aria-hidden="true" /> Leave this team
               </button>
             </div>

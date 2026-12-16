@@ -18,22 +18,21 @@ class SecurityAuditMiddleware:
         duration_ms = int((time.monotonic() - start) * 1000)
 
         # Log auth events
-        if request.path.startswith('/api/auth/'):
-            if request.method == 'POST' and 'login' in request.path:
-                if response.status_code == 200:
-                    security_log.info(
-                        'LOGIN_SUCCESS ip=%s user=%s duration=%dms',
-                        self._get_ip(request),
-                        getattr(getattr(request, 'user', None), 'email', 'anonymous'),
-                        duration_ms,
-                    )
-                elif response.status_code in (400, 401, 429):
-                    security_log.warning(
-                        'LOGIN_FAILURE ip=%s status=%d duration=%dms',
-                        self._get_ip(request),
-                        response.status_code,
-                        duration_ms,
-                    )
+        if request.path.startswith('/api/auth/') and request.method == 'POST' and 'login' in request.path:
+            if response.status_code == 200:
+                security_log.info(
+                    'LOGIN_SUCCESS ip=%s user=%s duration=%dms',
+                    self._get_ip(request),
+                    getattr(getattr(request, 'user', None), 'email', 'anonymous'),
+                    duration_ms,
+                )
+            elif response.status_code in (400, 401, 429):
+                security_log.warning(
+                    'LOGIN_FAILURE ip=%s status=%d duration=%dms',
+                    self._get_ip(request),
+                    response.status_code,
+                    duration_ms,
+                )
 
         # Log 403 permission denials
         if response.status_code == 403:

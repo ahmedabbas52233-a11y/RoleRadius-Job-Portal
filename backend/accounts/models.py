@@ -1,7 +1,12 @@
-from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
+import uuid
+
+from django.contrib.auth.models import (
+    AbstractBaseUser,
+    BaseUserManager,
+    PermissionsMixin,
+)
 from django.db import models
 from django.utils import timezone
-import uuid
 
 
 class UserManager(BaseUserManager):
@@ -35,8 +40,9 @@ class User(AbstractBaseUser, PermissionsMixin):
     email            = models.EmailField(unique=True)
     full_name        = models.CharField(max_length=150)
     role             = models.CharField(max_length=20, choices=ROLE_CHOICES, default=CANDIDATE)
-    is_active        = models.BooleanField(default=True)
-    is_staff         = models.BooleanField(default=False)
+    # AbstractBaseUser annotates these as plain bool; Django swaps in the field value at runtime.
+    is_active        = models.BooleanField(default=True)  # pyright: ignore[reportAssignmentType]
+    is_staff         = models.BooleanField(default=False)  # pyright: ignore[reportAssignmentType]
     is_email_verified = models.BooleanField(default=False)
     date_joined      = models.DateTimeField(default=timezone.now)
     last_login       = models.DateTimeField(null=True, blank=True)
@@ -105,6 +111,27 @@ class CandidateProfile(models.Model):
     # silently ignored (previously a CharField that was never validated
     # against Job's choices and was never used in scoring at all).
     desired_job_types  = models.JSONField(default=list, blank=True)
+    # open_to_work stays a plain, independently-settable boolean for full
+    # backward compatibility -- every existing query in matching/engine.py,
+    # accounts/views.py, etc. filters on it directly and continues to work
+    # unchanged. `visibility` is the newer, more expressive field: it lets
+    # a candidate distinguish "actively looking" from "not searching, but
+    # open if the right thing comes along" -- a real gap the binary toggle
+    # had (see CompanyRoleTests-era review notes). The two fields are kept
+    # in sync only at the API layer (CandidateProfileUpdateSerializer),
+    # not via a model-level save() override -- that keeps direct ORM
+    # manipulation (tests, scripts, admin) simple and predictable, rather
+    # than having every profile.save() silently recompute open_to_work
+    # from whatever visibility happened to be.
+    ACTIVELY_LOOKING = 'actively_looking'
+    OPEN_TO_OFFERS   = 'open_to_offers'
+    NOT_VISIBLE      = 'not_visible'
+    VISIBILITY_CHOICES = [
+        (ACTIVELY_LOOKING, 'Actively looking'),
+        (OPEN_TO_OFFERS,   'Open to offers'),
+        (NOT_VISIBLE,      'Not visible to recruiters'),
+    ]
+    visibility       = models.CharField(max_length=20, choices=VISIBILITY_CHOICES, default=OPEN_TO_OFFERS)
     open_to_work     = models.BooleanField(default=True)
     created_at       = models.DateTimeField(auto_now_add=True)
     updated_at       = models.DateTimeField(auto_now=True)
@@ -202,12 +229,9 @@ class RecruiterProfile(models.Model):
     company             = models.ForeignKey(
         Company, on_delete=models.SET_NULL, null=True, blank=True, related_name='recruiters'
     )
-<<<<<<< Updated upstream
-=======
     # Blank when company is None (role is meaningless for a solo recruiter).
     # Set to OWNER on company creation, MEMBER on joining via code.
     company_role        = models.CharField(max_length=10, choices=COMPANY_ROLE_CHOICES, blank=True)
->>>>>>> Stashed changes
     created_at          = models.DateTimeField(auto_now_add=True)
     updated_at          = models.DateTimeField(auto_now=True)
 

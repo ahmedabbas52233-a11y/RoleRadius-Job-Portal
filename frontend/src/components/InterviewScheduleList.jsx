@@ -2,18 +2,11 @@ import { CalendarClock, CheckCircle2, XCircle, Clock } from 'lucide-react'
 import { format } from 'date-fns'
 
 const OUTCOME_META = {
-  pending: { color: '#6b7280', bg: '#f3f4f6', Icon: Clock },
-  passed:  { color: '#065f46', bg: '#d1fae5', Icon: CheckCircle2 },
-  failed:  { color: '#991b1b', bg: '#fee2e2', Icon: XCircle },
+  pending: { color: '#aaaaaa', bg: '#2a2a2a', Icon: Clock },
+  passed:  { color: '#6ee7b7', bg: 'rgba(52,211,153,.14)', Icon: CheckCircle2 },
+  failed:  { color: '#fca5a5', bg: 'rgba(248,113,113,.14)', Icon: XCircle },
 }
 
-/**
- * Read-only interview schedule for a candidate's own application. Only
- * ever receives the candidate-facing serializer's fields (round_type,
- * scheduled_at, outcome) — feedback/score/interviewer_name are stripped
- * server-side before this ever sees them, so there's nothing to
- * accidentally leak here even if the prop shape changes upstream.
- */
 export default function InterviewScheduleList({ rounds }) {
   if (!rounds?.length) return null
   return (

@@ -4,13 +4,14 @@ Account tests: auth, profiles, CV upload, password reset.
 """
 from django.test import TestCase
 from django.urls import reverse
-from rest_framework.test import APIClient
 from rest_framework import status
-from .models import User, CandidateProfile, RecruiterProfile
+from rest_framework.test import APIClient
+
+from .models import CandidateProfile, RecruiterProfile, User
 
 
 def make_candidate(**kwargs):
-    defaults = dict(email='candidate@test.com', full_name='Test Candidate', role=User.CANDIDATE)
+    defaults = {'email': 'candidate@test.com', 'full_name': 'Test Candidate', 'role': User.CANDIDATE}
     defaults.update(kwargs)
     user = User.objects.create_user(password='testpass123', **defaults)
     CandidateProfile.objects.create(user=user)
@@ -18,7 +19,7 @@ def make_candidate(**kwargs):
 
 
 def make_recruiter(**kwargs):
-    defaults = dict(email='recruiter@test.com', full_name='Test Recruiter', role=User.RECRUITER)
+    defaults = {'email': 'recruiter@test.com', 'full_name': 'Test Recruiter', 'role': User.RECRUITER}
     defaults.update(kwargs)
     user = User.objects.create_user(password='testpass123', **defaults)
     RecruiterProfile.objects.create(user=user, company_name='Test Corp')
@@ -26,11 +27,8 @@ def make_recruiter(**kwargs):
 
 
 def clear_axes():
-    try:
-        from axes.models import AccessAttempt
-        AccessAttempt.objects.all().delete()
-    except Exception:
-        pass
+    from axes.models import AccessAttempt
+    AccessAttempt.objects.all().delete()
 
 
 class RegisterTests(TestCase):
@@ -47,6 +45,24 @@ class RegisterTests(TestCase):
         self.assertEqual(res.status_code, status.HTTP_201_CREATED)
         self.assertIn('user', res.data)
         self.assertTrue(User.objects.filter(email='new@test.com').exists())
+
+    def test_register_candidate_with_blank_company_name(self):
+        # The sign-up form used to send company_name='' for candidates
+        res = self.client.post(self.url, {
+            'email': 'blank@test.com', 'password': 'testpass123',
+            'confirm_password': 'testpass123',
+            'full_name': 'Blank Company', 'role': 'candidate', 'company_name': '',
+        }, format='json')
+        self.assertEqual(res.status_code, status.HTTP_201_CREATED)
+
+    def test_register_recruiter_needs_company_name(self):
+        res = self.client.post(self.url, {
+            'email': 'rec2@test.com', 'password': 'testpass123',
+            'confirm_password': 'testpass123',
+            'full_name': 'No Company', 'role': 'recruiter', 'company_name': '   ',
+        }, format='json')
+        self.assertEqual(res.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('company_name', res.data)
 
     def test_register_recruiter(self):
         res = self.client.post(self.url, {
@@ -134,6 +150,22 @@ class CandidateProfileTests(TestCase):
         }, format='json')
         self.assertEqual(res.status_code, status.HTTP_200_OK)
 
+    def test_salary_range_and_job_types_saved(self):
+        res = self.client.patch(reverse('candidate_profile'), {
+            'desired_salary_min': 40000, 'desired_salary_max': 55000,
+            'desired_job_types': ['full_time', 'contract'],
+        }, format='json')
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.user.candidate_profile.refresh_from_db()
+        self.assertEqual(self.user.candidate_profile.desired_salary_max, 55000)
+
+    def test_salary_min_above_max_rejected(self):
+        res = self.client.patch(reverse('candidate_profile'), {
+            'desired_salary_min': 60000, 'desired_salary_max': 40000,
+        }, format='json')
+        self.assertEqual(res.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('desired_salary_max', res.data)
+
     def test_recruiter_cannot_access_candidate_profile(self):
         recruiter = make_recruiter(email='r2@test.com')
         self.client.force_authenticate(user=recruiter)
@@ -150,6 +182,95 @@ class CandidateProfileTests(TestCase):
         self.client.force_authenticate(user=None)
         res = self.client.get(reverse('candidate_profile'))
         self.assertEqual(res.status_code, status.HTTP_401_UNAUTHORIZED)
+
+
+class CandidateVisibilityTests(TestCase):
+    """
+    Tests the tri-state visibility field (actively_looking/open_to_offers/
+    not_visible) that replaces the all-or-nothing open_to_work toggle's
+    UX, while keeping open_to_work itself accurate for every existing
+    query that filters on it directly.
+    """
+    def setUp(self):
+        self.client = APIClient()
+        self.user = make_candidate()
+        self.client.force_authenticate(user=self.user)
+
+    def test_default_visibility_is_open_to_offers(self):
+        self.user.candidate_profile.refresh_from_db()
+        self.assertEqual(self.user.candidate_profile.visibility, 'open_to_offers')
+        self.assertTrue(self.user.candidate_profile.open_to_work)
+
+    def test_setting_visibility_to_not_visible_syncs_open_to_work_false(self):
+        res = self.client.patch(reverse('candidate_profile'), {'visibility': 'not_visible'}, format='json')
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.user.candidate_profile.refresh_from_db()
+        self.assertEqual(self.user.candidate_profile.visibility, 'not_visible')
+        self.assertFalse(self.user.candidate_profile.open_to_work)
+
+    def test_setting_visibility_to_actively_looking_syncs_open_to_work_true(self):
+        self.client.patch(reverse('candidate_profile'), {'visibility': 'not_visible'}, format='json')
+        res = self.client.patch(reverse('candidate_profile'), {'visibility': 'actively_looking'}, format='json')
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.user.candidate_profile.refresh_from_db()
+        self.assertEqual(self.user.candidate_profile.visibility, 'actively_looking')
+        self.assertTrue(self.user.candidate_profile.open_to_work)
+
+    def test_open_to_offers_also_counts_as_open_to_work(self):
+        self.client.patch(reverse('candidate_profile'), {'visibility': 'not_visible'}, format='json')
+        res = self.client.patch(reverse('candidate_profile'), {'visibility': 'open_to_offers'}, format='json')
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.user.candidate_profile.refresh_from_db()
+        self.assertTrue(self.user.candidate_profile.open_to_work)
+
+    def test_open_to_work_is_read_only_via_api(self):
+        """A client trying to set open_to_work directly should have no effect -- only visibility drives it now."""
+        res = self.client.patch(reverse('candidate_profile'), {'open_to_work': False}, format='json')
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.user.candidate_profile.refresh_from_db()
+        self.assertTrue(self.user.candidate_profile.open_to_work)  # unchanged, still the default
+
+    def test_invalid_visibility_value_rejected(self):
+        res = self.client.patch(reverse('candidate_profile'), {'visibility': 'maybe_later'}, format='json')
+        self.assertEqual(res.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_direct_model_manipulation_unaffected_by_serializer_sync(self):
+        """Existing tests/scripts that set open_to_work directly via the ORM should be completely unaffected."""
+        profile = self.user.candidate_profile
+        profile.open_to_work = False
+        profile.save()
+        profile.refresh_from_db()
+        self.assertFalse(profile.open_to_work)
+        self.assertEqual(profile.visibility, 'open_to_offers')  # untouched, no override fired
+
+    def test_not_visible_candidate_excluded_from_search(self):
+        self.client.patch(reverse('candidate_profile'), {'visibility': 'not_visible'}, format='json')
+        recruiter = make_recruiter()
+        self.client.force_authenticate(user=recruiter)
+        res = self.client.get(reverse('candidate_search'))
+        emails = [c['full_name'] for c in res.data['results']]
+        self.assertNotIn(self.user.full_name, emails)
+
+    def test_actively_looking_and_open_to_offers_both_appear_in_search(self):
+        self.client.patch(reverse('candidate_profile'), {'visibility': 'actively_looking'}, format='json')
+        other = make_candidate(email='other-visible@test.com', full_name='Other Visible')
+        self.client.force_authenticate(user=other)
+        self.client.patch(reverse('candidate_profile'), {'visibility': 'open_to_offers'}, format='json')
+
+        recruiter = make_recruiter()
+        self.client.force_authenticate(user=recruiter)
+        res = self.client.get(reverse('candidate_search'))
+        names = {c['full_name'] for c in res.data['results']}
+        self.assertIn(self.user.full_name, names)
+        self.assertIn('Other Visible', names)
+
+    def test_search_results_include_visibility_display(self):
+        recruiter = make_recruiter()
+        self.client.force_authenticate(user=recruiter)
+        res = self.client.get(reverse('candidate_search'))
+        result = res.data['results'][0]
+        self.assertIn('visibility', result)
+        self.assertIn('visibility_display', result)
 
 
 class PasswordResetTests(TestCase):
@@ -238,8 +359,8 @@ class PublicCandidateProfileSecurityTests(TestCase):
         self.assertEqual(res.status_code, status.HTTP_404_NOT_FOUND)
 
     def test_recruiter_can_view_opted_out_applicant_to_their_job(self):
-        from jobs.models import Job
         from applications.models import Application
+        from jobs.models import Job
         self.target.candidate_profile.open_to_work = False
         self.target.candidate_profile.save()
         recruiter = make_recruiter(email='hiring3@test.com')
@@ -351,7 +472,7 @@ class CompanyTests(TestCase):
     def test_solo_recruiter_has_no_company(self):
         self.client.force_authenticate(user=self.recruiter)
         res = self.client.get(reverse('my_company'))
-        self.assertEqual(res.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(res.status_code, status.HTTP_204_NO_CONTENT)
 
     def test_recruiter_can_create_company(self):
         self.client.force_authenticate(user=self.recruiter)
@@ -494,7 +615,7 @@ class ManageableJobsAccessTests(TestCase):
         """A teammate viewing the founder's job should see who actually posted it, not themselves."""
         self.client.force_authenticate(user=self.teammate)
         res = self.client.get(reverse('my_jobs'))
-        results = res.data['results'] if 'results' in res.data else res.data
+        results = res.data.get('results', res.data) if isinstance(res.data, dict) else res.data
         job_entry = next(j for j in results if j['id'] == str(self.job.pk))
         self.assertEqual(job_entry['posted_by_name'], self.founder.full_name)
         self.assertNotEqual(job_entry['posted_by_name'], self.teammate.full_name)
@@ -527,8 +648,6 @@ class ManageableJobsAccessTests(TestCase):
             {'title': 'Should Fail'}, format='json'
         )
         self.assertEqual(res.status_code, status.HTTP_404_NOT_FOUND)
-<<<<<<< Updated upstream
-=======
 
 
 class CompanyRoleTests(TestCase):
@@ -628,7 +747,6 @@ class CompanyRoleTests(TestCase):
         self.assertEqual(res.status_code, status.HTTP_403_FORBIDDEN)
 
     def test_viewer_cannot_change_application_status(self):
-        from jobs.models import Job as JobModel
         from applications.models import Application
         candidate = make_candidate()
         app = Application.objects.create(job=self.job, candidate=candidate)
@@ -732,4 +850,3 @@ class CompanyRoleTests(TestCase):
         solo = make_recruiter(email='solo3@test.com')
         self.assertTrue(solo.recruiter_profile.can_manage_jobs)
         self.assertFalse(solo.recruiter_profile.can_manage_teammates)
->>>>>>> Stashed changes

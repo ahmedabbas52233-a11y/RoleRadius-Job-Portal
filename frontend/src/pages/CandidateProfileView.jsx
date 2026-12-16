@@ -10,7 +10,7 @@ function Section({ icon: Icon, title, children }) {
   return (
     <div className="card p-5">
       <h2 className="flex items-center gap-2 font-semibold mb-3" style={{ color: 'var(--text-1)' }}>
-        <Icon className="w-4 h-4" style={{ color: 'var(--primary)' }} aria-hidden="true" />
+        <Icon className="w-4 h-4" style={{ color: 'var(--primary-text)' }} aria-hidden="true" />
         {title}
       </h2>
       {children}
@@ -60,13 +60,13 @@ export default function CandidateProfileView() {
   return (
     <div style={{ background: 'var(--surface-2)', minHeight: '100vh' }}>
       <div className="page-container py-6 sm:py-8 max-w-2xl mx-auto">
-        <Link to="/recruiter/dashboard" className="flex items-center gap-1.5 text-sm font-semibold mb-4" style={{ color: 'var(--primary)' }}>
+        <Link to="/recruiter/dashboard" className="flex items-center gap-1.5 text-sm font-semibold mb-4" style={{ color: 'var(--primary-text)' }}>
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> Back to Dashboard
         </Link>
 
         <div className="card p-6 mb-5">
           <div className="flex items-start gap-4 flex-wrap">
-            <div className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 text-white font-bold text-2xl overflow-hidden" style={{ background: 'linear-gradient(135deg,#6366f1,#a855f7)' }}>
+            <div className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 text-white font-bold text-2xl overflow-hidden" style={{ background: 'var(--primary)' }}>
               {profile.avatar_url ? (
                 <img src={profile.avatar_url} alt="" className="w-full h-full object-cover" />
               ) : user?.full_name?.[0]?.toUpperCase()}
@@ -74,8 +74,12 @@ export default function CandidateProfileView() {
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="font-extrabold text-xl" style={{ color: 'var(--text-1)' }}>{user?.full_name}</h1>
-                <span className="badge" style={profile.open_to_work ? { background: '#d1fae5', color: '#065f46' } : { background: '#f3f4f6', color: '#6b7280' }}>
-                  {profile.open_to_work ? 'Open to work' : 'Not actively looking'}
+                <span className="badge" style={
+                  profile.visibility === 'actively_looking' ? { background: 'rgba(52,211,153,.14)', color: '#6ee7b7' }
+                  : profile.visibility === 'open_to_offers' ? { background: 'rgba(96,165,250,.14)', color: '#93c5fd' }
+                  : { background: '#2a2a2a', color: '#aaaaaa' }
+                }>
+                  {profile.visibility_display || 'Not visible'}
                 </span>
               </div>
               {profile.headline && <p className="text-sm mt-0.5" style={{ color: 'var(--text-2)' }}>{profile.headline}</p>}
@@ -88,28 +92,28 @@ export default function CandidateProfileView() {
 
           <div className="grid sm:grid-cols-2 gap-2 mt-4 pt-4 border-t" style={{ borderColor: 'var(--border)' }}>
             <a href={`mailto:${user?.email}`} className="flex items-center gap-2 text-sm" style={{ color: 'var(--text-2)' }}>
-              <Mail className="w-3.5 h-3.5 flex-shrink-0" style={{ color: 'var(--primary)' }} aria-hidden="true" />
+              <Mail className="w-3.5 h-3.5 flex-shrink-0" style={{ color: 'var(--primary-text)' }} aria-hidden="true" />
               <span className="truncate">{user?.email}</span>
             </a>
             {profile.phone && (
               <a href={`tel:${profile.phone}`} className="flex items-center gap-2 text-sm" style={{ color: 'var(--text-2)' }}>
-                <Phone className="w-3.5 h-3.5 flex-shrink-0" style={{ color: 'var(--primary)' }} aria-hidden="true" />
+                <Phone className="w-3.5 h-3.5 flex-shrink-0" style={{ color: 'var(--primary-text)' }} aria-hidden="true" />
                 {profile.phone}
               </a>
             )}
             {profile.linkedin && (
               <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm hover:underline" style={{ color: 'var(--text-2)' }}>
-                <Linkedin className="w-3.5 h-3.5 flex-shrink-0" style={{ color: 'var(--primary)' }} aria-hidden="true" /> LinkedIn
+                <Linkedin className="w-3.5 h-3.5 flex-shrink-0" style={{ color: 'var(--primary-text)' }} aria-hidden="true" /> LinkedIn
               </a>
             )}
             {profile.github && (
               <a href={profile.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm hover:underline" style={{ color: 'var(--text-2)' }}>
-                <Github className="w-3.5 h-3.5 flex-shrink-0" style={{ color: 'var(--primary)' }} aria-hidden="true" /> GitHub
+                <Github className="w-3.5 h-3.5 flex-shrink-0" style={{ color: 'var(--primary-text)' }} aria-hidden="true" /> GitHub
               </a>
             )}
             {profile.website && (
               <a href={profile.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm hover:underline" style={{ color: 'var(--text-2)' }}>
-                <Globe className="w-3.5 h-3.5 flex-shrink-0" style={{ color: 'var(--primary)' }} aria-hidden="true" /> Personal site
+                <Globe className="w-3.5 h-3.5 flex-shrink-0" style={{ color: 'var(--primary-text)' }} aria-hidden="true" /> Personal site
               </a>
             )}
           </div>
@@ -132,7 +136,7 @@ export default function CandidateProfileView() {
             <h2 className="font-semibold mb-3" style={{ color: 'var(--text-1)' }}>Skills</h2>
             <div className="flex flex-wrap gap-2">
               {profile.skills.map((s) => (
-                <span key={s} className="px-3 py-1.5 rounded-xl text-sm font-medium" style={{ background: 'var(--primary-light)', color: 'var(--primary-dark)' }}>{s}</span>
+                <span key={s} className="px-3 py-1.5 rounded-xl text-sm font-medium" style={{ background: 'var(--primary-light)', color:'var(--primary-text)' }}>{s}</span>
               ))}
             </div>
           </div>

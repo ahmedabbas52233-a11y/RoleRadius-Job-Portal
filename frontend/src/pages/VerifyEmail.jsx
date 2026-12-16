@@ -22,7 +22,7 @@ export default function VerifyEmail() {
           <Zap className="w-7 h-7 text-white" aria-hidden="true"/>
         </div>
         {state==='loading' && <>
-          <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" style={{color:'var(--primary)'}} aria-hidden="true"/>
+          <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4" style={{color:'var(--primary-text)'}} aria-hidden="true"/>
           <p style={{color:'var(--text-2)'}}>Verifying your email…</p>
         </>}
         {state==='success' && <>

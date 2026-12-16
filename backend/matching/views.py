@@ -1,11 +1,12 @@
-from rest_framework.views import APIView
-from rest_framework.response import Response
 from django.shortcuts import get_object_or_404
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
-from .engine import get_matched_jobs_for_candidate, get_matched_candidates_for_job
+from accounts.permissions import IsCandidate, IsRecruiter
 from jobs.models import Job
 from jobs.serializers import JobListSerializer
-from accounts.permissions import IsCandidate, IsRecruiter
+
+from .engine import get_matched_candidates_for_job, get_matched_jobs_for_candidate
 
 
 def _parse_int_param(request, name, default, lo, hi):
@@ -87,5 +88,7 @@ class MatchedCandidatesView(APIView):
                 'job_type_compatible': item['job_type_compatible'],
                 'salary_compatible': item['salary_compatible'],
                 'open_to_work': profile.open_to_work,
+                'visibility': profile.visibility,
+                'visibility_display': profile.get_visibility_display(),
             })
         return Response({'count': len(data), 'results': data})

@@ -8,7 +8,10 @@ export default function Login() {
   const { login } = useAuth()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
-  const next = searchParams.get('next')
+  // Only follow ?next= to a page on this site. Blocks "//evil.com",
+  // "/\\evil.com", full URLs and hidden control characters (open redirect).
+  const rawNext = searchParams.get('next') || ''
+  const next = /^\/(?![\/\\])[^\s\\]*$/.test(rawNext) ? rawNext : null
   const [form, setForm]     = useState({ email:'', password:'' })
   const [showPw, setShowPw] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -39,7 +42,7 @@ export default function Login() {
         <div className="card p-7 shadow-card-md">
           {error && (
             <div className="flex items-center gap-2 text-sm px-4 py-3 rounded-xl mb-5" role="alert"
-              style={{background:'#fef2f2',color:'#991b1b',border:'1px solid #fecaca'}}>
+              style={{background:'rgba(248,113,113,.10)',color:'#fca5a5',border:'1px solid #fecaca'}}>
               <AlertCircle className="w-4 h-4 flex-shrink-0" aria-hidden="true"/>{error}
             </div>
           )}
@@ -52,13 +55,13 @@ export default function Login() {
             <div className="mb-6">
               <div className="flex justify-between items-baseline mb-1.5">
                 <label htmlFor="pw" className="label mb-0">Password</label>
-                <Link to="/forgot-password" className="text-xs font-semibold" style={{color:'var(--primary)'}}>Forgot?</Link>
+                <Link to="/forgot-password" className="text-xs font-semibold tap-target" style={{color:'var(--primary-text)'}}>Forgot?</Link>
               </div>
               <div className="relative">
                 <input id="pw" type={showPw?'text':'password'} required autoComplete="current-password" placeholder="••••••••"
                   value={form.password} onChange={e=>setForm(f=>({...f,password:e.target.value}))} className="input pr-11" />
                 <button type="button" onClick={()=>setShowPw(!showPw)} aria-label={showPw?'Hide password':'Show password'}
-                  className="absolute right-3 top-1/2 -translate-y-1/2" style={{color:'var(--text-3)'}}>
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 tap-target w-8 h-8 rounded-md" style={{color:'var(--text-3)'}}>
                   {showPw ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}
                 </button>
               </div>
@@ -82,7 +85,7 @@ export default function Login() {
           </div>
         </div>
         <p className="text-center text-sm mt-6" style={{color:'var(--text-2)'}}>
-          No account? <Link to="/register" className="font-bold" style={{color:'var(--primary)'}}>Create one free →</Link>
+          No account? <Link to="/register" className="font-bold" style={{color:'var(--primary-text)'}}>Create one free →</Link>
         </p>
       </div>
     </div>

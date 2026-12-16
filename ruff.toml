@@ -1,0 +1,18 @@
+# Ruff settings for the RoleRadius backend (used by the Ruff CLI and the VS Code extension).
+target-version = "py312"
+extend-exclude = ["**/migrations/**", "frontend"]
+
+[lint]
+ignore = [
+    # Django and DRF are configured through class attributes (Meta.fields,
+    # permission_classes, list_display, ...). They are read, never mutated,
+    # so annotating every one with ClassVar would add noise without benefit.
+    "RUF012",
+]
+
+[lint.per-file-ignores]
+# The executable bit is not kept on Windows checkouts.
+"backend/manage.py" = ["EXE001"]
+
+[lint.isort]
+known-first-party = ["accounts", "applications", "jobs", "matching", "roleradius"]

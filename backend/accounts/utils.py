@@ -1,6 +1,7 @@
 """Shared utility functions for the accounts app."""
 import io
 import logging
+
 from django.conf import settings
 from django.core import signing
 from django.core.mail import send_mail
@@ -25,7 +26,9 @@ def extract_text_from_cv(file) -> str:
             file.seek(0)
             return file.read().decode('utf-8', errors='ignore')
     except Exception as exc:
-        logger.warning('extract_text_from_cv failed for %s: %s', getattr(file, 'name', '?'), exc)
+        # Any parser failure (corrupt PDF, odd DOCX) should leave the CV text
+        # empty rather than fail the upload; the traceback is kept in the log.
+        logger.warning('extract_text_from_cv failed for %s: %s', getattr(file, 'name', '?'), exc, exc_info=True)
     return ''
 
 
@@ -50,7 +53,7 @@ def send_verification_email(user) -> None:
         )
         logger.info('Verification email sent to %s', user.email)
     except Exception as exc:
-        logger.warning('Could not send verification email to %s: %s', user.email, exc)
+        logger.warning('Could not send verification email to %s: %s', user.email, exc, exc_info=True)
 
 
 def make_cookie_response(response, refresh_token):

@@ -5,14 +5,22 @@ import useDebounce from '../hooks/useDebounce'
 import { Search, MapPin, Briefcase, Users, Linkedin, Github, Loader2 } from 'lucide-react'
 
 function CandidateCard({ candidate }) {
+  const isActivelyLooking = candidate.visibility === 'actively_looking'
   return (
     <Link to={`/recruiter/candidates/${candidate.user_id}`} className="card p-4 block hover:shadow-md transition-all">
       <div className="flex items-start gap-3">
-        <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 font-bold text-sm text-white" style={{ background: 'linear-gradient(135deg,#6366f1,#a855f7)' }}>
+        <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 font-bold text-sm text-white" style={{ background: 'var(--primary)' }}>
           {candidate.full_name?.[0]?.toUpperCase()}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="font-semibold text-sm truncate" style={{ color: 'var(--text-1)' }}>{candidate.full_name}</p>
+          <div className="flex items-center gap-2 flex-wrap">
+            <p className="font-semibold text-sm truncate" style={{ color: 'var(--text-1)' }}>{candidate.full_name}</p>
+            {isActivelyLooking && (
+              <span className="px-1.5 py-0.5 rounded-md text-[10px] font-semibold flex-shrink-0" style={{ background: 'rgba(52,211,153,.14)', color: '#6ee7b7' }}>
+                Actively looking
+              </span>
+            )}
+          </div>
           <p className="text-xs truncate" style={{ color: 'var(--text-3)' }}>{candidate.headline || 'No headline'}</p>
           <div className="flex items-center gap-3 mt-1.5 text-xs flex-wrap" style={{ color: 'var(--text-3)' }}>
             {candidate.location && <span className="flex items-center gap-1"><MapPin className="w-3 h-3" aria-hidden="true" />{candidate.location}</span>}
@@ -96,14 +104,14 @@ export default function TalentSearch() {
 
   return (
     <div style={{ background: 'var(--surface-2)', minHeight: '100vh' }}>
-      <div style={{ background: 'linear-gradient(135deg,#1e1b4b,#4c1d95)', padding: '32px 0 56px' }}>
+      <div style={{ background: 'linear-gradient(180deg,#202020,#1c1c1c)', padding: '32px 0 56px' }}>
         <div className="page-container">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: 'rgba(255,255,255,.15)' }}>
               <Users className="w-6 h-6 text-white" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-sm font-semibold" style={{ color: 'rgba(165,180,252,.8)' }}>Sourcing</p>
+              <p className="text-sm font-semibold" style={{ color: 'var(--primary-text)' }}>Sourcing</p>
               <h1 className="font-extrabold text-white" style={{ fontSize: 'clamp(1.25rem,3vw,1.75rem)', letterSpacing: '-.02em' }}>Find Talent</h1>
             </div>
           </div>

@@ -19,12 +19,17 @@ function dismissFor(days) {
 
 /**
  * A consent-first nudge, not a bypass: this only ever asks a candidate to
- * flip their own open_to_work toggle on -- it never lets a recruiter see
- * someone who hasn't opted in. Shown at high-intent moments (right after
- * applying, or on the dashboard) where a candidate is already engaged and
- * likely to say yes, rather than nagging on every page.
+ * turn their own visibility on -- it never lets a recruiter see someone
+ * who hasn't opted in. Shown at high-intent moments (right after applying,
+ * or on the dashboard) where a candidate is already engaged and likely to
+ * say yes, rather than nagging on every page.
+ *
+ * Sets visibility to 'open_to_offers' (not 'actively_looking') when
+ * enabled from here -- a quick one-click nudge shouldn't presume how
+ * actively someone is job-hunting; that's a more deliberate choice best
+ * left to the full Profile page's 3-option selector.
  */
-export default function OpenToWorkNudge({ openToWork, variant = 'dashboard', onEnabled }) {
+export default function OpenToWorkNudge({ visibility, variant = 'dashboard', onEnabled }) {
   const [dismissed, setDismissed] = useState(true)
   const [enabling, setEnabling] = useState(false)
 
@@ -32,12 +37,12 @@ export default function OpenToWorkNudge({ openToWork, variant = 'dashboard', onE
     setDismissed(isDismissed())
   }, [])
 
-  if (openToWork || dismissed) return null
+  if (visibility !== 'not_visible' || dismissed) return null
 
   const enable = async () => {
     setEnabling(true)
     try {
-      await authAPI.updateCandidateProfile({ open_to_work: true })
+      await authAPI.updateCandidateProfile({ visibility: 'open_to_offers' })
       toast.success('You\u2019re now visible to recruiters searching for talent!')
       onEnabled?.()
     } catch {
@@ -57,14 +62,14 @@ export default function OpenToWorkNudge({ openToWork, variant = 'dashboard', onE
     : 'Recruiters are searching for candidates like you right now.'
 
   return (
-    <div className="card p-4 mb-4 animate-fade-up flex items-center justify-between gap-3 flex-wrap" style={{ background: 'var(--primary-light)', border: '1px solid rgba(99,102,241,.25)' }}>
+    <div className="card p-4 mb-4 animate-fade-up flex items-center justify-between gap-3 flex-wrap" style={{ background: 'var(--primary-light)', border: '1px solid rgba(0,0,0,.25)' }}>
       <div className="flex items-center gap-3 min-w-0">
         <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'var(--surface)' }}>
-          <Eye className="w-4 h-4" style={{ color: 'var(--primary)' }} aria-hidden="true" />
+          <Eye className="w-4 h-4" style={{ color: 'var(--primary-text)' }} aria-hidden="true" />
         </div>
         <div className="min-w-0">
           <p className="text-sm font-semibold" style={{ color: 'var(--text-1)' }}>{copy}</p>
-          <p className="text-xs" style={{ color: 'var(--text-3)' }}>Turn on &quot;Open to Work&quot; so they can find your profile. You can turn it off anytime.</p>
+          <p className="text-xs" style={{ color: 'var(--text-3)' }}>Turn on visibility so recruiters can find your profile. You can change this anytime in your Profile.</p>
         </div>
       </div>
       <div className="flex items-center gap-2 flex-shrink-0">
