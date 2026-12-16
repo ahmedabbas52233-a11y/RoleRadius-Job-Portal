@@ -469,7 +469,7 @@ export default function Home() {
         </div>
         {allStatus === 'error' && (
           <div className="card p-6 text-center" role="alert">
-            <p className="text-sm mb-3" style={{ color: 'var(--text-2)' }}>Job categories couldn't be loaded. Check that the backend server is running.</p>
+            <p className="text-sm mb-3" style={{ color: 'var(--text-2)' }}>Job categories couldn&apos;t be loaded. Check that the backend server is running.</p>
             <button type="button" onClick={loadAll} className="btn-secondary">Retry</button>
           </div>
         )}
