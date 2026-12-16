@@ -1,5 +1,5 @@
 {
-  "python.defaultInterpreterPath": "C:/Projects/roleradius/backend/venv/Scripts/python.exe",
+  "python.defaultInterpreterPath": "${workspaceFolder}/backend/venv/Scripts/python.exe",
   "python.terminal.activateEnvironment": true,
   "css.validate": false,
   "scss.validate": false,

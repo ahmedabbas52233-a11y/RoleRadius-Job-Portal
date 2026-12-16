@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
-import { applicationsAPI, jobsAPI } from '../services/api'
+import { applicationsAPI, jobsAPI, fetchAllPages } from '../services/api'
 import ConfirmDialog from '../components/ConfirmDialog'
 import MatchBreakdown from '../components/MatchBreakdown'
 import StatusHistoryTimeline from '../components/StatusHistoryTimeline'
@@ -12,8 +12,8 @@ import {
 } from 'lucide-react'
 import { formatDistanceToNow, format } from 'date-fns'
 import toast from 'react-hot-toast'
+import { plural } from '../utils/format'
 
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
 
 const STATUS_META = {
   pending:        { bg: '#2a2a2a', color: '#c4c4c4', label: 'Pending' },
@@ -309,11 +309,11 @@ export default function RecruiterDashboard() {
   const [bulkActing, setBulkActing]     = useState(false)
 
   useEffect(()=>{
-    Promise.allSettled([applicationsAPI.recruiterStats(), jobsAPI.myJobs()])
+    Promise.allSettled([applicationsAPI.recruiterStats(), fetchAllPages(jobsAPI.myJobs)])
       .then(([s,j])=>{
         if (s.status==='fulfilled') setStats(s.value.data)
         if (j.status==='fulfilled') {
-          const list = j.value.data.results||[]
+          const list = j.value
           setJobs(list)
           if (list.length>0) setSelectedJob(list[0])
         }
@@ -324,8 +324,8 @@ export default function RecruiterDashboard() {
     if (!selectedJob) return
     setLoadingApps(true)
     setSelectedIds(new Set())
-    applicationsAPI.jobApplications(selectedJob.id, statusFilter?{status:statusFilter}:{})
-      .then(({data})=>setApplications(data.results||[]))
+    fetchAllPages((p)=>applicationsAPI.jobApplications(selectedJob.id, p), statusFilter?{status:statusFilter}:{})
+      .then(setApplications)
       .catch(()=>setApplications([]))
       .finally(()=>setLoadingApps(false))
   },[selectedJob,statusFilter])

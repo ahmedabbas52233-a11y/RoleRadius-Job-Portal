@@ -153,7 +153,7 @@ export const jobsAPI = {
   delete: (id) => api.delete(`/jobs/${id}/delete/`),
   toggleActive: (id) => api.post(`/jobs/${id}/toggle/`),
   saveJob: (id) => api.post(`/jobs/${id}/save/`),
-  savedJobs: () => api.get("/jobs/saved/"),
+  savedJobs: (params) => api.get("/jobs/saved/", { params }),
 };
 
 // ── Applications ──────────────────────────────────────────────────────────────
@@ -195,3 +195,23 @@ export const matchingAPI = {
 };
 
 export default api;
+
+/**
+ * Fetch every page of a paginated list endpoint and return all rows.
+ *
+ * List endpoints return 10 items per page by default; screens that show a
+ * complete list (a recruiter's jobs, a job's applicants, a candidate's
+ * applications) must not silently stop at the first page.
+ *   const jobs = await fetchAllPages(jobsAPI.myJobs)
+ *   const apps = await fetchAllPages((p) => applicationsAPI.jobApplications(id, p), { status })
+ */
+export async function fetchAllPages(request, params = {}, { pageSize = 100, maxPages = 50 } = {}) {
+  const rows = []
+  for (let page = 1; page <= maxPages; page += 1) {
+    const { data } = await request({ ...params, page, page_size: pageSize })
+    if (Array.isArray(data)) return data          // endpoint isn't paginated
+    rows.push(...(data.results || []))
+    if (!data.next) break
+  }
+  return rows
+}

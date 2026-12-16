@@ -1,4 +1,4 @@
-from django.db.models import Count
+from django.db.models import Count, F, Q
 from django.shortcuts import get_object_or_404
 from django_filters import rest_framework as django_filters
 from django_filters.rest_framework import (
@@ -97,7 +97,21 @@ class JobDetailView(generics.RetrieveAPIView):
     permission_classes = [permissions.AllowAny]
 
     def get_queryset(self):
-        return Job.objects.select_related('recruiter__recruiter_profile')
+        # Deleted jobs are gone for everyone. A paused job is still visible to
+        # the recruiters who manage it and to candidates who applied to it
+        # (their dashboard links here); everyone else gets a 404.
+        user = self.request.user
+        visible = Q(is_active=True)
+        if user.is_authenticated:
+            if user.role == User.RECRUITER:
+                visible |= Q(pk__in=Job.objects.manageable_by(user).values('pk'))
+            elif user.role == User.CANDIDATE:
+                visible |= Q(applications__candidate=user)
+        return (
+            Job.objects.filter(visible, deleted_at__isnull=True)
+            .select_related('recruiter__recruiter_profile')
+            .distinct()
+        )
 
     def get_serializer_context(self):
         ctx = super().get_serializer_context()
@@ -116,8 +130,15 @@ class JobDetailView(generics.RetrieveAPIView):
 
     def retrieve(self, request, *args, **kwargs):
         instance = self.get_object()
-        instance.views_count += 1
-        instance.save(update_fields=['views_count'])
+        # Count views of live jobs by anyone other than the job's own team.
+        # F() makes the database do the +1, so simultaneous views aren't lost.
+        own_team = (
+            request.user.is_authenticated and request.user.role == User.RECRUITER
+            and Job.objects.manageable_by(request.user).filter(pk=instance.pk).exists()
+        )
+        if instance.is_active and not own_team:
+            Job.objects.filter(pk=instance.pk).update(views_count=F('views_count') + 1)
+            instance.refresh_from_db(fields=['views_count'])
         serializer = self.get_serializer(instance)
         return Response(serializer.data)
 

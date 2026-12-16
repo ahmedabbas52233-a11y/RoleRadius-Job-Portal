@@ -1,7 +1,18 @@
 from django.contrib.auth import authenticate
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
+from rest_framework.exceptions import Throttled
 
 from .models import CandidateProfile, Company, RecruiterProfile, User
+
+
+def check_password_strength(password, user=None, field='new_password'):
+    """Raise a DRF ValidationError on `field` if Django's password validators reject it."""
+    try:
+        validate_password(password, user=user)
+    except DjangoValidationError as exc:
+        raise serializers.ValidationError({field: list(exc.messages)}) from exc
 
 
 class RegisterSerializer(serializers.ModelSerializer):
@@ -20,6 +31,10 @@ class RegisterSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError({'confirm_password': 'Passwords do not match.'})
         if data['role'] == User.RECRUITER and not data.get('company_name', '').strip():
             raise serializers.ValidationError({'company_name': 'Company name is required for recruiters.'})
+        # Run AUTH_PASSWORD_VALIDATORS (common passwords, all-numeric, too
+        # similar to the name/email). An unsaved User lets the similarity check work.
+        check_password_strength(data['password'], User(email=data.get('email', ''), full_name=data.get('full_name', '')),
+                                field='password')
         return data
 
     def create(self, validated_data):
@@ -42,6 +57,12 @@ class LoginSerializer(serializers.Serializer):
         request = self.context.get('request')
         user = authenticate(request=request, email=data['email'], password=data['password'])
         if not user:
+            # axes marks the request when this account is locked out. Its
+            # middleware can't see the flag on DRF's request wrapper, so
+            # answer with the lockout message here instead of "wrong password".
+            if getattr(request, 'axes_locked_out', False):
+                raise Throttled(detail='Account temporarily locked after too many failed attempts. '
+                                       'Try again in 30 minutes.')
             raise serializers.ValidationError('Invalid email or password.')
         if not user.is_active:
             raise serializers.ValidationError('Account is disabled.')
@@ -53,7 +74,10 @@ class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ['id', 'email', 'full_name', 'role', 'is_email_verified', 'date_joined']
-        read_only_fields = ['id', 'is_email_verified', 'date_joined']
+        # role and email must never be changed through PATCH /auth/me/: a
+        # candidate could otherwise promote themselves to recruiter, or swap
+        # in an unverified email address without re-entering their password.
+        read_only_fields = ['id', 'email', 'role', 'is_email_verified', 'date_joined']
 
 
 class CandidateSearchResultSerializer(serializers.ModelSerializer):
@@ -223,11 +247,6 @@ class RecruiterProfileUpdateSerializer(serializers.ModelSerializer):
         exclude = ['user', 'verified', 'created_at', 'updated_at']
 
 
-class TokenSerializer(serializers.Serializer):
-    access = serializers.CharField()
-    refresh = serializers.CharField()
-    user = UserSerializer()
-
 
 class ChangePasswordSerializer(serializers.Serializer):
     old_password = serializers.CharField(write_only=True)
@@ -237,6 +256,7 @@ class ChangePasswordSerializer(serializers.Serializer):
     def validate(self, data):
         if data['new_password'] != data['confirm_password']:
             raise serializers.ValidationError({'confirm_password': 'Passwords do not match.'})
+        check_password_strength(data['new_password'], self.context.get('user'))
         return data
 
 

@@ -48,7 +48,14 @@ class SecurityAuditMiddleware:
 
     @staticmethod
     def _get_ip(request):
+        # Same rule as DRF's throttling: only trust X-Forwarded-For when
+        # settings.NUM_PROXIES says a proxy is there, and take the address
+        # that proxy appended (the first entry can be forged by the client).
+        from django.conf import settings
+        num_proxies = getattr(settings, 'NUM_PROXIES', 0)
         x_forwarded = request.META.get('HTTP_X_FORWARDED_FOR')
-        if x_forwarded:
-            return x_forwarded.split(',')[0].strip()
+        if num_proxies and x_forwarded:
+            addrs = [a.strip() for a in x_forwarded.split(',') if a.strip()]
+            if addrs:
+                return addrs[-min(num_proxies, len(addrs))]
         return request.META.get('REMOTE_ADDR', 'unknown')

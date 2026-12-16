@@ -427,7 +427,12 @@ def _get_job_corpus():
 
 
 def _build_candidate_corpus():
-    """Fit a vectorizer over every open-to-work candidate's text. Returns (vectorizer, matrix, profile_ids)."""
+    """Cleaned text of every open-to-work candidate. Returns (texts, profile_ids).
+
+    Candidates are not given their own vectorizer: they are measured with the
+    job corpus's vocabulary (see _text_similarity), so a candidate/job pair
+    scores the same on every screen.
+    """
     from accounts.models import CandidateProfile
 
     profiles = list(
@@ -435,31 +440,38 @@ def _build_candidate_corpus():
         .select_related('user')
         .only(*_CANDIDATE_FIELDS)
     )
-    if not profiles:
-        return None, None, []
-
-    profile_ids = [profile.id for profile in profiles]
-    candidate_texts = [clean_text(p.get_skills_text()) for p in profiles]
-
-    vectorizer = TfidfVectorizer(ngram_range=(1, 2), stop_words='english', max_features=8000)
-    matrix = _fit_transform(vectorizer, candidate_texts)
-    return vectorizer, matrix, profile_ids
+    return [clean_text(p.get_skills_text()) for p in profiles], [p.id for p in profiles]
 
 
 def _get_candidate_corpus():
-    """Return cached (vectorizer, matrix, profile_ids), rebuilding on cache miss."""
+    """Return cached (texts, profile_ids), rebuilding on cache miss."""
     cached = cache.get(CANDIDATE_CORPUS_CACHE_KEY)
     if cached is not None:
-        return cached['vectorizer'], cached['matrix'], cached['profile_ids']
+        return cached['texts'], cached['profile_ids']
 
-    vectorizer, matrix, profile_ids = _build_candidate_corpus()
-    if vectorizer is not None:
-        cache.set(
-            CANDIDATE_CORPUS_CACHE_KEY,
-            {'vectorizer': vectorizer, 'matrix': matrix, 'profile_ids': profile_ids},
-            CACHE_TTL,
-        )
-    return vectorizer, matrix, profile_ids
+    texts, profile_ids = _build_candidate_corpus()
+    if profile_ids:
+        cache.set(CANDIDATE_CORPUS_CACHE_KEY, {'texts': texts, 'profile_ids': profile_ids}, CACHE_TTL)
+    return texts, profile_ids
+
+
+def _text_similarity(candidate_text: str, job_text: str) -> float:
+    """Cosine similarity of two texts in the shared job-corpus vocabulary.
+
+    Every score in the app (AI Matches, matched candidates, the score saved on
+    an application, the match-details panel) goes through this vocabulary, so
+    the same candidate and job always get the same text score. Only if there
+    are no live jobs at all does it fall back to fitting on the pair itself.
+    """
+    if not candidate_text or not job_text:
+        return 0.0
+    vectorizer, _, _ = _get_job_corpus()
+    if vectorizer is None:
+        vectorizer = TfidfVectorizer(ngram_range=(1, 2), stop_words='english', max_features=5000)
+        matrix: csr_matrix = _fit_transform(vectorizer, [candidate_text, job_text])
+    else:
+        matrix = csr_matrix(vectorizer.transform([candidate_text, job_text]))
+    return float(cosine_similarity(matrix[0:1], matrix[1:2])[0][0])
 
 
 # -- Public API ----------------------------------------------------------------
@@ -470,19 +482,14 @@ def compute_match_breakdown(candidate_user, job) -> dict:
     {'score': float 0-100, 'matched_skills': [...], 'missing_skills': [...],
      'location_compatible': bool|None, 'experience_fit': str, 'salary_compatible': bool|None}
 
-    Used on application submit and for explainability in serializers -- a
-    tiny 2-document TF-IDF fit, cheap enough to run fresh every time.
+    Used on application submit and for explainability in serializers. Uses
+    the cached job-corpus vocabulary, so it agrees with the ranked lists.
     """
     try:
         profile = candidate_user.candidate_profile
         candidate_text = clean_text(profile.get_skills_text())
         job_text = clean_text(job.get_combined_text())
-
-        text_sim = 0.0
-        if candidate_text and job_text:
-            vectorizer = TfidfVectorizer(ngram_range=(1, 2), stop_words='english', max_features=5000)
-            matrix: csr_matrix = _fit_transform(vectorizer, [candidate_text, job_text])
-            text_sim = float(cosine_similarity(matrix[0:1], matrix[1:2])[0][0])
+        text_sim = _text_similarity(candidate_text, job_text)
 
         signals = _structured_signals(job, profile)
         score = _combine(text_sim, signals)
@@ -609,11 +616,17 @@ def get_matched_candidates_for_job(
         if not job_text:
             return []
 
-        vectorizer, candidate_matrix, profile_ids = _get_candidate_corpus()
-        if vectorizer is None:
+        candidate_texts, profile_ids = _get_candidate_corpus()
+        if not profile_ids:
             return []
 
+        # Same vocabulary as the candidate-side ranking (see _text_similarity)
+        vectorizer, _, _ = _get_job_corpus()
+        if vectorizer is None:
+            vectorizer = TfidfVectorizer(ngram_range=(1, 2), stop_words='english', max_features=8000)
+            vectorizer.fit([job_text, *candidate_texts])
         job_vec: csr_matrix = csr_matrix(vectorizer.transform([job_text]))
+        candidate_matrix: csr_matrix = csr_matrix(vectorizer.transform(candidate_texts))
         text_scores = cosine_similarity(job_vec, candidate_matrix)[0]
 
         profiles_struct = {

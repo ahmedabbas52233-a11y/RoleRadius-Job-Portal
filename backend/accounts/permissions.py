@@ -25,19 +25,6 @@ class IsRecruiter(BasePermission):
         )
 
 
-class IsRecruiterOrReadOnly(BasePermission):
-    """Read-only for everyone, write access only for recruiters."""
-
-    def has_permission(self, request, view) -> bool:
-        from rest_framework.permissions import SAFE_METHODS
-        if request.method in SAFE_METHODS:
-            return True
-        return (
-            request.user.is_authenticated
-            and request.user.role == User.RECRUITER
-        )
-
-
 class CanManageJobs(BasePermission):
     """
     A recruiter who can actually mutate jobs/applications -- i.e. not a

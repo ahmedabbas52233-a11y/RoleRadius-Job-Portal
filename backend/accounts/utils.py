@@ -8,6 +8,11 @@ from django.core.mail import send_mail
 
 logger = logging.getLogger('roleradius')
 
+# A CV is a few pages; reading only the first 20 stops a huge or crafted PDF
+# from tying up a worker. Text beyond this cap is ignored, not an error.
+CV_MAX_PAGES = 20
+CV_MAX_CHARS = 50_000
+
 
 def extract_text_from_cv(file) -> str:
     """Extract plain text from PDF, DOCX, or TXT CV file."""
@@ -16,15 +21,15 @@ def extract_text_from_cv(file) -> str:
         if name.endswith('.pdf'):
             from pdfminer.high_level import extract_text
             file.seek(0)
-            return extract_text(io.BytesIO(file.read())) or ''
+            return (extract_text(io.BytesIO(file.read()), maxpages=CV_MAX_PAGES) or '')[:CV_MAX_CHARS]
         elif name.endswith('.docx'):
             import docx
             file.seek(0)
             doc = docx.Document(io.BytesIO(file.read()))
-            return '\n'.join(p.text for p in doc.paragraphs)
+            return '\n'.join(p.text for p in doc.paragraphs)[:CV_MAX_CHARS]
         elif name.endswith('.txt'):
             file.seek(0)
-            return file.read().decode('utf-8', errors='ignore')
+            return file.read().decode('utf-8', errors='ignore')[:CV_MAX_CHARS]
     except Exception as exc:
         # Any parser failure (corrupt PDF, odd DOCX) should leave the CV text
         # empty rather than fail the upload; the traceback is kept in the log.

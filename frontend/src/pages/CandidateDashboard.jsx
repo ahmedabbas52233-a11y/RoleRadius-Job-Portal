@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import OpenToWorkNudge from '../components/OpenToWorkNudge'
-import { applicationsAPI, matchingAPI, jobsAPI } from '../services/api'
+import { applicationsAPI, matchingAPI, jobsAPI, fetchAllPages } from '../services/api'
 import JobCard from '../components/JobCard'
 import ConfirmDialog from '../components/ConfirmDialog'
 import toast from 'react-hot-toast'
@@ -112,21 +112,21 @@ export default function CandidateDashboard() {
 
   useEffect(()=>{
     Promise.allSettled([
-      applicationsAPI.myApplications(),
+      fetchAllPages(applicationsAPI.myApplications),
       applicationsAPI.candidateStats(),
       matchingAPI.matchedJobs({top:6}),
-      jobsAPI.savedJobs(),
+      fetchAllPages(jobsAPI.savedJobs),
     ]).then(([a,s,m,sv])=>{
-      if (a.status==='fulfilled') setApps(a.value.data.results||[])
+      if (a.status==='fulfilled') setApps(a.value)
       if (s.status==='fulfilled') setStats(s.value.data)
       if (m.status==='fulfilled') setMatches(m.value.data.results||[])
-      if (sv.status==='fulfilled') setSaved(sv.value.data.results||[])
+      if (sv.status==='fulfilled') setSaved(sv.value)
     }).finally(()=>setLoading(false))
   },[])
 
   // After a withdrawal, reload the list and the counts at the top
   const reloadApps = () => {
-    applicationsAPI.myApplications().then(({data})=>setApps(data.results||[])).catch(()=>{})
+    fetchAllPages(applicationsAPI.myApplications).then(setApps).catch(()=>{})
     applicationsAPI.candidateStats().then(({data})=>setStats(data)).catch(()=>{})
   }
 

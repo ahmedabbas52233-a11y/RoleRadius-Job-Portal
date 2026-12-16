@@ -6,7 +6,7 @@ import {
   Code2, BarChart3, Palette, Megaphone, HeartPulse, Landmark, Hotel, Scale, Gamepad2,
   ShoppingBag, Heart, HardHat, Newspaper, Leaf, GraduationCap, Server, Smartphone, Briefcase,
 } from 'lucide-react'
-import { jobsAPI, matchingAPI, authAPI } from '../services/api'
+import { jobsAPI, matchingAPI, authAPI, fetchAllPages } from '../services/api'
 import { useAuth } from '../contexts/AuthContext'
 import MatchBreakdown from '../components/MatchBreakdown'
 import CompanyMark from '../components/CompanyMark'
@@ -257,6 +257,8 @@ export default function Home() {
 
   const [search, setSearch] = useState('')
   const [all, setAll] = useState({ count: null, rows: [] })
+  // 'loading' | 'ok' | 'error': the categories grid shows placeholders only while loading
+  const [allStatus, setAllStatus] = useState('loading')
   const [filter, setFilter] = useState(null)
   const [feed, setFeed] = useState([])
   const [feedLoading, setFeedLoading] = useState(true)
@@ -267,11 +269,17 @@ export default function Home() {
   const [preview, setPreview] = useState(null)
 
   // Real listings power the counts, industries and companies sections.
-  useEffect(() => {
-    jobsAPI.list({ page_size: 100 })
-      .then(({ data }) => setAll({ count: data.count ?? 0, rows: data.results || [] }))
-      .catch(() => {})
+  // Every page is fetched, so categories and companies stay complete past 100 jobs.
+  const loadAll = useCallback(() => {
+    setAllStatus('loading')
+    fetchAllPages(jobsAPI.list)
+      .then((rows) => { setAll({ count: rows.length, rows }); setAllStatus('ok') })
+      .catch((err) => {
+        console.error('Could not load jobs for the categories section', err?.response?.status, err?.response?.data || err?.message)
+        setAllStatus('error')
+      })
   }, [])
+  useEffect(() => { loadAll() }, [loadAll])
 
   useEffect(() => {
     setFeedLoading(true)
@@ -457,8 +465,17 @@ export default function Home() {
               </button>
             )
           })}
-          {industries.length === 0 && Array(8).fill(0).map((_, i) => <div key={i} className="skeleton h-[132px]" aria-hidden="true" />)}
+          {allStatus === 'loading' && Array(8).fill(0).map((_, i) => <div key={i} className="skeleton h-[132px]" aria-hidden="true" />)}
         </div>
+        {allStatus === 'error' && (
+          <div className="card p-6 text-center" role="alert">
+            <p className="text-sm mb-3" style={{ color: 'var(--text-2)' }}>Job categories couldn't be loaded. Check that the backend server is running.</p>
+            <button type="button" onClick={loadAll} className="btn-secondary">Retry</button>
+          </div>
+        )}
+        {allStatus === 'ok' && industries.length === 0 && (
+          <p className="text-sm text-center" style={{ color: 'var(--text-3)' }}>No live jobs yet, so there are no categories to show.</p>
+        )}
       </section>
 
       {/* Companies */}

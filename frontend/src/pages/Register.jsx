@@ -121,7 +121,7 @@ export default function Register() {
             <div>
               <label htmlFor="pw" className="label">Password</label>
               <div className="relative">
-                <input id="pw" type={showPw?'text':'password'} required autoComplete="new-password" placeholder="Min 8 characters"
+                <input id="pw" type={showPw?'text':'password'} required autoComplete="new-password" placeholder="8+ characters, not a common password"
                   value={form.password} onChange={e=>setForm(f=>({...f,password:e.target.value}))}
                   className={`input pr-11${errors.password ? ' input-error' : ''}`} />
                 <button type="button" onClick={()=>setShowPw(!showPw)} aria-label={showPw?'Hide password':'Show password'}
@@ -129,7 +129,7 @@ export default function Register() {
                   {showPw ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}
                 </button>
               </div>
-              {errors.password && <p className="error-msg">{errors.password[0]}</p>}
+              {errors.password && <p className="error-msg">{[].concat(errors.password).join(' ')}</p>}
             </div>
 
             <div>

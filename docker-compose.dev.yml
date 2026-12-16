@@ -1,11 +1,12 @@
 # Development overrides — hot reload for backend and frontend
 # Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
 
-version: '3.9'
-
 services:
   backend:
     command: python manage.py runserver 0.0.0.0:8000
+    # The mounted source belongs to your user on the host, so run as root here
+    # to be able to write logs/; the production image runs as the 'app' user.
+    user: root
     ports:
       - '8000:8000'
     volumes:

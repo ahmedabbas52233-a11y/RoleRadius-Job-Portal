@@ -16,12 +16,20 @@ export default function ResetPassword() {
     e.preventDefault()
     setLoading(true)
     try {
-      await authAPI.confirmPasswordReset({ token, new_password: pw })
+      // The API checks the two match; this page has one field with a show/hide toggle
+      await authAPI.confirmPasswordReset({ token, new_password: pw, confirm_password: pw })
       setState('success')
       setTimeout(() => navigate('/login'), 2000)
     } catch (err) {
-      setState('error')
-      toast.error(err.response?.data?.detail || 'Reset failed. Link may have expired.')
+      const data = err.response?.data || {}
+      const pwErrors = data.new_password || data.confirm_password
+      if (pwErrors) {
+        // Weak password: explain why and let them try again on the same link
+        toast.error(Array.isArray(pwErrors) ? pwErrors.join(' ') : String(pwErrors))
+      } else {
+        setState('error')
+        toast.error(data.detail || 'Reset failed. Link may have expired.')
+      }
     } finally {
       setLoading(false)
     }
@@ -47,7 +55,7 @@ export default function ResetPassword() {
           ) : (
             <>
               <h1 className="text-xl font-bold mb-1 text-left">Choose new password</h1>
-              <p className="text-sm text-gray-500 mb-6 text-left">Must be at least 8 characters.</p>
+              <p className="text-sm text-gray-500 mb-6 text-left">At least 8 characters. Avoid common passwords, all-number passwords and anything close to your name or email.</p>
               <form onSubmit={handleSubmit} noValidate>
                 <div className="relative mb-4">
                   <input type={showPw ? 'text' : 'password'} value={pw}

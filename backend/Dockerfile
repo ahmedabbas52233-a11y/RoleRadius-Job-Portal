@@ -13,8 +13,12 @@ RUN pip install --upgrade pip setuptools && pip install -r requirements.txt
 
 COPY . .
 
-# Create log directory
-RUN mkdir -p /app/logs /app/media
+# Run as an unprivileged user: if the app were ever compromised, the
+# attacker would not be root inside the container.
+RUN useradd --create-home --uid 1000 app \
+    && mkdir -p /app/logs /app/media /app/staticfiles \
+    && chown -R app:app /app
+USER app
 
 # Collect static files
 RUN python manage.py collectstatic --no-input || true

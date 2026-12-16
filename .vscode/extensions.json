@@ -3,7 +3,7 @@
     // Python
     "ms-python.python",
     "ms-python.pylance",
-    "ms-python.black-formatter",
+    "charliermarsh.ruff",
 
     // Django / REST
     "batisteo.vscode-django",

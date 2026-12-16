@@ -50,13 +50,17 @@ npm run dev
 ```bash
 cd backend
 python manage.py test --verbosity=2
+
+cd ../frontend
+npm test
 ```
-All 61 tests must pass. If you add a feature, add tests for it.
+All tests must pass. If you add a feature, add tests for it.
 
 ### Check for obvious issues
 ```bash
-# Backend: check for import errors
-python manage.py check
+# Backend: lint (Ruff, configured in ruff.toml) and Django's system checks
+ruff check .
+cd backend && python manage.py check
 
 # Frontend: check for lint errors
 cd frontend && npm run lint
@@ -137,10 +141,10 @@ test(applications): add test for double-apply prevention
 
 Before submitting your PR, confirm:
 
-- [ ] All 61 existing tests pass (`python manage.py test`)
+- [ ] All backend tests pass (`python manage.py test`) and frontend tests pass (`npm test`)
 - [ ] New functionality has corresponding tests
-- [ ] No new Pylance errors introduced
-- [ ] Frontend builds without errors (`npm run build`)
+- [ ] `ruff check .` is clean and no new Pylance errors are introduced
+- [ ] Frontend lints and builds without errors (`npm run lint`, `npm run build`)
 - [ ] `CHANGELOG.md` updated under `[Unreleased]`
 - [ ] PR description explains what and why, not just how
 

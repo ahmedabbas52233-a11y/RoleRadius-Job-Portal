@@ -292,7 +292,7 @@ export default function TeamSettings() {
                 </div>
               )}
 
-              <button onClick={() => setLeaveConfirm(true)} className="flex items-center gap-1.5 text-xs font-semibold mt-4" style={{ color: '#f87171' }}>
+              <button onClick={() => setLeaveConfirm(true)} className="flex items-center gap-1.5 text-xs font-semibold mt-4 min-h-[24px]" style={{ color: '#f87171' }}>
                 <LogOut className="w-3.5 h-3.5" aria-hidden="true" /> Leave this team
               </button>
             </div>

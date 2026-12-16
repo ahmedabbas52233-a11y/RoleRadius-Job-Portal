@@ -11,7 +11,7 @@ from drf_spectacular.views import (
 
 
 def health_check(request):
-    return JsonResponse({'status': 'ok', 'service': 'roleradius-api', 'version': '1.0.0'})
+    return JsonResponse({'status': 'ok', 'service': 'roleradius-api', 'version': '1.5.0'})
 
 
 urlpatterns = [
@@ -27,5 +27,5 @@ urlpatterns = [
 ]
 
 # Serve media files locally in development (when Cloudinary not configured)
-if settings.DEBUG and hasattr(settings, 'MEDIA_ROOT'):
+if settings.DEBUG and settings.STORAGES['default']['BACKEND'].endswith('FileSystemStorage'):
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -174,18 +174,8 @@ class InterviewRound(models.Model):
         ordering = ['round_number']
         unique_together = ['application', 'round_number']
         constraints = [
-            # `check=` is correct for this project's actual Django 4.2.13
-            # (verified: CheckConstraint.__init__ only accepts `check`, not
-            # `condition`, on this Django version). djangorestframework-stubs
-            # unconditionally requires django-stubs>=5.0.0 (which models
-            # Django 5's renamed `condition` param) regardless of which
-            # Django is actually installed -- there is no stub-version
-            # pairing that avoids this false positive while keeping DRF
-            # stub coverage elsewhere in the codebase, so it's suppressed
-            # here rather than "fixed" by switching to a param name that
-            # would break at runtime.
-            models.CheckConstraint(  # pyright: ignore[reportCallIssue]
-                check=models.Q(score__gte=1, score__lte=5) | models.Q(score__isnull=True),  # pyright: ignore[reportCallIssue]
+            models.CheckConstraint(
+                condition=models.Q(score__gte=1, score__lte=5) | models.Q(score__isnull=True),
                 name='interview_round_score_range',
             ),
         ]

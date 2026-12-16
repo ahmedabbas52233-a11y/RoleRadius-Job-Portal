@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
 
   # ── PostgreSQL ──────────────────────────────────────────────────────────────
@@ -24,18 +22,21 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     restart: unless-stopped
-    command: >
-      sh -c "python manage.py migrate --no-input &&
-             python manage.py collectstatic --no-input &&
-             python manage.py seed_jobs &&
-             gunicorn roleradius.wsgi:application
-               --bind 0.0.0.0:8000
-               --workers 3
-               --timeout 120
-               --access-logfile -
-               --error-logfile -"
+    # One shell script; set -e stops at the first failing step. (The old
+    # folded YAML kept line breaks, so gunicorn started without its --bind
+    # flag and only listened inside the container.)
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        python manage.py migrate --no-input
+        python manage.py collectstatic --no-input
+        if [ "$${SEED_DEMO_DATA:-true}" = "true" ]; then python manage.py seed_jobs; fi
+        exec gunicorn roleradius.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 120 --access-logfile - --error-logfile -
     volumes:
-      - ./backend:/app
+      # Source code is baked into the image; docker-compose.dev.yml mounts
+      # ./backend for live reloading during development.
       - static_files:/app/staticfiles
       - media_files:/app/media
     environment:
@@ -48,6 +49,8 @@ services:
       FRONTEND_URL:     'http://localhost'
       EMAIL_BACKEND:    'django.core.mail.backends.console.EmailBackend'
       PYTHONUTF8:       '1'
+      NUM_PROXIES:      '1'   # requests arrive through the nginx container
+      SEED_DEMO_DATA:   'true'  # set to 'false' to start with an empty database
     depends_on:
       db:
         condition: service_healthy

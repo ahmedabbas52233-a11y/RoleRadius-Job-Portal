@@ -11,7 +11,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # ── Secret key — MUST be set in production ───────────────────────────────────
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-dev-only-key-change-in-production-now')
-DEBUG = os.getenv('DEBUG', 'True') == 'True'
+# Off unless explicitly turned on: a server started without a .env must not
+# run in debug mode (and the insecure-key check below then stops it starting).
+DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
 if not DEBUG and SECRET_KEY.startswith('django-insecure'):
     from django.core.exceptions import ImproperlyConfigured
@@ -21,6 +23,15 @@ if not DEBUG and SECRET_KEY.startswith('django-insecure'):
     )
 
 ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+
+# How many reverse proxies (e.g. the nginx container) sit in front of Django.
+# 0 = Django is reached directly, so X-Forwarded-* headers are ignored (a
+# client could forge them). With 1+, the real client IP and the original
+# http/https scheme are read from the headers that proxy adds. This drives
+# rate limiting, account lockout, security logging and SSL redirects.
+NUM_PROXIES = int(os.getenv('NUM_PROXIES', '0'))
+if NUM_PROXIES:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -122,7 +133,6 @@ USE_TZ = True
 # ── Static & Media ────────────────────────────────────────────────────────────
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 MEDIA_URL = '/media/'
 
 _cloudinary_configured = bool(
@@ -130,16 +140,24 @@ _cloudinary_configured = bool(
     os.getenv('CLOUDINARY_API_KEY') and
     os.getenv('CLOUDINARY_API_SECRET')
 )
+# STORAGES replaces the old DEFAULT_FILE_STORAGE / STATICFILES_STORAGE
+# settings (deprecated in Django 4.2, removed in 5.1).
+MEDIA_ROOT = BASE_DIR / 'media'
 if _cloudinary_configured:
-    DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
     CLOUDINARY_STORAGE = {
         'CLOUD_NAME': os.getenv('CLOUDINARY_CLOUD_NAME'),
         'API_KEY': os.getenv('CLOUDINARY_API_KEY'),
         'API_SECRET': os.getenv('CLOUDINARY_API_SECRET'),
     }
-else:
-    DEFAULT_FILE_STORAGE = 'django.core.files.storage.FileSystemStorage'
-    MEDIA_ROOT = BASE_DIR / 'media'
+STORAGES = {
+    'default': {
+        'BACKEND': (
+            'cloudinary_storage.storage.MediaCloudinaryStorage' if _cloudinary_configured
+            else 'django.core.files.storage.FileSystemStorage'
+        ),
+    },
+    'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage'},
+}
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 DATA_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
@@ -166,8 +184,11 @@ REST_FRAMEWORK = {
         'login': '5/min',
         'register': '10/hour',
         'password_reset': '3/min',
+        'password_reset_confirm': '10/min',
+        'join_company': '10/hour',
     },
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'NUM_PROXIES': NUM_PROXIES,
 }
 
 # ── JWT ───────────────────────────────────────────────────────────────────────
@@ -203,15 +224,21 @@ CSRF_COOKIE_HTTPONLY = False
 CSRF_COOKIE_SAMESITE = 'Lax'
 
 # ── Content Security Policy ───────────────────────────────────────────────────
-CSP_DEFAULT_SRC  = ("'self'",)
-CSP_SCRIPT_SRC   = ("'self'", "'unsafe-inline'")   # unsafe-inline needed for Swagger UI
-CSP_STYLE_SRC    = ("'self'", "'unsafe-inline'", "https://fonts.googleapis.com")
-CSP_FONT_SRC     = ("'self'", "https://fonts.gstatic.com")
-CSP_IMG_SRC      = ("'self'", "data:", "https://res.cloudinary.com", "https:")
-CSP_CONNECT_SRC  = ("'self'",)
-CSP_FRAME_ANCESTORS = ("'none'",)
-CSP_BASE_URI     = ("'self'",)
-CSP_FORM_ACTION  = ("'self'",)
+# django-csp 4 format. 'unsafe-inline' scripts are only allowed in development
+# (Swagger UI needs them); the production block below removes it.
+CONTENT_SECURITY_POLICY = {
+    'DIRECTIVES': {
+        'default-src': ("'self'",),
+        'script-src': ("'self'", "'unsafe-inline'"),
+        'style-src': ("'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'),
+        'font-src': ("'self'", 'https://fonts.gstatic.com'),
+        'img-src': ("'self'", 'data:', 'https://res.cloudinary.com', 'https:'),
+        'connect-src': ("'self'",),
+        'frame-ancestors': ("'none'",),
+        'base-uri': ("'self'",),
+        'form-action': ("'self'",),
+    },
+}
 
 # ── Email ─────────────────────────────────────────────────────────────────────
 EMAIL_BACKEND   = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
@@ -227,7 +254,7 @@ FRONTEND_URL        = os.getenv('FRONTEND_URL', 'http://localhost:5173')
 SPECTACULAR_SETTINGS = {
     'TITLE': 'RoleRadius API',
     'DESCRIPTION': 'AI-powered job portal — TF-IDF matching, candidate/recruiter flows',
-    'VERSION': '1.0.0',
+    'VERSION': '1.5.0',
     'SERVE_INCLUDE_SCHEMA': False,
     'COMPONENT_SPLIT_REQUEST': True,
 }
@@ -237,6 +264,15 @@ AXES_FAILURE_LIMIT    = 5
 AXES_COOLOFF_TIME     = timedelta(minutes=30)
 AXES_RESET_ON_SUCCESS = True
 AXES_LOCKOUT_CALLABLE = 'accounts.views.axes_lockout_response'
+# Lock a specific account from a specific IP. Locking by IP alone would let
+# one person behind a shared IP (an office, or every user behind the nginx
+# proxy) lock everyone out; the per-IP login throttle still limits guessing.
+AXES_USERNAME_FORM_FIELD = 'email'
+AXES_LOCKOUT_PARAMETERS = [['username', 'ip_address']]
+AXES_IPWARE_PROXY_COUNT = NUM_PROXIES or None
+AXES_IPWARE_META_PRECEDENCE_ORDER = (
+    ('HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR') if NUM_PROXIES else ('REMOTE_ADDR',)
+)
 
 # ── Logging ───────────────────────────────────────────────────────────────────
 LOGS_DIR = BASE_DIR / 'logs'
@@ -312,8 +348,7 @@ if not DEBUG:
     SECURE_HSTS_PRELOAD            = True
     SESSION_COOKIE_SECURE          = True
     CSRF_COOKIE_SECURE             = True
-    SECURE_BROWSER_XSS_FILTER      = True
     SECURE_CONTENT_TYPE_NOSNIFF    = True
     X_FRAME_OPTIONS                = 'DENY'
     SECURE_REFERRER_POLICY         = 'strict-origin-when-cross-origin'
-    CSP_SCRIPT_SRC                 = ("'self'",)  # remove unsafe-inline in production
+    CONTENT_SECURITY_POLICY['DIRECTIVES']['script-src'] = ("'self'",)  # no unsafe-inline in production

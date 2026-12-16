@@ -32,6 +32,7 @@ pip-delete-this-directory.txt
 
 # ── Node / React ──────────────────────────────────────────────────────────────
 node_modules/
+.vite/
 /frontend/dist/
 /frontend/build/
 /frontend/.env

@@ -6,6 +6,85 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.5.0] — 2026-12-17
+
+### Security
+
+- **Role and email could be changed through `PATCH /api/auth/me/`.** A
+  candidate could make themselves a recruiter (and use Talent Search), or
+  swap in an unverified email address. Both fields are now read-only there.
+- **Password rules were not enforced.** Sign-up, change-password and reset
+  now run Django's `AUTH_PASSWORD_VALIDATORS` (common, all-numeric and
+  name/email-like passwords are rejected).
+- **Sessions survived a password reset.** Resetting a password now signs the
+  account out everywhere and cancels any other unused reset links; changing
+  it signs out other devices and keeps the current one.
+- **Open redirect after login.** `?next=` is only followed to paths on this
+  site (`frontend/src/utils/safeRedirect.js`).
+- **Lockout and rate limits behind a proxy.** New `NUM_PROXIES` setting: the
+  client IP comes from `X-Forwarded-For` only when a proxy is configured, and
+  `SECURE_PROXY_SSL_HEADER` is set for HTTPS detection. Account lockout is
+  now per account and IP, so one person can't lock out everyone behind a
+  shared IP. Locked-out users now see the lockout message instead of
+  "Invalid email or password".
+- **`DEBUG` is off by default**, so a server started without a `.env` can't
+  run in debug mode with the placeholder secret key.
+- Reset-link and team join-code attempts are rate limited. CV uploads are
+  refused if the file-type check fails, PDF parsing stops after 20 pages,
+  and a replaced CV is deleted from storage.
+
+### Fixed
+
+- Deleted jobs could still be opened by direct link. Paused jobs are now
+  visible only to their team and to candidates who applied.
+- Job view counts used `views_count += 1` and could lose views; they now
+  use an atomic `F()` update and ignore the job team's own views.
+- The score saved on an application differed from the AI-matches score for
+  the same pair (up to 6 points). Every score now uses one shared TF-IDF
+  vocabulary.
+- Teammates could not open the profile of a hidden candidate who applied to
+  a colleague's job.
+- Lists stopped at the first 10 items: a recruiter's jobs, each job's
+  applicants, and a candidate's applications and saved jobs. They now load
+  every page (`fetchAllPages` in `services/api.js`).
+- Password reset never worked from the website (the page did not send
+  `confirm_password`).
+- Docker: gunicorn started without `--bind 0.0.0.0:8000`, so Nginx could not
+  reach the API; the frontend health check used `curl`, which `nginx:alpine`
+  doesn't include.
+- Sign-up for candidates failed silently (empty `company_name` rejected).
+- Footer filter links didn't apply until a page refresh; links now scroll to
+  the top of the new page.
+- Recruiter dashboard: deleted jobs reappeared as "Paused"; singular/plural
+  labels; Pending and Rejected filters added.
+
+### Changed
+
+- **Django 5.2 LTS** (from 4.2, whose support ended April 2026), with
+  Django REST framework 3.18, django-axes 9, django-csp 4 (new
+  `CONTENT_SECURITY_POLICY` format) and current versions of the other
+  packages. `STORAGES` replaces the removed storage settings.
+- React Router 7 (fixes the remaining frontend security advisories).
+- Redesigned frontend (dark theme based on the Jobhub Framer template),
+  accessibility fixes to WCAG 2.2 AA (contrast, target size, labels),
+  and Lighthouse scores of 96–100.
+- Candidates can set desired job types and salary range, and withdraw an
+  application or decline an offer.
+- Docker image runs as a non-root user; demo seeding is optional
+  (`SEED_DEMO_DATA`).
+
+### Added
+
+- Frontend unit tests (Vitest) and Ruff linting in CI.
+- Regression tests for every fix above (240+ backend tests).
+
+### Removed
+
+- Unused `SearchFilters` component, `TokenSerializer`,
+  `IsRecruiterOrReadOnly` and the unused `framer-motion` package.
+
+---
+
 ## [1.4.0] — Security, pipeline & matching overhaul
 
 ### Security

@@ -7,7 +7,7 @@
 [![CI](https://github.com/ahmedabbas52233-a11y/RoleRadius-Job-Portal/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedabbas52233-a11y/RoleRadius-Job-Portal/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](backend/requirements.txt)
-[![Django 4.2](https://img.shields.io/badge/django-4.2-darkgreen.svg)](backend/requirements.txt)
+[![Django 5.2 LTS](https://img.shields.io/badge/django-5.2%20LTS-darkgreen.svg)](backend/requirements.txt)
 [![React 18](https://img.shields.io/badge/react-18-61DAFB.svg)](frontend/package.json)
 
 [Features](#-features) · [Matching Engine](#-how-the-matching-engine-works) · [Setup](#-getting-started) · [API Docs](#-api-documentation) · [Testing](#-running-tests)
@@ -35,27 +35,18 @@ signal-driven caching layer for the matching corpus.
 
 ## 📸 Screenshots
 
-> **Note:** Replace the placeholders below with real screenshots once
-> captured — drop image files into `docs/screenshots/` using the same
-> filenames referenced here, or update the paths to match whatever you save.
-
 | | |
 |---|---|
-| **Home** | **Job Listings** |
-| `[ 📸 screenshot placeholder — docs/screenshots/home.png ]` | `[ 📸 screenshot placeholder — docs/screenshots/job-listings.png ]` |
-| **Job Detail** | **AI-Matched Jobs** |
-| `[ 📸 screenshot placeholder — docs/screenshots/job-detail.png ]` | `[ 📸 screenshot placeholder — docs/screenshots/ai-matches.png ]` |
-| **Candidate Dashboard** | **Recruiter Dashboard** |
-| `[ 📸 screenshot placeholder — docs/screenshots/candidate-dashboard.png ]` | `[ 📸 screenshot placeholder — docs/screenshots/recruiter-dashboard.png ]` |
-| **Interview Rounds** | **Talent Search** |
-| `[ 📸 screenshot placeholder — docs/screenshots/interview-rounds.png ]` | `[ 📸 screenshot placeholder — docs/screenshots/talent-search.png ]` |
-| **Team / Company Settings** | **Profile / CV** |
-| `[ 📸 screenshot placeholder — docs/screenshots/team-settings.png ]` | `[ 📸 screenshot placeholder — docs/screenshots/profile-cv.png ]` |
-
-Once you have real images, swap a placeholder cell for:
-```markdown
-![Home page](docs/screenshots/home.png)
-```
+| **Home** | **Job listings** |
+| ![Home page](docs/screenshots/01-home.png) | ![Job listings with filters](docs/screenshots/02-job-listings.png) |
+| **Job detail** | **AI-matched jobs** |
+| ![Job detail page](docs/screenshots/03-job-detail.png) | ![AI-matched jobs with reasons](docs/screenshots/04-ai-matches.png) |
+| **Candidate dashboard** | **Recruiter dashboard** |
+| ![Candidate dashboard](docs/screenshots/05-candidate-dashboard.png) | ![Recruiter dashboard](docs/screenshots/06-recruiter-dashboard.png) |
+| **Applicant review and interview rounds** | **Talent search** |
+| ![Applicant details and interview rounds](docs/screenshots/07-interview-rounds.png) | ![Talent search](docs/screenshots/08-talent-search.png) |
+| **Team settings** | **Profile and CV** |
+| ![Team settings](docs/screenshots/09-team-settings.png) | ![Profile and CV upload](docs/screenshots/10-profile-cv.png) |
 
 ## ✨ Features
 
@@ -82,17 +73,21 @@ Once you have real images, swap a placeholder cell for:
 - JWT auth delivered via httpOnly, `SameSite=Lax` cookies (not readable by JS, mitigating XSS token theft)
 - Rate limiting and brute-force lockout (`django-axes`) on auth endpoints
 - Cached matching corpus with signal-driven invalidation (no stale scores after a profile or job edit)
-- 160+ automated backend tests + ESLint-clean, production-building frontend, enforced in CI
+- 240+ automated backend tests, frontend unit tests (Vitest), Ruff and ESLint, all enforced in CI
 
 ## 🧠 How the Matching Engine Works
 
 Most "AI matching" job boards stop at keyword overlap. RoleRadius's engine
 (`backend/matching/engine.py`) combines two layers:
 
-1. **Text similarity** — a TF-IDF vectorizer fit over job descriptions and
-   candidate profiles/CVs, scored by cosine similarity. This is the
-   classic information-retrieval half: it rewards distinctive shared
-   vocabulary ("Kubernetes", "PostgreSQL") and downweights common words.
+1. **Text similarity** — a TF-IDF vectorizer fit over every live job
+   description; candidate profiles and CVs are measured in that same
+   vocabulary and scored by cosine similarity. This is the classic
+   information-retrieval half: it rewards distinctive shared vocabulary
+   ("Kubernetes", "PostgreSQL") and downweights common words. Because there
+   is one shared vocabulary, a candidate and a job get the same score on
+   every screen (AI matches, a recruiter's matched candidates, and the score
+   saved on an application); `matching/tests_consistency.py` checks this.
 2. **Structured compatibility signals** — computed directly from fields a
    pure-text approach ignores entirely:
    - Skills overlap, with a curated synonym map so "JS" matches "JavaScript",
@@ -149,10 +144,10 @@ drifting out of sync between different parts of the API over time.
 
 | | |
 |---|---|
-| **Backend** | Django 4.2 · Django REST Framework · `djangorestframework-simplejwt` · PostgreSQL · scikit-learn (TF-IDF) · `django-axes` · `django-csp` · Gunicorn · WhiteNoise |
+| **Backend** | Django 5.2 LTS · Django REST Framework · `djangorestframework-simplejwt` · PostgreSQL · scikit-learn (TF-IDF) · `django-axes` · `django-csp` · Gunicorn · WhiteNoise |
 | **Frontend** | React 18 · Vite · React Router · Tailwind CSS · Axios · `react-hot-toast` · `lucide-react` |
 | **Infra** | Docker / Docker Compose · GitHub Actions CI · Cloudinary (optional media storage) · Redis (optional cache backend) |
-| **Testing** | Django `TestCase` + DRF `APIClient` (160+ tests across accounts, jobs, applications, matching) · ESLint |
+| **Testing** | Django `TestCase` + DRF `APIClient` (240+ tests across accounts, jobs, applications, matching) · Vitest · Ruff · ESLint |
 
 ## 🏗️ Architecture
 
@@ -188,9 +183,16 @@ cd RoleRadius-Job-Portal
 docker compose up --build
 ```
 
-The API will be available at `http://localhost:8000` and the frontend at
-`http://localhost:5173` (or `http://localhost` for the production compose
-profile, served via Nginx).
+The site is then served by Nginx at `http://localhost`, with the API behind
+it at `http://localhost/api/`. Demo data is loaded on first start; set
+`SEED_DEMO_DATA: 'false'` in `docker-compose.yml` to start empty.
+
+For development with live reloading (Vite on `http://localhost:5173`, the
+Django API on `http://localhost:8000`):
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+```
 
 ### Option B — Manual setup
 
@@ -236,13 +238,15 @@ python manage.py test
 
 # Frontend
 cd frontend
+npm test          # Vitest unit tests
 npm run lint
 npm run build
 ```
 
-CI (`.github/workflows/ci.yml`) runs the Django test suite, a
-`makemigrations --check` drift guard, a security scan, ESLint, and a
-production build on every push — see badge above.
+CI (`.github/workflows/ci.yml`) runs Ruff, the Django test suite, a
+`makemigrations --check` drift guard, a deprecation check, dependency
+security scans, ESLint, the Vitest tests and a production build on every
+push — see badge above.
 
 ## 📚 API Documentation
 
@@ -268,8 +272,9 @@ RoleRadius-Job-Portal/
 │       ├── components/   # shared UI (JobCard, MatchBreakdown, InterviewRoundsManager, etc.)
 │       ├── contexts/     # AuthContext
 │       ├── pages/        # route-level views
-│       └── services/     # API client
-├── docs/screenshots/      # README screenshots (see placeholders above)
+│       ├── services/     # API client
+│       └── utils/        # formatting and safe-redirect helpers (+ Vitest tests)
+├── docs/screenshots/      # README screenshots
 └── docker-compose.yml
 ```
 
@@ -279,8 +284,23 @@ See [SECURITY.md](SECURITY.md) for the project's security policy and how to
 report a vulnerability. Notable design choices: JWT delivered via httpOnly
 cookies (not `localStorage`, to limit XSS blast radius), `SameSite=Lax`
 cookie scoping, server-side role and team-membership checks on every
-endpoint (never just a client-side route guard), and rate-limited/
-lockout-protected auth endpoints.
+endpoint (never just a client-side route guard), Django's password
+validators on sign-up, change and reset, sign-out of every device after a
+password change or reset, per-account lockout after repeated failed
+logins, and post-login redirects restricted to this site.
+
+### Deployment settings
+
+| Setting | What it does |
+|---|---|
+| `DEBUG` | Off unless set to `True`. With it off, the app refuses to start with the placeholder `SECRET_KEY`. |
+| `SECRET_KEY` | Generate one with `python -c "import secrets; print(secrets.token_urlsafe(50))"`. |
+| `NUM_PROXIES` | Number of reverse proxies in front of Django (`1` behind the Nginx container, `0` when Django is reached directly). Controls which client IP is used for rate limits, lockouts and logs, and enables HTTPS detection behind the proxy. |
+| `SEED_DEMO_DATA` | Docker only: load the demo jobs and accounts on start. |
+
+Uploaded CVs are stored on local disk, or on Cloudinary when it is
+configured. Cloudinary URLs are public to anyone who has the link, so
+treat them as unlisted rather than private.
 
 ## 🤝 Contributing
 

@@ -19,9 +19,14 @@ from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.exceptions import TokenError
+from rest_framework_simplejwt.token_blacklist.models import (
+    BlacklistedToken,
+    OutstandingToken,
+)
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from applications.models import Application
+from jobs.models import Job
 
 from .models import (
     CandidateProfile,
@@ -46,9 +51,12 @@ from .serializers import (
     RecruiterProfileUpdateSerializer,
     RegisterSerializer,
     UserSerializer,
+    check_password_strength,
 )
 from .throttles import (
+    JoinCompanyRateThrottle,
     LoginRateThrottle,
+    PasswordResetConfirmRateThrottle,
     PasswordResetRateThrottle,
     RegisterRateThrottle,
 )
@@ -69,6 +77,16 @@ def _validated(serializer) -> dict[str, Any]:
     the type checker flag every subscript even though is_valid() has run.
     """
     return cast(dict[str, Any], serializer.validated_data)
+
+
+def _revoke_refresh_tokens(user) -> None:
+    """Blacklist every refresh token issued to `user`, signing them out everywhere.
+
+    Used after a password change or reset, so a stolen session can't outlive
+    the password it was obtained with.
+    """
+    for token in OutstandingToken.objects.filter(user=user):
+        BlacklistedToken.objects.get_or_create(token=token)
 
 
 def axes_lockout_response(request, credentials, *args, **kwargs):
@@ -247,12 +265,22 @@ class CVUploadView(APIView):
             # the extension check above.
             logger.info('python-magic unavailable; CV content type not checked')
         except Exception:
+            # If the check itself breaks, refuse the file rather than let an
+            # unchecked upload through.
             logger.warning('CV content-type check failed', exc_info=True)
+            return Response({'detail': 'Could not check this file. Please try another copy.'}, status=400)
 
         profile = request.user.candidate_profile
+        old_cv = profile.cv.name if profile.cv else None
         profile.cv = cv_file
         profile.cv_text = extract_text_from_cv(cv_file)
         profile.save()
+        # Remove the previous file so replaced CVs (personal data) don't pile up in storage
+        if old_cv and old_cv != profile.cv.name:
+            try:
+                profile.cv.storage.delete(old_cv)
+            except Exception:
+                logger.warning('Could not delete old CV %s', old_cv, exc_info=True)
         cv_url = None
         try:
             cv_url = profile.cv.url
@@ -287,13 +315,17 @@ class ChangePasswordView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
-        serializer = ChangePasswordSerializer(data=request.data)
+        serializer = ChangePasswordSerializer(data=request.data, context={'user': request.user})
         serializer.is_valid(raise_exception=True)
         if not request.user.check_password(_validated(serializer)['old_password']):
             return Response({'old_password': 'Incorrect password.'}, status=400)
         request.user.set_password(_validated(serializer)['new_password'])
         request.user.save()
-        return Response({'detail': 'Password changed successfully.'})
+        # Sign out every other device, then give this browser fresh tokens
+        # so the person who just changed the password stays logged in.
+        _revoke_refresh_tokens(request.user)
+        response = Response({'detail': 'Password changed successfully. Other devices have been signed out.'})
+        return make_cookie_response(response, RefreshToken.for_user(request.user))
 
 
 class DeleteAccountView(APIView):
@@ -354,6 +386,7 @@ class PasswordResetRequestView(APIView):
 
 class PasswordResetConfirmView(APIView):
     permission_classes = [permissions.AllowAny]
+    throttle_classes = [PasswordResetConfirmRateThrottle]
 
     def post(self, request):
         serializer = PasswordResetConfirmSerializer(data=request.data)
@@ -364,11 +397,15 @@ class PasswordResetConfirmView(APIView):
             return Response({'detail': 'Invalid reset token.'}, status=400)
         if not token_obj.is_valid():
             return Response({'detail': 'This reset link has expired or already been used.'}, status=400)
-        token_obj.user.set_password(_validated(serializer)['new_password'])
-        token_obj.user.save()
-        token_obj.used = True
-        token_obj.save()
-        return Response({'detail': 'Password reset successfully.'})
+        user = token_obj.user
+        check_password_strength(_validated(serializer)['new_password'], user)
+        user.set_password(_validated(serializer)['new_password'])
+        user.save()
+        # This link and any other unused reset links for the account stop
+        # working, and every existing session is signed out.
+        PasswordResetToken.objects.filter(user=user, used=False).update(used=True)
+        _revoke_refresh_tokens(user)
+        return Response({'detail': 'Password reset successfully. Please log in with your new password.'})
 
 
 class PublicCandidateProfileView(generics.RetrieveAPIView):
@@ -401,8 +438,10 @@ class PublicCandidateProfileView(generics.RetrieveAPIView):
         # off post-application).
         if profile.open_to_work:
             return profile
+        # Any job this recruiter can manage counts, including teammates' jobs,
+        # so a team can review every applicant to the team's roles.
         has_applied = Application.objects.filter(
-            candidate=profile.user, job__recruiter=self.request.user
+            candidate=profile.user, job__in=Job.objects.manageable_by(self.request.user)
         ).exists()
         if not has_applied:
             from django.http import Http404
@@ -502,6 +541,7 @@ class CreateCompanyView(APIView):
 class JoinCompanyView(APIView):
     """Join an existing Company using its join_code."""
     permission_classes = [IsRecruiter]
+    throttle_classes = [JoinCompanyRateThrottle]
 
     def post(self, request):
         profile = request.user.recruiter_profile

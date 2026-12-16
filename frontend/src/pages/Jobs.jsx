@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Search, SlidersHorizontal, X, ChevronLeft, ChevronRight, Briefcase } from 'lucide-react'
-import { jobsAPI, matchingAPI } from '../services/api'
+import { jobsAPI, matchingAPI, fetchAllPages } from '../services/api'
 import { useAuth } from '../contexts/AuthContext'
 import JobCard from '../components/JobCard'
 import useDebounce from '../hooks/useDebounce'
@@ -53,9 +53,9 @@ export default function Jobs() {
 
   // Category list with counts, taken from the live listings.
   useEffect(() => {
-    jobsAPI.list({ page_size: 100 }).then(({ data }) => {
+    fetchAllPages(jobsAPI.list).then((rows) => {
       const counts = {}
-      ;(data.results || []).forEach((j) => { if (j.category) counts[j.category] = (counts[j.category] || 0) + 1 })
+      rows.forEach((j) => { if (j.category) counts[j.category] = (counts[j.category] || 0) + 1 })
       setCategories(Object.entries(counts).sort((a, b) => a[0].localeCompare(b[0])).map(([c, n]) => [c, c, n]))
     }).catch(() => {})
   }, [])

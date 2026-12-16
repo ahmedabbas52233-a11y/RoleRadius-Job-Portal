@@ -3,15 +3,14 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { Zap, Eye, EyeOff, AlertCircle, ArrowRight } from 'lucide-react'
 import toast from 'react-hot-toast'
+import { safeRedirectPath } from '../utils/safeRedirect'
 
 export default function Login() {
   const { login } = useAuth()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
-  // Only follow ?next= to a page on this site. Blocks "//evil.com",
-  // "/\\evil.com", full URLs and hidden control characters (open redirect).
-  const rawNext = searchParams.get('next') || ''
-  const next = /^\/(?![\/\\])[^\s\\]*$/.test(rawNext) ? rawNext : null
+  // Only follow ?next= to a page on this site (see utils/safeRedirect.js)
+  const next = safeRedirectPath(searchParams.get('next'))
   const [form, setForm]     = useState({ email:'', password:'' })
   const [showPw, setShowPw] = useState(false)
   const [loading, setLoading] = useState(false)

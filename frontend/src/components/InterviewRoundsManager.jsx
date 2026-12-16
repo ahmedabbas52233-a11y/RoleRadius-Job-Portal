@@ -145,7 +145,7 @@ export default function InterviewRoundsManager({ applicationId, rounds: initialR
         <p className="text-xs font-semibold flex items-center gap-1.5" style={{ color: 'var(--text-2)' }}>
           <CalendarClock className="w-3.5 h-3.5" aria-hidden="true" /> Interview rounds
         </p>
-        <button onClick={() => setShowAdd(!showAdd)} className="flex items-center gap-1 text-xs font-semibold" style={{ color: 'var(--primary-text)' }}>
+        <button onClick={() => setShowAdd(!showAdd)} className="flex items-center gap-1 text-xs font-semibold min-h-[24px]" style={{ color: 'var(--primary-text)' }}>
           <Plus className="w-3 h-3" aria-hidden="true" /> Add round
         </button>
       </div>

@@ -33,12 +33,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='interviewround',
-            # See the matching suppression comment on this constraint's
-            # definition in applications/models.py -- `check=` is correct
-            # for Django 4.2.13; the type-checker error is a
-            # djangorestframework-stubs/django-stubs version-pairing
-            # limitation, not a real bug.
-            constraint=models.CheckConstraint(check=models.Q(models.Q(('score__gte', 1), ('score__lte', 5)), ('score__isnull', True), _connector='OR'), name='interview_round_score_range'),  # pyright: ignore[reportCallIssue]
+            constraint=models.CheckConstraint(condition=models.Q(models.Q(('score__gte', 1), ('score__lte', 5)), ('score__isnull', True), _connector='OR'), name='interview_round_score_range'),
         ),
         migrations.AlterUniqueTogether(
             name='interviewround',

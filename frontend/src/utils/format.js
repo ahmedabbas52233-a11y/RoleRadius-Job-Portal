@@ -28,3 +28,6 @@ export const JOB_TYPE_LABEL = {
 }
 
 export const WORK_MODE_LABEL = { onsite: 'On-site', remote: 'Remote', hybrid: 'Hybrid' }
+
+/** "1 applicant", "3 applicants". */
+export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
