@@ -2,7 +2,7 @@
 
 # 🎯 RoleRadius
 
-**An AI-powered job portal that matches candidates to vacancies using hybrid TF-IDF cosine similarity plus structured compatibility signals — built as a final-year Computer Science dissertation project.**
+**An AI-powered job portal that matches candidates to vacancies using hybrid TF-IDF cosine similarity plus structured compatibility signals, built as my final-year Computing dissertation project.**
 
 [![CI](https://github.com/ahmedabbas52233-a11y/RoleRadius-Job-Portal/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedabbas52233-a11y/RoleRadius-Job-Portal/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -22,8 +22,8 @@ RoleRadius is a full-stack recruitment platform with two sides: a **candidate
 experience** (browse jobs, apply, track applications, get AI-ranked job
 matches) and a **recruiter experience** (post jobs, manage an applicant
 pipeline through structured interview rounds, source candidates directly,
-and collaborate as a team). The core of the project — and its academic
-contribution — is the matching engine, which combines classic
+and collaborate as a team). The core of the project, and its academic
+contribution, is the matching engine, which combines classic
 information-retrieval techniques with structured candidate/job compatibility
 signals to produce ranked, *explainable* matches rather than an opaque score.
 
@@ -52,23 +52,23 @@ signal-driven caching layer for the matching corpus.
 
 **For candidates**
 - Browse and filter jobs by location, salary, work mode, experience level, and job type
-- AI-ranked **"Matches for you"** with a transparent breakdown — which required skills matched (including common synonyms like JS/JavaScript or k8s/Kubernetes), which are missing, and whether location, experience level, job type, and salary actually line up
+- AI-ranked **"Matches for you"** with a transparent breakdown: which required skills matched (including common synonyms like JS/JavaScript or k8s/Kubernetes), which are missing, and whether location, experience level, job type, and salary actually line up
 - Apply with a cover letter and CV upload (PDF/DOCX text extraction feeds directly into matching)
-- Track every application through a full pipeline — *Pending → Reviewing → Shortlisted → Interview → Offered → Hired* (or Rejected / Offer Declined / Withdrawn) — with a visible status-change history timeline
+- Track every application through a full pipeline: *Pending → Reviewing → Shortlisted → Interview → Offered → Hired* (or Rejected / Offer Declined / Withdrawn), with a visible status-change history timeline
 - See your own structured interview schedule (round type, date, outcome) as a recruiter adds rounds
 - Save jobs, manage your profile including job-type preferences, and delete your account and all associated data on request
 
 **For recruiters**
 - Post, edit, pause, and delete job listings
 - Review applicants with full profile access, CV download, private notes, and a structured rejection-reason flow
-- Run applicants through **multi-round structured interviews** — add rounds (screen/technical/onsite/final), assign an interviewer, record a private 1–5 scorecard and feedback, and set a pass/fail outcome per round
+- Run applicants through **multi-round structured interviews**: add rounds (screen/technical/onsite/final), assign an interviewer, record a private 1-5 scorecard and feedback, and set a pass/fail outcome per round
 - Move applicants through the pipeline individually or in bulk, with every transition validated against a real state machine (no marking someone "Hired" who was never "Offered")
-- **Source candidates directly** — paginated search across every candidate who's opted in to being discovered, not just inbound applicants
-- **Work as a team** — create or join a company via a shareable join code; every recruiter on the same team can view, edit, and manage each other's job postings and applicants, with clear attribution of who originally posted each job
-- Dashboard stats: active jobs, total applications, pipeline breakdown — automatically covering the whole team's jobs once you're on one
+- **Source candidates directly**: paginated search across every candidate who's opted in to being discovered, not just inbound applicants
+- **Work as a team**: create or join a company via a shareable join code; every recruiter on the same team can view, edit, and manage each other's job postings and applicants, with clear attribution of who originally posted each job
+- Dashboard stats: active jobs, total applications, pipeline breakdown, automatically covering the whole team's jobs once you're on one
 
 **Platform**
-- Role-based access control (candidate / recruiter), enforced server-side on every endpoint — never just a client-side route guard
+- Role-based access control (candidate / recruiter), enforced server-side on every endpoint: never just a client-side route guard
 - Team-based job access via a single reusable `Job.objects.manageable_by(user)` query, so permission logic can't drift out of sync between endpoints
 - JWT auth delivered via httpOnly, `SameSite=Lax` cookies (not readable by JS, mitigating XSS token theft)
 - Rate limiting and brute-force lockout (`django-axes`) on auth endpoints
@@ -80,7 +80,7 @@ signal-driven caching layer for the matching corpus.
 Most "AI matching" job boards stop at keyword overlap. RoleRadius's engine
 (`backend/matching/engine.py`) combines two layers:
 
-1. **Text similarity** — a TF-IDF vectorizer fit over every live job
+1. **Text similarity**: a TF-IDF vectorizer fit over every live job
    description; candidate profiles and CVs are measured in that same
    vocabulary and scored by cosine similarity. This is the classic
    information-retrieval half: it rewards distinctive shared vocabulary
@@ -88,18 +88,18 @@ Most "AI matching" job boards stop at keyword overlap. RoleRadius's engine
    is one shared vocabulary, a candidate and a job get the same score on
    every screen (AI matches, a recruiter's matched candidates, and the score
    saved on an application); `matching/tests_consistency.py` checks this.
-2. **Structured compatibility signals** — computed directly from fields a
+2. **Structured compatibility signals**: computed directly from fields a
    pure-text approach ignores entirely:
    - Skills overlap, with a curated synonym map so "JS" matches "JavaScript",
      "k8s" matches "Kubernetes", "AWS" matches "Amazon Web Services", etc.
-     (not exhaustive, not ML-based — a maintained list of common real-world
+     (not exhaustive, not ML-based: a maintained list of common real-world
      aliases; see `SKILL_SYNONYMS` in `matching/engine.py`)
    - Location / work-mode compatibility (remote jobs are always compatible)
    - Experience-level fit (years-of-experience banded against the job's stated level)
    - Job-type compatibility (full-time/part-time/contract/freelance/internship)
    - Salary range overlap
 
-The layers combine into a single 0–100 score:
+The layers combine into a single 0-100 score:
 
 | Component | Weight |
 |---|---|
@@ -112,7 +112,7 @@ The layers combine into a single 0–100 score:
 
 Every match returns *why* it scored the way it did (`matched_skills`,
 `missing_skills`, `location_compatible`, `experience_fit`,
-`job_type_compatible`, `salary_compatible`) — surfaced directly in the UI —
+`job_type_compatible`, `salary_compatible`), shown directly in the UI,
 rather than a bare, unexplained percentage. The TF-IDF corpus is cached and
 invalidated via Django signals whenever a job or profile changes, so the
 expensive vectorizer fit isn't repeated on every request while still never
@@ -125,14 +125,14 @@ Company (getting a shareable join code back) or join one a teammate already
 created. Once on the same team:
 
 - Every job posted by any teammate becomes visible and manageable to the
-  whole team — view applicants, move them through the pipeline, add
+  whole team: view applicants, move them through the pipeline, add
   interview rounds, edit or pause the listing
 - The job list and dashboard stats automatically expand to cover the whole
   team's jobs, not just your own
 - Each job clearly shows who actually posted it, so shared visibility never
   means losing track of ownership
 - Leaving a team is a single action and immediately reverts you to
-  solo-recruiter visibility — nothing is deleted, and you can rejoin later
+  solo-recruiter visibility: nothing is deleted, and you can rejoin later
   with the same code
 
 This is implemented as a single reusable access rule
@@ -171,11 +171,11 @@ The backend is split into four focused Django apps:
 | `accounts` | Users, candidate/recruiter profiles, auth, teams/companies, talent search |
 | `jobs` | Job postings, filtering, saved jobs, team-based access rules |
 | `applications` | The application pipeline, status transitions, interview rounds, bulk actions |
-| `matching` | The scoring engine — no models of its own, just logic other apps call into |
+| `matching` | The scoring engine: no models of its own, just logic other apps call into |
 
 ## 🚀 Getting Started
 
-### Option A — Docker Compose (recommended)
+### Option A: Docker Compose (recommended)
 
 ```bash
 git clone https://github.com/ahmedabbas52233-a11y/RoleRadius-Job-Portal.git
@@ -194,7 +194,7 @@ Django API on `http://localhost:8000`):
 docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
 ```
 
-### Option B — Manual setup
+### Option B: Manual setup
 
 **Backend**
 
@@ -205,7 +205,7 @@ source venv/bin/activate          # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env               # set SECRET_KEY and your PostgreSQL credentials (PostgreSQL is required)
 python manage.py migrate
-python manage.py seed_jobs         # optional — seeds demo jobs and accounts
+python manage.py seed_jobs         # optional: seeds demo jobs and accounts
 python manage.py runserver
 ```
 
@@ -225,7 +225,7 @@ example:
 
 | Email | Role |
 |---|---|
-| `priya.sharma@email.com` | Candidate (Data Scientist — strong AI match demo) |
+| `priya.sharma@email.com` | Candidate (Data Scientist: strong AI match demo) |
 
 See `backend/jobs/management/commands/seed_jobs.py` for the full list.
 
@@ -246,7 +246,7 @@ npm run build
 CI (`.github/workflows/ci.yml`) runs Ruff, the Django test suite, a
 `makemigrations --check` drift guard, a deprecation check, dependency
 security scans, ESLint, the Vitest tests and a production build on every
-push — see badge above.
+push: see badge above.
 
 ## 📚 API Documentation
 
@@ -304,7 +304,7 @@ treat them as unlisted rather than private.
 
 ## 🤝 Contributing
 
-Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for the
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) for the
 workflow, coding conventions, and how to run the test suite before opening a PR.
 
 ## 📄 Citing This Project
@@ -321,6 +321,6 @@ Distributed under the MIT License. See [LICENSE](LICENSE) for details.
 
 <div align="center">
 
-Built by **Ahmad Abbas Hussain** as a final-year Computer Science dissertation project.
+Built by **Ahmad Abbas Hussain** as a final-year Computing dissertation project.
 
 </div>
