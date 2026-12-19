@@ -7,11 +7,11 @@ involved, what the standards are, and how to submit changes.
 
 ## Ways to contribute
 
-- **Bug reports** — Found something broken? Open an issue.
-- **Feature requests** — Have an idea? Describe it in an issue first.
-- **Pull requests** — Fix a bug or build a feature.
-- **Documentation** — Improve the README, add docstrings, fix typos.
-- **Tests** — Add missing test cases or improve existing ones.
+- **Bug reports**: Found something broken? Open an issue.
+- **Feature requests**: Have an idea? Describe it in an issue first.
+- **Pull requests**: Fix a bug or build a feature.
+- **Documentation**: Improve the README, add docstrings, fix typos.
+- **Tests**: Add missing test cases or improve existing ones.
 
 ---
 
@@ -74,14 +74,14 @@ cd frontend && npm run lint
 - Follow [PEP 8](https://peps.python.org/pep-0008/)
 - Add type hints to new functions (see `matching/engine.py` for examples)
 - Write docstrings for new classes and non-trivial functions
-- Use `select_related` / `prefetch_related` — no N+1 queries
+- Use `select_related` / `prefetch_related`: no N+1 queries
 - New endpoints need at least one test for the happy path and one for
   an unauthorised access attempt
 
 ### JavaScript / React
-- Functional components with hooks only — no class components
-- Use `lucide-react` for icons — do not add new icon libraries
-- Tailwind utility classes only — no custom CSS unless unavoidable
+- Functional components with hooks only: no class components
+- Use `lucide-react` for icons: do not add new icon libraries
+- Tailwind utility classes only: no custom CSS unless unavoidable
 - New pages must be lazy-loaded via `React.lazy()` in `App.jsx`
 - Handle loading and error states in every data-fetching component
 
