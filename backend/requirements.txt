@@ -40,4 +40,4 @@ drf-spectacular==0.30.0
 
 # Type stubs
 django-stubs==5.2.9
-djangorestframework-stubs==3.16.9
+djangorestframework-stubs==3.18.2
