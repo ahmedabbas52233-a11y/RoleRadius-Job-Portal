@@ -20,11 +20,13 @@ export default defineConfig({
     // Split vendor libraries into their own chunk so the browser can cache
     // React/Router/etc. across deploys — only the app-code chunk changes
     // (and needs re-downloading) when you ship a feature update.
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          'vendor-react':  ['react', 'react-dom', 'react-router-dom'],
-          'vendor-ui':      ['lucide-react', 'react-hot-toast'],
+        codeSplitting: {
+          groups: [
+            { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/ },
+            { name: 'vendor-ui', test: /node_modules[\\/](lucide-react|react-hot-toast|goober)[\\/]/ },
+          ],
         },
       },
     },
