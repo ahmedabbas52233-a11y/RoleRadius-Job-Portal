@@ -6,6 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.5.2] — 2026-12-25
+
+### Fixed
+
+- **Deleting an account left the CV file in storage.** The account, profile
+  and applications were deleted from the database, but Django does not delete
+  uploaded files with their rows, so the CV (personal data) stayed in
+  `media/cvs/` or on Cloudinary. A `post_delete` signal on `CandidateProfile`
+  now removes the CV and avatar files once the deletion is committed. New
+  test: `DeleteAccountRemovesCVTests` (271 backend tests).
+
+---
+
 ## [1.5.1] — 2026-12-23
 
 ### Changed

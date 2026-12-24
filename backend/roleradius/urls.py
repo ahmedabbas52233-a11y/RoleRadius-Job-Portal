@@ -11,7 +11,7 @@ from drf_spectacular.views import (
 
 
 def health_check(request):
-    return JsonResponse({'status': 'ok', 'service': 'roleradius-api', 'version': '1.5.1'})
+    return JsonResponse({'status': 'ok', 'service': 'roleradius-api', 'version': '1.5.2'})
 
 
 urlpatterns = [

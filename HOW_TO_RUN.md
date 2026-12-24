@@ -1,7 +1,7 @@
 # How to run RoleRadius from this package
 
 Ahmad Abbas Hussain, final-year Computing project, Arden University.
-Source repository: https://github.com/ahmedabbas52233-a11y/RoleRadius-Job-Portal (version 1.5.1)
+Source repository: https://github.com/ahmedabbas52233-a11y/RoleRadius-Job-Portal (version 1.5.2)
 
 This package holds the complete source code. It does not include installed
 packages (`node_modules`, the Python virtual environment), the build output,

@@ -89,3 +89,33 @@ class TeammateApplicantAccessTests(TestCase):
         client.force_authenticate(user=outsider)
         res = client.get(reverse('public_candidate', kwargs={'user_id': self.candidate.id}))
         self.assertEqual(res.status_code, 404)
+
+
+@override_settings(MEDIA_ROOT=MEDIA, STORAGES={
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+})
+class DeleteAccountRemovesCVTests(TestCase):
+    """Deleting an account must also remove the uploaded CV file from storage."""
+
+    def setUp(self):
+        cache.clear()
+        self.user = User.objects.create_user(email='gone@t.com', password=PASSWORD, full_name='Gone', role=User.CANDIDATE)
+        self.profile = CandidateProfile.objects.create(user=self.user)
+        self.client = APIClient()
+        self.client.force_authenticate(user=self.user)
+
+    def test_cv_file_removed_when_account_deleted(self):
+        res = self.client.post(reverse('cv_upload'),
+                               {'cv': SimpleUploadedFile('cv.txt', b'Python developer with Django experience.', 'text/plain')},
+                               format='multipart')
+        self.assertEqual(res.status_code, 200)
+        self.profile.refresh_from_db()
+        storage, name = self.profile.cv.storage, self.profile.cv.name
+        self.assertTrue(storage.exists(name))
+
+        with self.captureOnCommitCallbacks(execute=True):
+            res = self.client.post(reverse('delete_account'), {'password': PASSWORD})
+        self.assertEqual(res.status_code, 200)
+        self.assertFalse(User.objects.filter(email='gone@t.com').exists())
+        self.assertFalse(storage.exists(name))

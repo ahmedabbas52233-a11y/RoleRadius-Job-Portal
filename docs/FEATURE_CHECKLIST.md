@@ -1,12 +1,15 @@
 # RoleRadius: features and the evidence for each
 
-Checked on 23 December 2026 from this exact package, unzipped into an empty
+Checked on 23 December 2026 from the 1.5.1 package, unzipped into an empty
 folder and set up by following `HOW_TO_RUN.md`: Python 3.12, a fresh
 virtual environment, Django 5.2.20 and an empty PostgreSQL 16 database.
+For 1.5.2 (25 December 2026) the backend and frontend tests, Ruff and the
+production build were run again; the other checks did not need repeating
+because 1.5.2 changes only account deletion.
 
 | Check | Result |
 |---|---|
-| Backend tests (`python manage.py test`) | 270 passed |
+| Backend tests (`python manage.py test`) | 271 passed |
 | Frontend unit tests (`npm test`) | 25 passed |
 | Live API checks against a running server | 112 of 112 passed |
 | ESLint, Ruff, Pyright (type checking) | No problems |
@@ -36,7 +39,7 @@ virtual environment, Django 5.2.20 and an empty PostgreSQL 16 database.
 | 15 | Teams: join code, owner, admin, member and viewer roles, shared access to jobs and applicants | Done | `CompanyRoleTests`, `ManageableJobsAccessTests`, `TeammateApplicantAccessTests` |
 | 16 | Talent search for recruiters, respecting candidate visibility and protecting personal data | Done | `CandidateSearchTests`, `PublicCandidateProfileSecurityTests` |
 | 17 | Job alerts: open-to-work candidates who match a new job (40% or more) are emailed | Done | `JobAlertTests` |
-| 18 | Account deletion | Done | `DeleteAccountTests` |
+| 18 | Account deletion, including the uploaded CV file | Done | `DeleteAccountTests`, `DeleteAccountRemovesCVTests` |
 | 19 | API documentation (Swagger and OpenAPI) | Done | `/api/schema/swagger-ui/`, API checks |
 | 20 | Security: CSP, CORS, rate limiting, account fields locked against role changes, safe redirects after login, proxy-aware IP handling | Done | `AccountFieldLockTests`, `ClientIpTests`, frontend `safeRedirect` tests |
 | 21 | Responsive, accessible React interface | Done | Browser and accessibility tests above |

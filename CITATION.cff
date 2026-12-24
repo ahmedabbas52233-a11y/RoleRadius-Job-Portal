@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software in academic work, please cite it using the metadata below."
 
 title: "RoleRadius: An Open-Source AI-Powered Job Portal with TF-IDF Cosine Similarity Candidate Matching"
-version: 1.5.1
-date-released: "2026-12-23"
+version: 1.5.2
+date-released: "2026-12-25"
 license: MIT
 
 authors:
@@ -46,7 +46,7 @@ preferred-citation:
       given-names: "Ahmad Abbas"
       email: "Ahmedabbas52233@gmail.com"
   year: 2026
-  version: "1.5.1"
+  version: "1.5.2"
   url: "https://github.com/ahmedabbas52233-a11y/RoleRadius-Job-Portal"
   repository-code: "https://github.com/ahmedabbas52233-a11y/RoleRadius-Job-Portal"
   license: MIT
