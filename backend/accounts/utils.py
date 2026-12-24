@@ -61,6 +61,12 @@ def send_verification_email(user) -> None:
         logger.warning('Could not send verification email to %s: %s', user.email, exc, exc_info=True)
 
 
+# The refresh cookie is sent only to the auth endpoints that need it:
+# /api/auth/token/refresh/ (to get a new access token) and /api/auth/logout/
+# (to blacklist it). It never reaches the rest of the API.
+REFRESH_COOKIE_PATH = '/api/auth/'
+
+
 def make_cookie_response(response, refresh_token):
     """Attach httpOnly JWT cookies to a response object."""
     from django.conf import settings as s
@@ -80,7 +86,7 @@ def make_cookie_response(response, refresh_token):
         httponly = s.JWT_COOKIE_HTTPONLY,
         secure   = s.JWT_COOKIE_SECURE,
         samesite = s.JWT_COOKIE_SAMESITE,
-        path     = '/api/auth/token/refresh/',
+        path     = REFRESH_COOKIE_PATH,
     )
     return response
 
@@ -89,5 +95,5 @@ def clear_cookie_response(response):
     """Delete JWT cookies from a response (used on logout)."""
     from django.conf import settings as s
     response.delete_cookie(s.JWT_COOKIE_ACCESS_NAME,  path='/')
-    response.delete_cookie(s.JWT_COOKIE_REFRESH_NAME, path='/api/auth/token/refresh/')
+    response.delete_cookie(s.JWT_COOKIE_REFRESH_NAME, path=REFRESH_COOKIE_PATH)
     return response

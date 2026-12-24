@@ -118,6 +118,15 @@ invalidated via Django signals whenever a job or profile changes, so the
 expensive vectorizer fit isn't repeated on every request while still never
 serving a stale corpus.
 
+### How well does it rank?
+
+`python manage.py evaluate_matching` runs an offline evaluation: 24
+fictional candidates against the 79 demo jobs, with every pair graded by
+written rules. It compares the hybrid engine with text-only, skills-only,
+keyword-search and random rankings, removes each factor in turn, and varies
+the text weight. Method, results, labels and charts are in
+[`docs/evaluation/`](docs/evaluation/README.md).
+
 ## 👥 Team-Based Recruiting
 
 Recruiters aren't limited to working solo. Any recruiter can create a
@@ -227,7 +236,9 @@ example:
 |---|---|
 | `priya.sharma@email.com` | Candidate (Data Scientist: strong AI match demo) |
 
-See `backend/jobs/management/commands/seed_jobs.py` for the full list.
+See `backend/jobs/management/commands/seed_jobs.py` for the full list. The
+sign-in page shows the demo accounts so they can be filled in with one click;
+build with `VITE_SHOW_DEMO_LOGINS=false` to hide them on a public deployment.
 
 ## 🧪 Running Tests
 
@@ -286,8 +297,10 @@ cookies (not `localStorage`, to limit XSS blast radius), `SameSite=Lax`
 cookie scoping, server-side role and team-membership checks on every
 endpoint (never just a client-side route guard), Django's password
 validators on sign-up, change and reset, sign-out of every device after a
-password change or reset, per-account lockout after repeated failed
-logins, and post-login redirects restricted to this site.
+password change or reset, single-use (rotating) refresh tokens that are
+revoked on sign-out, a CSRF check on every change made with the cookie,
+per-account lockout after repeated failed logins, and post-login redirects
+restricted to this site.
 
 ### Deployment settings
 
@@ -297,6 +310,7 @@ logins, and post-login redirects restricted to this site.
 | `SECRET_KEY` | Generate one with `python -c "import secrets; print(secrets.token_urlsafe(50))"`. |
 | `NUM_PROXIES` | Number of reverse proxies in front of Django (`1` behind the Nginx container, `0` when Django is reached directly). Controls which client IP is used for rate limits, lockouts and logs, and enables HTTPS detection behind the proxy. |
 | `SEED_DEMO_DATA` | Docker only: load the demo jobs and accounts on start. |
+| `VITE_SHOW_DEMO_LOGINS` | Frontend build setting: `false` hides the demo accounts on the sign-in page (on by default). Turn it off, and don't seed demo data, on a public deployment. |
 
 Uploaded CVs are stored on local disk, or on Cloudinary when it is
 configured. Cloudinary URLs are public to anyone who has the link, so

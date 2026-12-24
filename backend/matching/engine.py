@@ -394,6 +394,11 @@ _CANDIDATE_FIELDS = [
 ]
 
 
+def make_job_vectorizer() -> TfidfVectorizer:
+    """The TF-IDF settings used for the job corpus (also used by matching/evaluation)."""
+    return TfidfVectorizer(ngram_range=(1, 2), stop_words='english', max_features=8000)
+
+
 def _build_job_corpus():
     """Fit a vectorizer over every active job's text. Returns (vectorizer, matrix, job_ids)."""
     from jobs.models import Job
@@ -405,7 +410,7 @@ def _build_job_corpus():
     job_ids = [job.id for job in jobs]
     job_texts = [clean_text(job.get_combined_text()) for job in jobs]
 
-    vectorizer = TfidfVectorizer(ngram_range=(1, 2), stop_words='english', max_features=8000)
+    vectorizer = make_job_vectorizer()
     matrix = _fit_transform(vectorizer, job_texts)
     return vectorizer, matrix, job_ids
 

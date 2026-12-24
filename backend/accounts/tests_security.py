@@ -8,6 +8,7 @@ from rest_framework_simplejwt.token_blacklist.models import (
     BlacklistedToken,
     OutstandingToken,
 )
+from rest_framework_simplejwt.tokens import RefreshToken
 
 from accounts.models import CandidateProfile, PasswordResetToken, User
 
@@ -127,3 +128,117 @@ class SessionRevocationTests(TestCase):
         blacklisted = set(BlacklistedToken.objects.values_list('token__token', flat=True))
         self.assertNotIn(new_refresh, blacklisted)
         self.assertEqual(len(blacklisted), OutstandingToken.objects.filter(user=self.user).count() - 1)
+
+
+class RefreshRotationAndLogoutTests(TestCase):
+    """Refresh tokens are single-use, and signing out really revokes them."""
+
+    def setUp(self):
+        cache.clear()
+        from axes.models import AccessAttempt
+        AccessAttempt.objects.all().delete()
+        self.user = make_candidate('rotate@test.com')
+        self.client = APIClient()
+        res = self.client.post(reverse('login'), {'email': 'rotate@test.com', 'password': STRONG}, format='json')
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.first_refresh = res.cookies['refresh_token'].value
+
+    def _refresh_with(self, token):
+        client = APIClient()
+        client.cookies['refresh_token'] = token
+        return client.post(reverse('token_refresh'))
+
+    def _is_blacklisted(self, token):
+        return BlacklistedToken.objects.filter(token__token=token).exists()
+
+    def test_refresh_issues_a_new_refresh_token_and_blacklists_the_old_one(self):
+        res = self.client.post(reverse('token_refresh'))
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        new_refresh = res.cookies['refresh_token'].value
+        self.assertNotEqual(new_refresh, self.first_refresh)
+        self.assertIn('access_token', res.cookies)
+        self.assertTrue(self._is_blacklisted(self.first_refresh))
+        self.assertFalse(self._is_blacklisted(new_refresh))
+
+    def test_a_used_refresh_token_cannot_be_used_again(self):
+        self.assertEqual(self._refresh_with(self.first_refresh).status_code, status.HTTP_200_OK)
+        self.assertEqual(self._refresh_with(self.first_refresh).status_code, status.HTTP_401_UNAUTHORIZED)
+
+    def test_the_new_refresh_token_keeps_working(self):
+        second = self._refresh_with(self.first_refresh).cookies['refresh_token'].value
+        third = self._refresh_with(second)
+        self.assertEqual(third.status_code, status.HTTP_200_OK)
+
+    def test_deactivated_account_cannot_refresh(self):
+        self.user.is_active = False
+        self.user.save(update_fields=['is_active'])
+        self.assertEqual(self._refresh_with(self.first_refresh).status_code, status.HTTP_401_UNAUTHORIZED)
+
+    def test_refresh_cookie_reaches_refresh_and_logout_but_not_the_rest_of_the_api(self):
+        path = self.client.post(reverse('token_refresh')).cookies['refresh_token']['path']
+        self.assertTrue(reverse('token_refresh').startswith(path))
+        self.assertTrue(reverse('logout').startswith(path))
+        self.assertFalse(reverse('job_list').startswith(path))
+        self.assertTrue(self.client.post(reverse('token_refresh')).cookies['refresh_token']['httponly'])
+
+    def test_logout_blacklists_the_refresh_token_and_clears_cookies(self):
+        res = self.client.post(reverse('logout'))
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.assertEqual(res.cookies['access_token'].value, '')
+        self.assertEqual(res.cookies['refresh_token'].value, '')
+        self.assertTrue(self._is_blacklisted(self.first_refresh))
+        self.assertEqual(self._refresh_with(self.first_refresh).status_code, status.HTTP_401_UNAUTHORIZED)
+
+    def test_logout_works_after_the_access_token_has_expired(self):
+        client = APIClient()                      # no access token at all
+        client.cookies['refresh_token'] = self.first_refresh
+        res = client.post(reverse('logout'))
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.assertTrue(self._is_blacklisted(self.first_refresh))
+
+    def test_logout_without_any_cookie_still_succeeds(self):
+        self.assertEqual(APIClient().post(reverse('logout')).status_code, status.HTTP_200_OK)
+
+
+class CookieCsrfTests(TestCase):
+    """Requests authenticated by the cookie need a matching CSRF token to change data."""
+
+    def setUp(self):
+        cache.clear()
+        from axes.models import AccessAttempt
+        AccessAttempt.objects.all().delete()
+        self.user = make_candidate('csrf@test.com')
+        self.client = APIClient(enforce_csrf_checks=True)
+        self.login = self.client.post(reverse('login'), {'email': 'csrf@test.com', 'password': STRONG}, format='json')
+
+    def test_login_issues_a_csrf_cookie(self):
+        self.assertEqual(self.login.status_code, status.HTTP_200_OK)
+        self.assertTrue(self.login.cookies['csrftoken'].value)
+        self.assertFalse(self.login.cookies['csrftoken']['httponly'])   # the app must be able to read it
+
+    def test_a_change_without_the_csrf_header_is_refused(self):
+        res = self.client.patch(reverse('me'), {'full_name': 'Changed'}, format='json')
+        self.assertEqual(res.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertIn('CSRF', str(res.data))
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.full_name, 'Cand Idate')
+
+    def test_a_change_with_the_csrf_header_is_allowed(self):
+        token = self.client.cookies['csrftoken'].value
+        res = self.client.patch(reverse('me'), {'full_name': 'Changed'}, format='json', HTTP_X_CSRFTOKEN=token)
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+
+    def test_reading_needs_no_csrf_header(self):
+        self.assertEqual(self.client.get(reverse('me')).status_code, status.HTTP_200_OK)
+
+    def test_loading_the_current_user_issues_a_csrf_cookie(self):
+        del self.client.cookies['csrftoken']
+        res = self.client.get(reverse('me'))
+        self.assertTrue(res.cookies['csrftoken'].value)
+
+    def test_bearer_token_clients_need_no_csrf_token(self):
+        access = str(RefreshToken.for_user(self.user).access_token)
+        client = APIClient(enforce_csrf_checks=True)
+        client.credentials(HTTP_AUTHORIZATION=f'Bearer {access}')
+        res = client.patch(reverse('me'), {'full_name': 'Via API'}, format='json')
+        self.assertEqual(res.status_code, status.HTTP_200_OK)

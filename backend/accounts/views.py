@@ -6,6 +6,7 @@ from django.conf import settings
 from django.core import signing
 from django.core.mail import send_mail
 from django.db import models
+from django.middleware.csrf import get_token, rotate_token
 from django.shortcuts import get_object_or_404
 from django_filters.rest_framework import (
     CharFilter,
@@ -19,6 +20,7 @@ from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.exceptions import TokenError
+from rest_framework_simplejwt.settings import api_settings as jwt_settings
 from rest_framework_simplejwt.token_blacklist.models import (
     BlacklistedToken,
     OutstandingToken,
@@ -112,6 +114,7 @@ class RegisterView(generics.CreateAPIView):
         send_verification_email(user)
 
         refresh = RefreshToken.for_user(user)
+        rotate_token(request)   # new CSRF token for the new session
         response = Response({
             'user': UserSerializer(user).data,
             'detail': 'Account created. Please verify your email.'
@@ -128,37 +131,61 @@ class LoginView(APIView):
         serializer.is_valid(raise_exception=True)
         user = _validated(serializer)['user']
         refresh = RefreshToken.for_user(user)
+        rotate_token(request)   # new CSRF token for the new session
         response = Response({'user': UserSerializer(user).data})
         return make_cookie_response(response, refresh)
 
 
 class LogoutView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    """Blacklist the refresh token and clear both cookies.
+
+    Open to everyone so that signing out still works after the 15-minute
+    access token has expired. Holding the refresh token is what lets a
+    caller revoke it, and SameSite=Lax stops other sites sending the cookie
+    with a cross-site POST.
+    """
+    permission_classes = [permissions.AllowAny]
 
     def post(self, request):
+        refresh_token = request.COOKIES.get(settings.JWT_COOKIE_REFRESH_NAME) or request.data.get('refresh')
         # An expired or already-blacklisted token is fine on logout.
-        with contextlib.suppress(TokenError):
-            refresh_token = request.COOKIES.get(settings.JWT_COOKIE_REFRESH_NAME) or request.data.get('refresh')
-            if refresh_token:
+        if refresh_token:
+            with contextlib.suppress(TokenError):
                 RefreshToken(refresh_token).blacklist()
         response = Response({'detail': 'Logged out successfully.'})
         return clear_cookie_response(response)
 
 
 class TokenRefreshCookieView(APIView):
-    """Refresh access token using the httpOnly refresh cookie."""
+    """Swap the refresh cookie for a new access token and a new refresh token.
+
+    Rotation: the refresh token that was used is blacklisted and a new one
+    is issued (ROTATE_REFRESH_TOKENS and BLACKLIST_AFTER_ROTATION in
+    settings). A stolen refresh token then works at most once, and using it
+    signs the real user out, which makes the theft visible.
+    """
     permission_classes = [permissions.AllowAny]
 
     def post(self, request):
+        invalid = Response({'detail': 'Invalid or expired refresh token.'}, status=status.HTTP_401_UNAUTHORIZED)
         refresh_token = request.COOKIES.get(settings.JWT_COOKIE_REFRESH_NAME)
         if not refresh_token:
             return Response({'detail': 'No refresh token.'}, status=status.HTTP_401_UNAUTHORIZED)
         try:
-            refresh = RefreshToken(refresh_token)
-            response = Response({'detail': 'Token refreshed.'})
-            return make_cookie_response(response, refresh)
+            refresh = RefreshToken(refresh_token)   # checks signature, expiry and the blacklist
         except TokenError:
-            return Response({'detail': 'Invalid or expired refresh token.'}, status=status.HTTP_401_UNAUTHORIZED)
+            return invalid
+
+        user = User.objects.filter(pk=refresh.payload.get(jwt_settings.USER_ID_CLAIM), is_active=True).first()
+        if user is None:
+            return invalid
+
+        if jwt_settings.ROTATE_REFRESH_TOKENS:
+            if jwt_settings.BLACKLIST_AFTER_ROTATION:
+                refresh.blacklist()
+            refresh = RefreshToken.for_user(user)
+
+        return make_cookie_response(Response({'detail': 'Token refreshed.'}), refresh)
 
 
 class VerifyEmailView(APIView):
@@ -198,6 +225,12 @@ class MeView(generics.RetrieveUpdateAPIView):
 
     def get_object(self):
         return self.request.user
+
+    def retrieve(self, request, *args, **kwargs):
+        # The app calls this on every page load, so it is where a returning
+        # user's browser gets its csrftoken cookie if it doesn't have one.
+        get_token(request)
+        return super().retrieve(request, *args, **kwargs)
 
 
 class CandidateProfileView(generics.RetrieveUpdateAPIView):

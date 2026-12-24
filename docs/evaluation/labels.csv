@@ -1,0 +1,1897 @@
+candidate,job_title,category,grade,reasons
+graduate-python,Senior Full-Stack Developer,Software Engineering,1,primary field; seniority gap (entry vs senior)
+graduate-python,React Frontend Engineer,Software Engineering,2,primary field
+graduate-python,Backend Python Developer,Software Engineering,2,primary field
+graduate-python,Junior Software Engineer (Graduate),Software Engineering,2,primary field
+graduate-python,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+graduate-python,iOS Developer (Swift),Mobile Development,0,different field
+graduate-python,Freelance React Developer,Software Engineering,1,primary field; job type freelance not wanted
+graduate-python,Principal Engineer,Software Engineering,1,primary field; seniority gap (entry vs executive)
+graduate-python,Software Engineering Intern (Summer),Software Engineering,2,primary field
+graduate-python,Data Scientist,Data Science,1,related field
+graduate-python,Machine Learning Engineer,Data Science,1,related field
+graduate-python,NLP Research Engineer,Data Science,0,related field; seniority gap (entry vs senior)
+graduate-python,Data Science Intern (6 months),Data Science,1,related field
+graduate-python,Freelance Data Analyst,Data Science,0,related field; job type freelance not wanted
+graduate-python,Healthcare Software Engineer,Healthcare Technology,1,related field
+graduate-python,Medical Imaging AI Engineer,Healthcare Technology,0,related field; seniority gap (entry vs senior)
+graduate-python,Clinical Data Analyst,Healthcare Technology,1,related field
+graduate-python,NHS Digital Consultant (Contract),Healthcare Technology,0,related field; seniority gap (entry vs senior); job type contract not wanted
+graduate-python,Digital Health Intern,Healthcare Technology,1,related field
+graduate-python,Quantitative Developer,Finance & Fintech,0,different field
+graduate-python,Payment Systems Engineer,Finance & Fintech,0,different field
+graduate-python,Blockchain Developer,Finance & Fintech,0,different field
+graduate-python,Finance Intern — Technology,Finance & Fintech,0,different field
+graduate-python,Freelance Compliance Consultant,Finance & Fintech,0,different field
+graduate-python,Senior UX Designer,Design & UX,0,different field
+graduate-python,Brand Designer,Design & UX,0,different field
+graduate-python,Freelance Motion Designer,Design & UX,0,different field
+graduate-python,Content Marketing Manager,Marketing,0,different field
+graduate-python,Creative Director,Design & UX,0,different field
+graduate-python,Senior Software Engineer (EdTech),Software Engineering,1,primary field; seniority gap (entry vs senior)
+graduate-python,AI / ML Engineer — Personalised Learning,Data Science,0,related field; seniority gap (entry vs senior)
+graduate-python,Learning Experience Designer,Education Technology,0,different field
+graduate-python,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+graduate-python,EdTech Intern — Software Engineering,Software Engineering,2,primary field
+graduate-python,Unity Game Developer,Gaming,0,different field
+graduate-python,Senior Game Designer,Gaming,0,different field
+graduate-python,Freelance Concept Artist,Gaming,0,different field
+graduate-python,Community Manager (Games),Marketing,0,different field
+graduate-python,Software Engineer — Energy Grid,Software Engineering,2,primary field
+graduate-python,Sustainability Analyst,Sustainability,0,different field
+graduate-python,Renewable Energy Graduate Scheme,Sustainability,0,different field
+graduate-python,Carbon Software Analyst (Part-time),Sustainability,0,different field
+graduate-python,E-commerce Trading Manager,Retail & E-commerce,0,different field
+graduate-python,Retail Store Manager,Retail & E-commerce,0,different field
+graduate-python,Supply Chain Analyst,Retail & E-commerce,0,different field
+graduate-python,Digital Marketing Executive,Marketing,0,different field
+graduate-python,Part-time Sales Assistant,Retail & E-commerce,0,different field
+graduate-python,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+graduate-python,Retail Tech Developer (Shopify),Software Engineering,2,primary field
+graduate-python,Hotel General Manager,Hospitality & Tourism,0,different field
+graduate-python,Head Chef,Hospitality & Tourism,0,different field
+graduate-python,Revenue Manager,Hospitality & Tourism,0,different field
+graduate-python,Front of House Supervisor,Hospitality & Tourism,0,different field
+graduate-python,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+graduate-python,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+graduate-python,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+graduate-python,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+graduate-python,Employment Law Associate,Legal Services,0,different field
+graduate-python,Legal Secretary (Part-time),Legal Services,0,different field
+graduate-python,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+graduate-python,Freelance Legal Translator (French/English),Legal Services,0,different field
+graduate-python,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+graduate-python,BIM Manager,Architecture & Construction,0,different field
+graduate-python,Architectural Visualiser,Architecture & Construction,0,different field
+graduate-python,Freelance Planning Consultant,Architecture & Construction,0,different field
+graduate-python,Architecture Part I Assistant,Architecture & Construction,0,different field
+graduate-python,Investigative Journalist,Media & Journalism,0,different field
+graduate-python,Documentary Producer,Media & Journalism,0,different field
+graduate-python,Podcast Producer,Media & Journalism,0,different field
+graduate-python,Freelance Videographer,Media & Journalism,0,different field
+graduate-python,Junior Reporter (Trainee),Media & Journalism,0,different field
+graduate-python,Data Journalist (Part-time),Media & Journalism,0,different field
+graduate-python,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+graduate-python,Fundraising Manager,Charity & Non-profit,0,different field
+graduate-python,Community Outreach Coordinator,Charity & Non-profit,0,different field
+graduate-python,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+graduate-python,Digital Communications Officer,Charity & Non-profit,0,different field
+graduate-python,Freelance Grant Writer,Charity & Non-profit,0,different field
+graduate-python,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+senior-fullstack,Senior Full-Stack Developer,Software Engineering,2,primary field
+senior-fullstack,React Frontend Engineer,Software Engineering,2,primary field
+senior-fullstack,Backend Python Developer,Software Engineering,2,primary field
+senior-fullstack,Junior Software Engineer (Graduate),Software Engineering,1,primary field; seniority gap (senior vs entry)
+senior-fullstack,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+senior-fullstack,iOS Developer (Swift),Mobile Development,0,different field
+senior-fullstack,Freelance React Developer,Software Engineering,1,primary field; job type freelance not wanted
+senior-fullstack,Principal Engineer,Software Engineering,1,primary field; seniority gap (senior vs executive)
+senior-fullstack,Software Engineering Intern (Summer),Software Engineering,0,primary field; seniority gap (senior vs entry); job type internship not wanted
+senior-fullstack,Data Scientist,Data Science,0,different field
+senior-fullstack,Machine Learning Engineer,Data Science,0,different field
+senior-fullstack,NLP Research Engineer,Data Science,0,different field
+senior-fullstack,Data Science Intern (6 months),Data Science,0,different field
+senior-fullstack,Freelance Data Analyst,Data Science,0,different field
+senior-fullstack,Healthcare Software Engineer,Healthcare Technology,0,"related field; other city (birmingham), will not relocate"
+senior-fullstack,Medical Imaging AI Engineer,Healthcare Technology,1,related field
+senior-fullstack,Clinical Data Analyst,Healthcare Technology,0,"related field; other city (birmingham), will not relocate"
+senior-fullstack,NHS Digital Consultant (Contract),Healthcare Technology,0,"related field; other city (birmingham), will not relocate; job type contract not wanted"
+senior-fullstack,Digital Health Intern,Healthcare Technology,0,"related field; seniority gap (senior vs entry); other city (birmingham), will not relocate; job type internship not wanted"
+senior-fullstack,Quantitative Developer,Finance & Fintech,1,related field
+senior-fullstack,Payment Systems Engineer,Finance & Fintech,1,related field
+senior-fullstack,Blockchain Developer,Finance & Fintech,1,related field
+senior-fullstack,Finance Intern — Technology,Finance & Fintech,0,related field; seniority gap (senior vs entry); job type internship not wanted
+senior-fullstack,Freelance Compliance Consultant,Finance & Fintech,0,related field; job type freelance not wanted
+senior-fullstack,Senior UX Designer,Design & UX,0,different field
+senior-fullstack,Brand Designer,Design & UX,0,different field
+senior-fullstack,Freelance Motion Designer,Design & UX,0,different field
+senior-fullstack,Content Marketing Manager,Marketing,0,different field
+senior-fullstack,Creative Director,Design & UX,0,different field
+senior-fullstack,Senior Software Engineer (EdTech),Software Engineering,2,primary field
+senior-fullstack,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+senior-fullstack,Learning Experience Designer,Education Technology,0,different field
+senior-fullstack,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+senior-fullstack,EdTech Intern — Software Engineering,Software Engineering,0,"primary field; seniority gap (senior vs entry); other city (cambridge), will not relocate; job type internship not wanted"
+senior-fullstack,Unity Game Developer,Gaming,0,different field
+senior-fullstack,Senior Game Designer,Gaming,0,different field
+senior-fullstack,Freelance Concept Artist,Gaming,0,different field
+senior-fullstack,Community Manager (Games),Marketing,0,different field
+senior-fullstack,Software Engineer — Energy Grid,Software Engineering,1,"primary field; other city (edinburgh), will not relocate"
+senior-fullstack,Sustainability Analyst,Sustainability,0,different field
+senior-fullstack,Renewable Energy Graduate Scheme,Sustainability,0,different field
+senior-fullstack,Carbon Software Analyst (Part-time),Sustainability,0,different field
+senior-fullstack,E-commerce Trading Manager,Retail & E-commerce,0,"related field; other city (leeds), will not relocate"
+senior-fullstack,Retail Store Manager,Retail & E-commerce,0,"related field; other city (leeds), will not relocate"
+senior-fullstack,Supply Chain Analyst,Retail & E-commerce,0,"related field; other city (leeds), will not relocate"
+senior-fullstack,Digital Marketing Executive,Marketing,0,different field
+senior-fullstack,Part-time Sales Assistant,Retail & E-commerce,0,"related field; seniority gap (senior vs entry); other city (leeds), will not relocate; job type part_time not wanted"
+senior-fullstack,Freelance Visual Merchandiser,Retail & E-commerce,0,"related field; other city (various uk stores), will not relocate; job type freelance not wanted"
+senior-fullstack,Retail Tech Developer (Shopify),Software Engineering,1,"primary field; other city (leeds), will not relocate"
+senior-fullstack,Hotel General Manager,Hospitality & Tourism,0,different field
+senior-fullstack,Head Chef,Hospitality & Tourism,0,different field
+senior-fullstack,Revenue Manager,Hospitality & Tourism,0,different field
+senior-fullstack,Front of House Supervisor,Hospitality & Tourism,0,different field
+senior-fullstack,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+senior-fullstack,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+senior-fullstack,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+senior-fullstack,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+senior-fullstack,Employment Law Associate,Legal Services,0,different field
+senior-fullstack,Legal Secretary (Part-time),Legal Services,0,different field
+senior-fullstack,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+senior-fullstack,Freelance Legal Translator (French/English),Legal Services,0,different field
+senior-fullstack,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+senior-fullstack,BIM Manager,Architecture & Construction,0,different field
+senior-fullstack,Architectural Visualiser,Architecture & Construction,0,different field
+senior-fullstack,Freelance Planning Consultant,Architecture & Construction,0,different field
+senior-fullstack,Architecture Part I Assistant,Architecture & Construction,0,different field
+senior-fullstack,Investigative Journalist,Media & Journalism,0,different field
+senior-fullstack,Documentary Producer,Media & Journalism,0,different field
+senior-fullstack,Podcast Producer,Media & Journalism,0,different field
+senior-fullstack,Freelance Videographer,Media & Journalism,0,different field
+senior-fullstack,Junior Reporter (Trainee),Media & Journalism,0,different field
+senior-fullstack,Data Journalist (Part-time),Media & Journalism,0,different field
+senior-fullstack,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+senior-fullstack,Fundraising Manager,Charity & Non-profit,0,different field
+senior-fullstack,Community Outreach Coordinator,Charity & Non-profit,0,different field
+senior-fullstack,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+senior-fullstack,Digital Communications Officer,Charity & Non-profit,0,different field
+senior-fullstack,Freelance Grant Writer,Charity & Non-profit,0,different field
+senior-fullstack,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+frontend-remote,Senior Full-Stack Developer,Software Engineering,1,"primary field; other city (london), will not relocate"
+frontend-remote,React Frontend Engineer,Software Engineering,2,primary field
+frontend-remote,Backend Python Developer,Software Engineering,1,"primary field; other city (london), will not relocate"
+frontend-remote,Junior Software Engineer (Graduate),Software Engineering,1,"primary field; other city (london), will not relocate"
+frontend-remote,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+frontend-remote,iOS Developer (Swift),Mobile Development,0,different field
+frontend-remote,Freelance React Developer,Software Engineering,2,primary field
+frontend-remote,Principal Engineer,Software Engineering,0,"primary field; seniority gap (mid vs executive); other city (london), will not relocate"
+frontend-remote,Software Engineering Intern (Summer),Software Engineering,0,"primary field; other city (london), will not relocate; job type internship not wanted"
+frontend-remote,Data Scientist,Data Science,0,different field
+frontend-remote,Machine Learning Engineer,Data Science,0,different field
+frontend-remote,NLP Research Engineer,Data Science,0,different field
+frontend-remote,Data Science Intern (6 months),Data Science,0,different field
+frontend-remote,Freelance Data Analyst,Data Science,0,different field
+frontend-remote,Healthcare Software Engineer,Healthcare Technology,0,different field
+frontend-remote,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+frontend-remote,Clinical Data Analyst,Healthcare Technology,0,different field
+frontend-remote,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+frontend-remote,Digital Health Intern,Healthcare Technology,0,different field
+frontend-remote,Quantitative Developer,Finance & Fintech,0,different field
+frontend-remote,Payment Systems Engineer,Finance & Fintech,0,different field
+frontend-remote,Blockchain Developer,Finance & Fintech,0,different field
+frontend-remote,Finance Intern — Technology,Finance & Fintech,0,different field
+frontend-remote,Freelance Compliance Consultant,Finance & Fintech,0,different field
+frontend-remote,Senior UX Designer,Design & UX,0,"related field; other city (bristol), will not relocate"
+frontend-remote,Brand Designer,Design & UX,0,"related field; other city (bristol), will not relocate"
+frontend-remote,Freelance Motion Designer,Design & UX,1,related field
+frontend-remote,Content Marketing Manager,Marketing,0,different field
+frontend-remote,Creative Director,Design & UX,0,"related field; seniority gap (mid vs executive); other city (bristol), will not relocate"
+frontend-remote,Senior Software Engineer (EdTech),Software Engineering,2,primary field
+frontend-remote,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+frontend-remote,Learning Experience Designer,Education Technology,0,different field
+frontend-remote,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+frontend-remote,EdTech Intern — Software Engineering,Software Engineering,0,"primary field; other city (cambridge), will not relocate; job type internship not wanted"
+frontend-remote,Unity Game Developer,Gaming,0,different field
+frontend-remote,Senior Game Designer,Gaming,0,different field
+frontend-remote,Freelance Concept Artist,Gaming,0,different field
+frontend-remote,Community Manager (Games),Marketing,0,different field
+frontend-remote,Software Engineer — Energy Grid,Software Engineering,1,"primary field; other city (edinburgh), will not relocate"
+frontend-remote,Sustainability Analyst,Sustainability,0,different field
+frontend-remote,Renewable Energy Graduate Scheme,Sustainability,0,different field
+frontend-remote,Carbon Software Analyst (Part-time),Sustainability,0,different field
+frontend-remote,E-commerce Trading Manager,Retail & E-commerce,1,related field
+frontend-remote,Retail Store Manager,Retail & E-commerce,1,related field
+frontend-remote,Supply Chain Analyst,Retail & E-commerce,1,related field
+frontend-remote,Digital Marketing Executive,Marketing,0,different field
+frontend-remote,Part-time Sales Assistant,Retail & E-commerce,0,related field; job type part_time not wanted
+frontend-remote,Freelance Visual Merchandiser,Retail & E-commerce,0,"related field; other city (various uk stores), will not relocate"
+frontend-remote,Retail Tech Developer (Shopify),Software Engineering,2,primary field
+frontend-remote,Hotel General Manager,Hospitality & Tourism,0,different field
+frontend-remote,Head Chef,Hospitality & Tourism,0,different field
+frontend-remote,Revenue Manager,Hospitality & Tourism,0,different field
+frontend-remote,Front of House Supervisor,Hospitality & Tourism,0,different field
+frontend-remote,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+frontend-remote,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+frontend-remote,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+frontend-remote,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+frontend-remote,Employment Law Associate,Legal Services,0,different field
+frontend-remote,Legal Secretary (Part-time),Legal Services,0,different field
+frontend-remote,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+frontend-remote,Freelance Legal Translator (French/English),Legal Services,0,different field
+frontend-remote,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+frontend-remote,BIM Manager,Architecture & Construction,0,different field
+frontend-remote,Architectural Visualiser,Architecture & Construction,0,different field
+frontend-remote,Freelance Planning Consultant,Architecture & Construction,0,different field
+frontend-remote,Architecture Part I Assistant,Architecture & Construction,0,different field
+frontend-remote,Investigative Journalist,Media & Journalism,0,different field
+frontend-remote,Documentary Producer,Media & Journalism,0,different field
+frontend-remote,Podcast Producer,Media & Journalism,0,different field
+frontend-remote,Freelance Videographer,Media & Journalism,0,different field
+frontend-remote,Junior Reporter (Trainee),Media & Journalism,0,different field
+frontend-remote,Data Journalist (Part-time),Media & Journalism,0,different field
+frontend-remote,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+frontend-remote,Fundraising Manager,Charity & Non-profit,0,different field
+frontend-remote,Community Outreach Coordinator,Charity & Non-profit,0,different field
+frontend-remote,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+frontend-remote,Digital Communications Officer,Charity & Non-profit,0,different field
+frontend-remote,Freelance Grant Writer,Charity & Non-profit,0,different field
+frontend-remote,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+data-scientist-mid,Senior Full-Stack Developer,Software Engineering,0,different field
+data-scientist-mid,React Frontend Engineer,Software Engineering,0,different field
+data-scientist-mid,Backend Python Developer,Software Engineering,0,different field
+data-scientist-mid,Junior Software Engineer (Graduate),Software Engineering,0,different field
+data-scientist-mid,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+data-scientist-mid,iOS Developer (Swift),Mobile Development,0,different field
+data-scientist-mid,Freelance React Developer,Software Engineering,0,different field
+data-scientist-mid,Principal Engineer,Software Engineering,0,different field
+data-scientist-mid,Software Engineering Intern (Summer),Software Engineering,0,different field
+data-scientist-mid,Data Scientist,Data Science,2,primary field
+data-scientist-mid,Machine Learning Engineer,Data Science,2,primary field
+data-scientist-mid,NLP Research Engineer,Data Science,2,primary field
+data-scientist-mid,Data Science Intern (6 months),Data Science,1,primary field; job type internship not wanted
+data-scientist-mid,Freelance Data Analyst,Data Science,1,primary field; job type freelance not wanted
+data-scientist-mid,Healthcare Software Engineer,Healthcare Technology,0,"related field; other city (birmingham), will not relocate"
+data-scientist-mid,Medical Imaging AI Engineer,Healthcare Technology,1,related field
+data-scientist-mid,Clinical Data Analyst,Healthcare Technology,0,"related field; other city (birmingham), will not relocate"
+data-scientist-mid,NHS Digital Consultant (Contract),Healthcare Technology,0,"related field; other city (birmingham), will not relocate; job type contract not wanted"
+data-scientist-mid,Digital Health Intern,Healthcare Technology,0,"related field; other city (birmingham), will not relocate; job type internship not wanted"
+data-scientist-mid,Quantitative Developer,Finance & Fintech,0,"related field; other city (london), will not relocate"
+data-scientist-mid,Payment Systems Engineer,Finance & Fintech,0,"related field; other city (london), will not relocate"
+data-scientist-mid,Blockchain Developer,Finance & Fintech,1,related field
+data-scientist-mid,Finance Intern — Technology,Finance & Fintech,0,"related field; other city (london), will not relocate; job type internship not wanted"
+data-scientist-mid,Freelance Compliance Consultant,Finance & Fintech,0,related field; job type freelance not wanted
+data-scientist-mid,Senior UX Designer,Design & UX,0,different field
+data-scientist-mid,Brand Designer,Design & UX,0,different field
+data-scientist-mid,Freelance Motion Designer,Design & UX,0,different field
+data-scientist-mid,Content Marketing Manager,Marketing,0,different field
+data-scientist-mid,Creative Director,Design & UX,0,different field
+data-scientist-mid,Senior Software Engineer (EdTech),Software Engineering,0,different field
+data-scientist-mid,AI / ML Engineer — Personalised Learning,Data Science,2,primary field
+data-scientist-mid,Learning Experience Designer,Education Technology,0,different field
+data-scientist-mid,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+data-scientist-mid,EdTech Intern — Software Engineering,Software Engineering,0,different field
+data-scientist-mid,Unity Game Developer,Gaming,0,different field
+data-scientist-mid,Senior Game Designer,Gaming,0,different field
+data-scientist-mid,Freelance Concept Artist,Gaming,0,different field
+data-scientist-mid,Community Manager (Games),Marketing,0,different field
+data-scientist-mid,Software Engineer — Energy Grid,Software Engineering,0,different field
+data-scientist-mid,Sustainability Analyst,Sustainability,0,different field
+data-scientist-mid,Renewable Energy Graduate Scheme,Sustainability,0,different field
+data-scientist-mid,Carbon Software Analyst (Part-time),Sustainability,0,different field
+data-scientist-mid,E-commerce Trading Manager,Retail & E-commerce,0,different field
+data-scientist-mid,Retail Store Manager,Retail & E-commerce,0,different field
+data-scientist-mid,Supply Chain Analyst,Retail & E-commerce,0,different field
+data-scientist-mid,Digital Marketing Executive,Marketing,0,different field
+data-scientist-mid,Part-time Sales Assistant,Retail & E-commerce,0,different field
+data-scientist-mid,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+data-scientist-mid,Retail Tech Developer (Shopify),Software Engineering,0,different field
+data-scientist-mid,Hotel General Manager,Hospitality & Tourism,0,different field
+data-scientist-mid,Head Chef,Hospitality & Tourism,0,different field
+data-scientist-mid,Revenue Manager,Hospitality & Tourism,0,different field
+data-scientist-mid,Front of House Supervisor,Hospitality & Tourism,0,different field
+data-scientist-mid,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+data-scientist-mid,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+data-scientist-mid,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+data-scientist-mid,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+data-scientist-mid,Employment Law Associate,Legal Services,0,different field
+data-scientist-mid,Legal Secretary (Part-time),Legal Services,0,different field
+data-scientist-mid,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+data-scientist-mid,Freelance Legal Translator (French/English),Legal Services,0,different field
+data-scientist-mid,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+data-scientist-mid,BIM Manager,Architecture & Construction,0,different field
+data-scientist-mid,Architectural Visualiser,Architecture & Construction,0,different field
+data-scientist-mid,Freelance Planning Consultant,Architecture & Construction,0,different field
+data-scientist-mid,Architecture Part I Assistant,Architecture & Construction,0,different field
+data-scientist-mid,Investigative Journalist,Media & Journalism,0,different field
+data-scientist-mid,Documentary Producer,Media & Journalism,0,different field
+data-scientist-mid,Podcast Producer,Media & Journalism,0,different field
+data-scientist-mid,Freelance Videographer,Media & Journalism,0,different field
+data-scientist-mid,Junior Reporter (Trainee),Media & Journalism,0,different field
+data-scientist-mid,Data Journalist (Part-time),Media & Journalism,0,different field
+data-scientist-mid,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+data-scientist-mid,Fundraising Manager,Charity & Non-profit,0,different field
+data-scientist-mid,Community Outreach Coordinator,Charity & Non-profit,0,different field
+data-scientist-mid,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+data-scientist-mid,Digital Communications Officer,Charity & Non-profit,0,different field
+data-scientist-mid,Freelance Grant Writer,Charity & Non-profit,0,different field
+data-scientist-mid,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+ml-engineer-senior,Senior Full-Stack Developer,Software Engineering,1,related field
+ml-engineer-senior,React Frontend Engineer,Software Engineering,1,related field
+ml-engineer-senior,Backend Python Developer,Software Engineering,1,related field
+ml-engineer-senior,Junior Software Engineer (Graduate),Software Engineering,0,related field; seniority gap (senior vs entry)
+ml-engineer-senior,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+ml-engineer-senior,iOS Developer (Swift),Mobile Development,0,different field
+ml-engineer-senior,Freelance React Developer,Software Engineering,1,related field
+ml-engineer-senior,Principal Engineer,Software Engineering,0,related field; seniority gap (senior vs executive)
+ml-engineer-senior,Software Engineering Intern (Summer),Software Engineering,0,related field; seniority gap (senior vs entry)
+ml-engineer-senior,Data Scientist,Data Science,2,primary field
+ml-engineer-senior,Machine Learning Engineer,Data Science,2,primary field
+ml-engineer-senior,NLP Research Engineer,Data Science,2,primary field
+ml-engineer-senior,Data Science Intern (6 months),Data Science,1,primary field; seniority gap (senior vs entry)
+ml-engineer-senior,Freelance Data Analyst,Data Science,2,primary field
+ml-engineer-senior,Healthcare Software Engineer,Healthcare Technology,1,related field
+ml-engineer-senior,Medical Imaging AI Engineer,Healthcare Technology,1,related field
+ml-engineer-senior,Clinical Data Analyst,Healthcare Technology,1,related field
+ml-engineer-senior,NHS Digital Consultant (Contract),Healthcare Technology,1,related field
+ml-engineer-senior,Digital Health Intern,Healthcare Technology,0,related field; seniority gap (senior vs entry)
+ml-engineer-senior,Quantitative Developer,Finance & Fintech,0,different field
+ml-engineer-senior,Payment Systems Engineer,Finance & Fintech,0,different field
+ml-engineer-senior,Blockchain Developer,Finance & Fintech,0,different field
+ml-engineer-senior,Finance Intern — Technology,Finance & Fintech,0,different field
+ml-engineer-senior,Freelance Compliance Consultant,Finance & Fintech,0,different field
+ml-engineer-senior,Senior UX Designer,Design & UX,0,different field
+ml-engineer-senior,Brand Designer,Design & UX,0,different field
+ml-engineer-senior,Freelance Motion Designer,Design & UX,0,different field
+ml-engineer-senior,Content Marketing Manager,Marketing,0,different field
+ml-engineer-senior,Creative Director,Design & UX,0,different field
+ml-engineer-senior,Senior Software Engineer (EdTech),Software Engineering,1,related field
+ml-engineer-senior,AI / ML Engineer — Personalised Learning,Data Science,2,primary field
+ml-engineer-senior,Learning Experience Designer,Education Technology,0,different field
+ml-engineer-senior,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+ml-engineer-senior,EdTech Intern — Software Engineering,Software Engineering,0,related field; seniority gap (senior vs entry)
+ml-engineer-senior,Unity Game Developer,Gaming,0,different field
+ml-engineer-senior,Senior Game Designer,Gaming,0,different field
+ml-engineer-senior,Freelance Concept Artist,Gaming,0,different field
+ml-engineer-senior,Community Manager (Games),Marketing,0,different field
+ml-engineer-senior,Software Engineer — Energy Grid,Software Engineering,1,related field
+ml-engineer-senior,Sustainability Analyst,Sustainability,0,different field
+ml-engineer-senior,Renewable Energy Graduate Scheme,Sustainability,0,different field
+ml-engineer-senior,Carbon Software Analyst (Part-time),Sustainability,0,different field
+ml-engineer-senior,E-commerce Trading Manager,Retail & E-commerce,0,different field
+ml-engineer-senior,Retail Store Manager,Retail & E-commerce,0,different field
+ml-engineer-senior,Supply Chain Analyst,Retail & E-commerce,0,different field
+ml-engineer-senior,Digital Marketing Executive,Marketing,0,different field
+ml-engineer-senior,Part-time Sales Assistant,Retail & E-commerce,0,different field
+ml-engineer-senior,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+ml-engineer-senior,Retail Tech Developer (Shopify),Software Engineering,1,related field
+ml-engineer-senior,Hotel General Manager,Hospitality & Tourism,0,different field
+ml-engineer-senior,Head Chef,Hospitality & Tourism,0,different field
+ml-engineer-senior,Revenue Manager,Hospitality & Tourism,0,different field
+ml-engineer-senior,Front of House Supervisor,Hospitality & Tourism,0,different field
+ml-engineer-senior,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+ml-engineer-senior,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+ml-engineer-senior,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+ml-engineer-senior,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+ml-engineer-senior,Employment Law Associate,Legal Services,0,different field
+ml-engineer-senior,Legal Secretary (Part-time),Legal Services,0,different field
+ml-engineer-senior,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+ml-engineer-senior,Freelance Legal Translator (French/English),Legal Services,0,different field
+ml-engineer-senior,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+ml-engineer-senior,BIM Manager,Architecture & Construction,0,different field
+ml-engineer-senior,Architectural Visualiser,Architecture & Construction,0,different field
+ml-engineer-senior,Freelance Planning Consultant,Architecture & Construction,0,different field
+ml-engineer-senior,Architecture Part I Assistant,Architecture & Construction,0,different field
+ml-engineer-senior,Investigative Journalist,Media & Journalism,0,different field
+ml-engineer-senior,Documentary Producer,Media & Journalism,0,different field
+ml-engineer-senior,Podcast Producer,Media & Journalism,0,different field
+ml-engineer-senior,Freelance Videographer,Media & Journalism,0,different field
+ml-engineer-senior,Junior Reporter (Trainee),Media & Journalism,0,different field
+ml-engineer-senior,Data Journalist (Part-time),Media & Journalism,0,different field
+ml-engineer-senior,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+ml-engineer-senior,Fundraising Manager,Charity & Non-profit,0,different field
+ml-engineer-senior,Community Outreach Coordinator,Charity & Non-profit,0,different field
+ml-engineer-senior,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+ml-engineer-senior,Digital Communications Officer,Charity & Non-profit,0,different field
+ml-engineer-senior,Freelance Grant Writer,Charity & Non-profit,0,different field
+ml-engineer-senior,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+data-analyst-junior,Senior Full-Stack Developer,Software Engineering,0,different field
+data-analyst-junior,React Frontend Engineer,Software Engineering,0,different field
+data-analyst-junior,Backend Python Developer,Software Engineering,0,different field
+data-analyst-junior,Junior Software Engineer (Graduate),Software Engineering,0,different field
+data-analyst-junior,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+data-analyst-junior,iOS Developer (Swift),Mobile Development,0,different field
+data-analyst-junior,Freelance React Developer,Software Engineering,0,different field
+data-analyst-junior,Principal Engineer,Software Engineering,0,different field
+data-analyst-junior,Software Engineering Intern (Summer),Software Engineering,0,different field
+data-analyst-junior,Data Scientist,Data Science,1,"primary field; other city (manchester), will not relocate"
+data-analyst-junior,Machine Learning Engineer,Data Science,2,primary field
+data-analyst-junior,NLP Research Engineer,Data Science,0,"primary field; seniority gap (entry vs senior); other city (manchester), will not relocate"
+data-analyst-junior,Data Science Intern (6 months),Data Science,1,"primary field; other city (manchester), will not relocate"
+data-analyst-junior,Freelance Data Analyst,Data Science,1,primary field; job type freelance not wanted
+data-analyst-junior,Healthcare Software Engineer,Healthcare Technology,1,related field
+data-analyst-junior,Medical Imaging AI Engineer,Healthcare Technology,0,related field; seniority gap (entry vs senior)
+data-analyst-junior,Clinical Data Analyst,Healthcare Technology,1,related field
+data-analyst-junior,NHS Digital Consultant (Contract),Healthcare Technology,0,related field; seniority gap (entry vs senior); job type contract not wanted
+data-analyst-junior,Digital Health Intern,Healthcare Technology,1,related field
+data-analyst-junior,Quantitative Developer,Finance & Fintech,0,different field
+data-analyst-junior,Payment Systems Engineer,Finance & Fintech,0,different field
+data-analyst-junior,Blockchain Developer,Finance & Fintech,0,different field
+data-analyst-junior,Finance Intern — Technology,Finance & Fintech,0,different field
+data-analyst-junior,Freelance Compliance Consultant,Finance & Fintech,0,different field
+data-analyst-junior,Senior UX Designer,Design & UX,0,different field
+data-analyst-junior,Brand Designer,Design & UX,0,different field
+data-analyst-junior,Freelance Motion Designer,Design & UX,0,different field
+data-analyst-junior,Content Marketing Manager,Marketing,0,"related field; other city (bristol), will not relocate"
+data-analyst-junior,Creative Director,Design & UX,0,different field
+data-analyst-junior,Senior Software Engineer (EdTech),Software Engineering,0,different field
+data-analyst-junior,AI / ML Engineer — Personalised Learning,Data Science,1,primary field; seniority gap (entry vs senior)
+data-analyst-junior,Learning Experience Designer,Education Technology,0,different field
+data-analyst-junior,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+data-analyst-junior,EdTech Intern — Software Engineering,Software Engineering,0,different field
+data-analyst-junior,Unity Game Developer,Gaming,0,different field
+data-analyst-junior,Senior Game Designer,Gaming,0,different field
+data-analyst-junior,Freelance Concept Artist,Gaming,0,different field
+data-analyst-junior,Community Manager (Games),Marketing,1,related field
+data-analyst-junior,Software Engineer — Energy Grid,Software Engineering,0,different field
+data-analyst-junior,Sustainability Analyst,Sustainability,0,different field
+data-analyst-junior,Renewable Energy Graduate Scheme,Sustainability,0,different field
+data-analyst-junior,Carbon Software Analyst (Part-time),Sustainability,0,different field
+data-analyst-junior,E-commerce Trading Manager,Retail & E-commerce,0,"related field; other city (leeds), will not relocate"
+data-analyst-junior,Retail Store Manager,Retail & E-commerce,0,"related field; other city (leeds), will not relocate"
+data-analyst-junior,Supply Chain Analyst,Retail & E-commerce,0,"related field; other city (leeds), will not relocate"
+data-analyst-junior,Digital Marketing Executive,Marketing,0,"related field; other city (leeds), will not relocate"
+data-analyst-junior,Part-time Sales Assistant,Retail & E-commerce,0,"related field; other city (leeds), will not relocate; job type part_time not wanted"
+data-analyst-junior,Freelance Visual Merchandiser,Retail & E-commerce,0,"related field; other city (various uk stores), will not relocate; job type freelance not wanted"
+data-analyst-junior,Retail Tech Developer (Shopify),Software Engineering,0,different field
+data-analyst-junior,Hotel General Manager,Hospitality & Tourism,0,different field
+data-analyst-junior,Head Chef,Hospitality & Tourism,0,different field
+data-analyst-junior,Revenue Manager,Hospitality & Tourism,0,different field
+data-analyst-junior,Front of House Supervisor,Hospitality & Tourism,0,different field
+data-analyst-junior,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+data-analyst-junior,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+data-analyst-junior,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+data-analyst-junior,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+data-analyst-junior,Employment Law Associate,Legal Services,0,different field
+data-analyst-junior,Legal Secretary (Part-time),Legal Services,0,different field
+data-analyst-junior,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+data-analyst-junior,Freelance Legal Translator (French/English),Legal Services,0,different field
+data-analyst-junior,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+data-analyst-junior,BIM Manager,Architecture & Construction,0,different field
+data-analyst-junior,Architectural Visualiser,Architecture & Construction,0,different field
+data-analyst-junior,Freelance Planning Consultant,Architecture & Construction,0,different field
+data-analyst-junior,Architecture Part I Assistant,Architecture & Construction,0,different field
+data-analyst-junior,Investigative Journalist,Media & Journalism,0,different field
+data-analyst-junior,Documentary Producer,Media & Journalism,0,different field
+data-analyst-junior,Podcast Producer,Media & Journalism,0,different field
+data-analyst-junior,Freelance Videographer,Media & Journalism,0,different field
+data-analyst-junior,Junior Reporter (Trainee),Media & Journalism,0,different field
+data-analyst-junior,Data Journalist (Part-time),Media & Journalism,0,different field
+data-analyst-junior,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+data-analyst-junior,Fundraising Manager,Charity & Non-profit,0,different field
+data-analyst-junior,Community Outreach Coordinator,Charity & Non-profit,0,different field
+data-analyst-junior,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+data-analyst-junior,Digital Communications Officer,Charity & Non-profit,0,different field
+data-analyst-junior,Freelance Grant Writer,Charity & Non-profit,0,different field
+data-analyst-junior,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+devops-mid,Senior Full-Stack Developer,Software Engineering,1,related field
+devops-mid,React Frontend Engineer,Software Engineering,1,related field
+devops-mid,Backend Python Developer,Software Engineering,1,related field
+devops-mid,Junior Software Engineer (Graduate),Software Engineering,1,related field
+devops-mid,DevOps / Platform Engineer,DevOps & Infrastructure,2,primary field
+devops-mid,iOS Developer (Swift),Mobile Development,0,different field
+devops-mid,Freelance React Developer,Software Engineering,0,related field; job type freelance not wanted
+devops-mid,Principal Engineer,Software Engineering,0,related field; seniority gap (mid vs executive)
+devops-mid,Software Engineering Intern (Summer),Software Engineering,0,related field; job type internship not wanted
+devops-mid,Data Scientist,Data Science,0,different field
+devops-mid,Machine Learning Engineer,Data Science,0,different field
+devops-mid,NLP Research Engineer,Data Science,0,different field
+devops-mid,Data Science Intern (6 months),Data Science,0,different field
+devops-mid,Freelance Data Analyst,Data Science,0,different field
+devops-mid,Healthcare Software Engineer,Healthcare Technology,0,different field
+devops-mid,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+devops-mid,Clinical Data Analyst,Healthcare Technology,0,different field
+devops-mid,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+devops-mid,Digital Health Intern,Healthcare Technology,0,different field
+devops-mid,Quantitative Developer,Finance & Fintech,0,different field
+devops-mid,Payment Systems Engineer,Finance & Fintech,0,different field
+devops-mid,Blockchain Developer,Finance & Fintech,0,different field
+devops-mid,Finance Intern — Technology,Finance & Fintech,0,different field
+devops-mid,Freelance Compliance Consultant,Finance & Fintech,0,different field
+devops-mid,Senior UX Designer,Design & UX,0,different field
+devops-mid,Brand Designer,Design & UX,0,different field
+devops-mid,Freelance Motion Designer,Design & UX,0,different field
+devops-mid,Content Marketing Manager,Marketing,0,different field
+devops-mid,Creative Director,Design & UX,0,different field
+devops-mid,Senior Software Engineer (EdTech),Software Engineering,1,related field
+devops-mid,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+devops-mid,Learning Experience Designer,Education Technology,0,different field
+devops-mid,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+devops-mid,EdTech Intern — Software Engineering,Software Engineering,0,"related field; other city (cambridge), will not relocate; job type internship not wanted"
+devops-mid,Unity Game Developer,Gaming,0,different field
+devops-mid,Senior Game Designer,Gaming,0,different field
+devops-mid,Freelance Concept Artist,Gaming,0,different field
+devops-mid,Community Manager (Games),Marketing,0,different field
+devops-mid,Software Engineer — Energy Grid,Software Engineering,0,"related field; other city (edinburgh), will not relocate"
+devops-mid,Sustainability Analyst,Sustainability,0,different field
+devops-mid,Renewable Energy Graduate Scheme,Sustainability,0,different field
+devops-mid,Carbon Software Analyst (Part-time),Sustainability,0,different field
+devops-mid,E-commerce Trading Manager,Retail & E-commerce,0,different field
+devops-mid,Retail Store Manager,Retail & E-commerce,0,different field
+devops-mid,Supply Chain Analyst,Retail & E-commerce,0,different field
+devops-mid,Digital Marketing Executive,Marketing,0,different field
+devops-mid,Part-time Sales Assistant,Retail & E-commerce,0,different field
+devops-mid,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+devops-mid,Retail Tech Developer (Shopify),Software Engineering,0,"related field; other city (leeds), will not relocate"
+devops-mid,Hotel General Manager,Hospitality & Tourism,0,different field
+devops-mid,Head Chef,Hospitality & Tourism,0,different field
+devops-mid,Revenue Manager,Hospitality & Tourism,0,different field
+devops-mid,Front of House Supervisor,Hospitality & Tourism,0,different field
+devops-mid,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+devops-mid,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+devops-mid,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+devops-mid,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+devops-mid,Employment Law Associate,Legal Services,0,different field
+devops-mid,Legal Secretary (Part-time),Legal Services,0,different field
+devops-mid,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+devops-mid,Freelance Legal Translator (French/English),Legal Services,0,different field
+devops-mid,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+devops-mid,BIM Manager,Architecture & Construction,0,different field
+devops-mid,Architectural Visualiser,Architecture & Construction,0,different field
+devops-mid,Freelance Planning Consultant,Architecture & Construction,0,different field
+devops-mid,Architecture Part I Assistant,Architecture & Construction,0,different field
+devops-mid,Investigative Journalist,Media & Journalism,0,different field
+devops-mid,Documentary Producer,Media & Journalism,0,different field
+devops-mid,Podcast Producer,Media & Journalism,0,different field
+devops-mid,Freelance Videographer,Media & Journalism,0,different field
+devops-mid,Junior Reporter (Trainee),Media & Journalism,0,different field
+devops-mid,Data Journalist (Part-time),Media & Journalism,0,different field
+devops-mid,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+devops-mid,Fundraising Manager,Charity & Non-profit,0,different field
+devops-mid,Community Outreach Coordinator,Charity & Non-profit,0,different field
+devops-mid,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+devops-mid,Digital Communications Officer,Charity & Non-profit,0,different field
+devops-mid,Freelance Grant Writer,Charity & Non-profit,0,different field
+devops-mid,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+ios-developer,Senior Full-Stack Developer,Software Engineering,1,related field
+ios-developer,React Frontend Engineer,Software Engineering,1,related field
+ios-developer,Backend Python Developer,Software Engineering,1,related field
+ios-developer,Junior Software Engineer (Graduate),Software Engineering,1,related field
+ios-developer,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+ios-developer,iOS Developer (Swift),Mobile Development,2,primary field
+ios-developer,Freelance React Developer,Software Engineering,0,related field; job type freelance not wanted
+ios-developer,Principal Engineer,Software Engineering,0,related field; seniority gap (mid vs executive)
+ios-developer,Software Engineering Intern (Summer),Software Engineering,0,related field; job type internship not wanted
+ios-developer,Data Scientist,Data Science,0,different field
+ios-developer,Machine Learning Engineer,Data Science,0,different field
+ios-developer,NLP Research Engineer,Data Science,0,different field
+ios-developer,Data Science Intern (6 months),Data Science,0,different field
+ios-developer,Freelance Data Analyst,Data Science,0,different field
+ios-developer,Healthcare Software Engineer,Healthcare Technology,0,different field
+ios-developer,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+ios-developer,Clinical Data Analyst,Healthcare Technology,0,different field
+ios-developer,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+ios-developer,Digital Health Intern,Healthcare Technology,0,different field
+ios-developer,Quantitative Developer,Finance & Fintech,0,different field
+ios-developer,Payment Systems Engineer,Finance & Fintech,0,different field
+ios-developer,Blockchain Developer,Finance & Fintech,0,different field
+ios-developer,Finance Intern — Technology,Finance & Fintech,0,different field
+ios-developer,Freelance Compliance Consultant,Finance & Fintech,0,different field
+ios-developer,Senior UX Designer,Design & UX,0,different field
+ios-developer,Brand Designer,Design & UX,0,different field
+ios-developer,Freelance Motion Designer,Design & UX,0,different field
+ios-developer,Content Marketing Manager,Marketing,0,different field
+ios-developer,Creative Director,Design & UX,0,different field
+ios-developer,Senior Software Engineer (EdTech),Software Engineering,1,related field
+ios-developer,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+ios-developer,Learning Experience Designer,Education Technology,0,different field
+ios-developer,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+ios-developer,EdTech Intern — Software Engineering,Software Engineering,0,"related field; other city (cambridge), will not relocate; job type internship not wanted"
+ios-developer,Unity Game Developer,Gaming,0,"related field; other city (guildford), will not relocate"
+ios-developer,Senior Game Designer,Gaming,0,"related field; other city (guildford), will not relocate"
+ios-developer,Freelance Concept Artist,Gaming,0,related field; job type freelance not wanted
+ios-developer,Community Manager (Games),Marketing,0,different field
+ios-developer,Software Engineer — Energy Grid,Software Engineering,0,"related field; other city (edinburgh), will not relocate"
+ios-developer,Sustainability Analyst,Sustainability,0,different field
+ios-developer,Renewable Energy Graduate Scheme,Sustainability,0,different field
+ios-developer,Carbon Software Analyst (Part-time),Sustainability,0,different field
+ios-developer,E-commerce Trading Manager,Retail & E-commerce,0,different field
+ios-developer,Retail Store Manager,Retail & E-commerce,0,different field
+ios-developer,Supply Chain Analyst,Retail & E-commerce,0,different field
+ios-developer,Digital Marketing Executive,Marketing,0,different field
+ios-developer,Part-time Sales Assistant,Retail & E-commerce,0,different field
+ios-developer,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+ios-developer,Retail Tech Developer (Shopify),Software Engineering,0,"related field; other city (leeds), will not relocate"
+ios-developer,Hotel General Manager,Hospitality & Tourism,0,different field
+ios-developer,Head Chef,Hospitality & Tourism,0,different field
+ios-developer,Revenue Manager,Hospitality & Tourism,0,different field
+ios-developer,Front of House Supervisor,Hospitality & Tourism,0,different field
+ios-developer,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+ios-developer,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+ios-developer,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+ios-developer,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+ios-developer,Employment Law Associate,Legal Services,0,different field
+ios-developer,Legal Secretary (Part-time),Legal Services,0,different field
+ios-developer,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+ios-developer,Freelance Legal Translator (French/English),Legal Services,0,different field
+ios-developer,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+ios-developer,BIM Manager,Architecture & Construction,0,different field
+ios-developer,Architectural Visualiser,Architecture & Construction,0,different field
+ios-developer,Freelance Planning Consultant,Architecture & Construction,0,different field
+ios-developer,Architecture Part I Assistant,Architecture & Construction,0,different field
+ios-developer,Investigative Journalist,Media & Journalism,0,different field
+ios-developer,Documentary Producer,Media & Journalism,0,different field
+ios-developer,Podcast Producer,Media & Journalism,0,different field
+ios-developer,Freelance Videographer,Media & Journalism,0,different field
+ios-developer,Junior Reporter (Trainee),Media & Journalism,0,different field
+ios-developer,Data Journalist (Part-time),Media & Journalism,0,different field
+ios-developer,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+ios-developer,Fundraising Manager,Charity & Non-profit,0,different field
+ios-developer,Community Outreach Coordinator,Charity & Non-profit,0,different field
+ios-developer,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+ios-developer,Digital Communications Officer,Charity & Non-profit,0,different field
+ios-developer,Freelance Grant Writer,Charity & Non-profit,0,different field
+ios-developer,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+game-developer,Senior Full-Stack Developer,Software Engineering,1,related field
+game-developer,React Frontend Engineer,Software Engineering,1,related field
+game-developer,Backend Python Developer,Software Engineering,1,related field
+game-developer,Junior Software Engineer (Graduate),Software Engineering,1,related field
+game-developer,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+game-developer,iOS Developer (Swift),Mobile Development,1,related field
+game-developer,Freelance React Developer,Software Engineering,0,related field; job type freelance not wanted
+game-developer,Principal Engineer,Software Engineering,0,related field; seniority gap (mid vs executive)
+game-developer,Software Engineering Intern (Summer),Software Engineering,0,related field; job type internship not wanted
+game-developer,Data Scientist,Data Science,0,different field
+game-developer,Machine Learning Engineer,Data Science,0,different field
+game-developer,NLP Research Engineer,Data Science,0,different field
+game-developer,Data Science Intern (6 months),Data Science,0,different field
+game-developer,Freelance Data Analyst,Data Science,0,different field
+game-developer,Healthcare Software Engineer,Healthcare Technology,0,different field
+game-developer,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+game-developer,Clinical Data Analyst,Healthcare Technology,0,different field
+game-developer,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+game-developer,Digital Health Intern,Healthcare Technology,0,different field
+game-developer,Quantitative Developer,Finance & Fintech,0,different field
+game-developer,Payment Systems Engineer,Finance & Fintech,0,different field
+game-developer,Blockchain Developer,Finance & Fintech,0,different field
+game-developer,Finance Intern — Technology,Finance & Fintech,0,different field
+game-developer,Freelance Compliance Consultant,Finance & Fintech,0,different field
+game-developer,Senior UX Designer,Design & UX,0,different field
+game-developer,Brand Designer,Design & UX,0,different field
+game-developer,Freelance Motion Designer,Design & UX,0,different field
+game-developer,Content Marketing Manager,Marketing,0,different field
+game-developer,Creative Director,Design & UX,0,different field
+game-developer,Senior Software Engineer (EdTech),Software Engineering,1,related field
+game-developer,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+game-developer,Learning Experience Designer,Education Technology,0,different field
+game-developer,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+game-developer,EdTech Intern — Software Engineering,Software Engineering,0,related field; job type internship not wanted
+game-developer,Unity Game Developer,Gaming,2,primary field
+game-developer,Senior Game Designer,Gaming,2,primary field
+game-developer,Freelance Concept Artist,Gaming,1,primary field; job type freelance not wanted
+game-developer,Community Manager (Games),Marketing,0,different field
+game-developer,Software Engineer — Energy Grid,Software Engineering,1,related field
+game-developer,Sustainability Analyst,Sustainability,0,different field
+game-developer,Renewable Energy Graduate Scheme,Sustainability,0,different field
+game-developer,Carbon Software Analyst (Part-time),Sustainability,0,different field
+game-developer,E-commerce Trading Manager,Retail & E-commerce,0,different field
+game-developer,Retail Store Manager,Retail & E-commerce,0,different field
+game-developer,Supply Chain Analyst,Retail & E-commerce,0,different field
+game-developer,Digital Marketing Executive,Marketing,0,different field
+game-developer,Part-time Sales Assistant,Retail & E-commerce,0,different field
+game-developer,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+game-developer,Retail Tech Developer (Shopify),Software Engineering,1,related field
+game-developer,Hotel General Manager,Hospitality & Tourism,0,different field
+game-developer,Head Chef,Hospitality & Tourism,0,different field
+game-developer,Revenue Manager,Hospitality & Tourism,0,different field
+game-developer,Front of House Supervisor,Hospitality & Tourism,0,different field
+game-developer,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+game-developer,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+game-developer,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+game-developer,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+game-developer,Employment Law Associate,Legal Services,0,different field
+game-developer,Legal Secretary (Part-time),Legal Services,0,different field
+game-developer,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+game-developer,Freelance Legal Translator (French/English),Legal Services,0,different field
+game-developer,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+game-developer,BIM Manager,Architecture & Construction,0,different field
+game-developer,Architectural Visualiser,Architecture & Construction,0,different field
+game-developer,Freelance Planning Consultant,Architecture & Construction,0,different field
+game-developer,Architecture Part I Assistant,Architecture & Construction,0,different field
+game-developer,Investigative Journalist,Media & Journalism,0,different field
+game-developer,Documentary Producer,Media & Journalism,0,different field
+game-developer,Podcast Producer,Media & Journalism,0,different field
+game-developer,Freelance Videographer,Media & Journalism,0,different field
+game-developer,Junior Reporter (Trainee),Media & Journalism,0,different field
+game-developer,Data Journalist (Part-time),Media & Journalism,0,different field
+game-developer,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+game-developer,Fundraising Manager,Charity & Non-profit,0,different field
+game-developer,Community Outreach Coordinator,Charity & Non-profit,0,different field
+game-developer,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+game-developer,Digital Communications Officer,Charity & Non-profit,0,different field
+game-developer,Freelance Grant Writer,Charity & Non-profit,0,different field
+game-developer,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+quant-developer,Senior Full-Stack Developer,Software Engineering,1,related field
+quant-developer,React Frontend Engineer,Software Engineering,1,related field
+quant-developer,Backend Python Developer,Software Engineering,1,related field
+quant-developer,Junior Software Engineer (Graduate),Software Engineering,0,related field; seniority gap (senior vs entry)
+quant-developer,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+quant-developer,iOS Developer (Swift),Mobile Development,0,different field
+quant-developer,Freelance React Developer,Software Engineering,0,related field; job type freelance not wanted
+quant-developer,Principal Engineer,Software Engineering,0,related field; seniority gap (senior vs executive)
+quant-developer,Software Engineering Intern (Summer),Software Engineering,0,related field; seniority gap (senior vs entry); job type internship not wanted
+quant-developer,Data Scientist,Data Science,0,"related field; other city (manchester), will not relocate"
+quant-developer,Machine Learning Engineer,Data Science,1,related field
+quant-developer,NLP Research Engineer,Data Science,0,"related field; other city (manchester), will not relocate"
+quant-developer,Data Science Intern (6 months),Data Science,0,"related field; seniority gap (senior vs entry); other city (manchester), will not relocate; job type internship not wanted"
+quant-developer,Freelance Data Analyst,Data Science,0,related field; job type freelance not wanted
+quant-developer,Healthcare Software Engineer,Healthcare Technology,0,different field
+quant-developer,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+quant-developer,Clinical Data Analyst,Healthcare Technology,0,different field
+quant-developer,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+quant-developer,Digital Health Intern,Healthcare Technology,0,different field
+quant-developer,Quantitative Developer,Finance & Fintech,2,primary field
+quant-developer,Payment Systems Engineer,Finance & Fintech,2,primary field
+quant-developer,Blockchain Developer,Finance & Fintech,2,primary field
+quant-developer,Finance Intern — Technology,Finance & Fintech,0,primary field; seniority gap (senior vs entry); job type internship not wanted
+quant-developer,Freelance Compliance Consultant,Finance & Fintech,1,primary field; job type freelance not wanted
+quant-developer,Senior UX Designer,Design & UX,0,different field
+quant-developer,Brand Designer,Design & UX,0,different field
+quant-developer,Freelance Motion Designer,Design & UX,0,different field
+quant-developer,Content Marketing Manager,Marketing,0,different field
+quant-developer,Creative Director,Design & UX,0,different field
+quant-developer,Senior Software Engineer (EdTech),Software Engineering,1,related field
+quant-developer,AI / ML Engineer — Personalised Learning,Data Science,1,related field
+quant-developer,Learning Experience Designer,Education Technology,0,different field
+quant-developer,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+quant-developer,EdTech Intern — Software Engineering,Software Engineering,0,"related field; seniority gap (senior vs entry); other city (cambridge), will not relocate; job type internship not wanted"
+quant-developer,Unity Game Developer,Gaming,0,different field
+quant-developer,Senior Game Designer,Gaming,0,different field
+quant-developer,Freelance Concept Artist,Gaming,0,different field
+quant-developer,Community Manager (Games),Marketing,0,different field
+quant-developer,Software Engineer — Energy Grid,Software Engineering,0,"related field; other city (edinburgh), will not relocate"
+quant-developer,Sustainability Analyst,Sustainability,0,different field
+quant-developer,Renewable Energy Graduate Scheme,Sustainability,0,different field
+quant-developer,Carbon Software Analyst (Part-time),Sustainability,0,different field
+quant-developer,E-commerce Trading Manager,Retail & E-commerce,0,different field
+quant-developer,Retail Store Manager,Retail & E-commerce,0,different field
+quant-developer,Supply Chain Analyst,Retail & E-commerce,0,different field
+quant-developer,Digital Marketing Executive,Marketing,0,different field
+quant-developer,Part-time Sales Assistant,Retail & E-commerce,0,different field
+quant-developer,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+quant-developer,Retail Tech Developer (Shopify),Software Engineering,0,"related field; other city (leeds), will not relocate"
+quant-developer,Hotel General Manager,Hospitality & Tourism,0,different field
+quant-developer,Head Chef,Hospitality & Tourism,0,different field
+quant-developer,Revenue Manager,Hospitality & Tourism,0,different field
+quant-developer,Front of House Supervisor,Hospitality & Tourism,0,different field
+quant-developer,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+quant-developer,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+quant-developer,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+quant-developer,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+quant-developer,Employment Law Associate,Legal Services,0,different field
+quant-developer,Legal Secretary (Part-time),Legal Services,0,different field
+quant-developer,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+quant-developer,Freelance Legal Translator (French/English),Legal Services,0,different field
+quant-developer,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+quant-developer,BIM Manager,Architecture & Construction,0,different field
+quant-developer,Architectural Visualiser,Architecture & Construction,0,different field
+quant-developer,Freelance Planning Consultant,Architecture & Construction,0,different field
+quant-developer,Architecture Part I Assistant,Architecture & Construction,0,different field
+quant-developer,Investigative Journalist,Media & Journalism,0,different field
+quant-developer,Documentary Producer,Media & Journalism,0,different field
+quant-developer,Podcast Producer,Media & Journalism,0,different field
+quant-developer,Freelance Videographer,Media & Journalism,0,different field
+quant-developer,Junior Reporter (Trainee),Media & Journalism,0,different field
+quant-developer,Data Journalist (Part-time),Media & Journalism,0,different field
+quant-developer,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+quant-developer,Fundraising Manager,Charity & Non-profit,0,different field
+quant-developer,Community Outreach Coordinator,Charity & Non-profit,0,different field
+quant-developer,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+quant-developer,Digital Communications Officer,Charity & Non-profit,0,different field
+quant-developer,Freelance Grant Writer,Charity & Non-profit,0,different field
+quant-developer,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+compliance-officer,Senior Full-Stack Developer,Software Engineering,0,different field
+compliance-officer,React Frontend Engineer,Software Engineering,0,different field
+compliance-officer,Backend Python Developer,Software Engineering,0,different field
+compliance-officer,Junior Software Engineer (Graduate),Software Engineering,0,different field
+compliance-officer,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+compliance-officer,iOS Developer (Swift),Mobile Development,0,different field
+compliance-officer,Freelance React Developer,Software Engineering,0,different field
+compliance-officer,Principal Engineer,Software Engineering,0,different field
+compliance-officer,Software Engineering Intern (Summer),Software Engineering,0,different field
+compliance-officer,Data Scientist,Data Science,0,different field
+compliance-officer,Machine Learning Engineer,Data Science,0,different field
+compliance-officer,NLP Research Engineer,Data Science,0,different field
+compliance-officer,Data Science Intern (6 months),Data Science,0,different field
+compliance-officer,Freelance Data Analyst,Data Science,0,different field
+compliance-officer,Healthcare Software Engineer,Healthcare Technology,0,different field
+compliance-officer,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+compliance-officer,Clinical Data Analyst,Healthcare Technology,0,different field
+compliance-officer,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+compliance-officer,Digital Health Intern,Healthcare Technology,0,different field
+compliance-officer,Quantitative Developer,Finance & Fintech,1,"primary field; other city (london), will not relocate"
+compliance-officer,Payment Systems Engineer,Finance & Fintech,0,"primary field; seniority gap (lead vs mid); other city (london), will not relocate"
+compliance-officer,Blockchain Developer,Finance & Fintech,2,primary field
+compliance-officer,Finance Intern — Technology,Finance & Fintech,0,"primary field; seniority gap (lead vs entry); other city (london), will not relocate; job type internship not wanted"
+compliance-officer,Freelance Compliance Consultant,Finance & Fintech,2,primary field
+compliance-officer,Senior UX Designer,Design & UX,0,different field
+compliance-officer,Brand Designer,Design & UX,0,different field
+compliance-officer,Freelance Motion Designer,Design & UX,0,different field
+compliance-officer,Content Marketing Manager,Marketing,0,different field
+compliance-officer,Creative Director,Design & UX,0,different field
+compliance-officer,Senior Software Engineer (EdTech),Software Engineering,0,different field
+compliance-officer,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+compliance-officer,Learning Experience Designer,Education Technology,0,different field
+compliance-officer,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+compliance-officer,EdTech Intern — Software Engineering,Software Engineering,0,different field
+compliance-officer,Unity Game Developer,Gaming,0,different field
+compliance-officer,Senior Game Designer,Gaming,0,different field
+compliance-officer,Freelance Concept Artist,Gaming,0,different field
+compliance-officer,Community Manager (Games),Marketing,0,different field
+compliance-officer,Software Engineer — Energy Grid,Software Engineering,0,different field
+compliance-officer,Sustainability Analyst,Sustainability,0,different field
+compliance-officer,Renewable Energy Graduate Scheme,Sustainability,0,different field
+compliance-officer,Carbon Software Analyst (Part-time),Sustainability,0,different field
+compliance-officer,E-commerce Trading Manager,Retail & E-commerce,0,different field
+compliance-officer,Retail Store Manager,Retail & E-commerce,0,different field
+compliance-officer,Supply Chain Analyst,Retail & E-commerce,0,different field
+compliance-officer,Digital Marketing Executive,Marketing,0,different field
+compliance-officer,Part-time Sales Assistant,Retail & E-commerce,0,different field
+compliance-officer,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+compliance-officer,Retail Tech Developer (Shopify),Software Engineering,0,different field
+compliance-officer,Hotel General Manager,Hospitality & Tourism,0,different field
+compliance-officer,Head Chef,Hospitality & Tourism,0,different field
+compliance-officer,Revenue Manager,Hospitality & Tourism,0,different field
+compliance-officer,Front of House Supervisor,Hospitality & Tourism,0,different field
+compliance-officer,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+compliance-officer,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+compliance-officer,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+compliance-officer,Commercial Solicitor (3–5 PQE),Legal Services,0,"related field; seniority gap (lead vs mid); other city (london), will not relocate"
+compliance-officer,Employment Law Associate,Legal Services,0,related field; seniority gap (lead vs mid)
+compliance-officer,Legal Secretary (Part-time),Legal Services,0,"related field; seniority gap (lead vs mid); other city (london), will not relocate; job type part_time not wanted"
+compliance-officer,Trainee Solicitor (2-Year Contract),Legal Services,0,"related field; seniority gap (lead vs entry); other city (london), will not relocate"
+compliance-officer,Freelance Legal Translator (French/English),Legal Services,0,related field; seniority gap (lead vs mid)
+compliance-officer,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+compliance-officer,BIM Manager,Architecture & Construction,0,different field
+compliance-officer,Architectural Visualiser,Architecture & Construction,0,different field
+compliance-officer,Freelance Planning Consultant,Architecture & Construction,0,different field
+compliance-officer,Architecture Part I Assistant,Architecture & Construction,0,different field
+compliance-officer,Investigative Journalist,Media & Journalism,0,different field
+compliance-officer,Documentary Producer,Media & Journalism,0,different field
+compliance-officer,Podcast Producer,Media & Journalism,0,different field
+compliance-officer,Freelance Videographer,Media & Journalism,0,different field
+compliance-officer,Junior Reporter (Trainee),Media & Journalism,0,different field
+compliance-officer,Data Journalist (Part-time),Media & Journalism,0,different field
+compliance-officer,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+compliance-officer,Fundraising Manager,Charity & Non-profit,0,different field
+compliance-officer,Community Outreach Coordinator,Charity & Non-profit,0,different field
+compliance-officer,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+compliance-officer,Digital Communications Officer,Charity & Non-profit,0,different field
+compliance-officer,Freelance Grant Writer,Charity & Non-profit,0,different field
+compliance-officer,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+health-informatics,Senior Full-Stack Developer,Software Engineering,0,different field
+health-informatics,React Frontend Engineer,Software Engineering,0,different field
+health-informatics,Backend Python Developer,Software Engineering,0,different field
+health-informatics,Junior Software Engineer (Graduate),Software Engineering,0,different field
+health-informatics,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+health-informatics,iOS Developer (Swift),Mobile Development,0,different field
+health-informatics,Freelance React Developer,Software Engineering,0,different field
+health-informatics,Principal Engineer,Software Engineering,0,different field
+health-informatics,Software Engineering Intern (Summer),Software Engineering,0,different field
+health-informatics,Data Scientist,Data Science,0,"related field; other city (manchester), will not relocate"
+health-informatics,Machine Learning Engineer,Data Science,1,related field
+health-informatics,NLP Research Engineer,Data Science,0,"related field; other city (manchester), will not relocate"
+health-informatics,Data Science Intern (6 months),Data Science,0,"related field; other city (manchester), will not relocate; job type internship not wanted"
+health-informatics,Freelance Data Analyst,Data Science,0,related field; job type freelance not wanted
+health-informatics,Healthcare Software Engineer,Healthcare Technology,2,primary field
+health-informatics,Medical Imaging AI Engineer,Healthcare Technology,2,primary field
+health-informatics,Clinical Data Analyst,Healthcare Technology,2,primary field
+health-informatics,NHS Digital Consultant (Contract),Healthcare Technology,1,primary field; job type contract not wanted
+health-informatics,Digital Health Intern,Healthcare Technology,1,primary field; job type internship not wanted
+health-informatics,Quantitative Developer,Finance & Fintech,0,different field
+health-informatics,Payment Systems Engineer,Finance & Fintech,0,different field
+health-informatics,Blockchain Developer,Finance & Fintech,0,different field
+health-informatics,Finance Intern — Technology,Finance & Fintech,0,different field
+health-informatics,Freelance Compliance Consultant,Finance & Fintech,0,different field
+health-informatics,Senior UX Designer,Design & UX,0,different field
+health-informatics,Brand Designer,Design & UX,0,different field
+health-informatics,Freelance Motion Designer,Design & UX,0,different field
+health-informatics,Content Marketing Manager,Marketing,0,different field
+health-informatics,Creative Director,Design & UX,0,different field
+health-informatics,Senior Software Engineer (EdTech),Software Engineering,0,different field
+health-informatics,AI / ML Engineer — Personalised Learning,Data Science,1,related field
+health-informatics,Learning Experience Designer,Education Technology,0,different field
+health-informatics,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+health-informatics,EdTech Intern — Software Engineering,Software Engineering,0,different field
+health-informatics,Unity Game Developer,Gaming,0,different field
+health-informatics,Senior Game Designer,Gaming,0,different field
+health-informatics,Freelance Concept Artist,Gaming,0,different field
+health-informatics,Community Manager (Games),Marketing,0,different field
+health-informatics,Software Engineer — Energy Grid,Software Engineering,0,different field
+health-informatics,Sustainability Analyst,Sustainability,0,different field
+health-informatics,Renewable Energy Graduate Scheme,Sustainability,0,different field
+health-informatics,Carbon Software Analyst (Part-time),Sustainability,0,different field
+health-informatics,E-commerce Trading Manager,Retail & E-commerce,0,different field
+health-informatics,Retail Store Manager,Retail & E-commerce,0,different field
+health-informatics,Supply Chain Analyst,Retail & E-commerce,0,different field
+health-informatics,Digital Marketing Executive,Marketing,0,different field
+health-informatics,Part-time Sales Assistant,Retail & E-commerce,0,different field
+health-informatics,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+health-informatics,Retail Tech Developer (Shopify),Software Engineering,0,different field
+health-informatics,Hotel General Manager,Hospitality & Tourism,0,different field
+health-informatics,Head Chef,Hospitality & Tourism,0,different field
+health-informatics,Revenue Manager,Hospitality & Tourism,0,different field
+health-informatics,Front of House Supervisor,Hospitality & Tourism,0,different field
+health-informatics,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+health-informatics,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+health-informatics,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+health-informatics,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+health-informatics,Employment Law Associate,Legal Services,0,different field
+health-informatics,Legal Secretary (Part-time),Legal Services,0,different field
+health-informatics,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+health-informatics,Freelance Legal Translator (French/English),Legal Services,0,different field
+health-informatics,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+health-informatics,BIM Manager,Architecture & Construction,0,different field
+health-informatics,Architectural Visualiser,Architecture & Construction,0,different field
+health-informatics,Freelance Planning Consultant,Architecture & Construction,0,different field
+health-informatics,Architecture Part I Assistant,Architecture & Construction,0,different field
+health-informatics,Investigative Journalist,Media & Journalism,0,different field
+health-informatics,Documentary Producer,Media & Journalism,0,different field
+health-informatics,Podcast Producer,Media & Journalism,0,different field
+health-informatics,Freelance Videographer,Media & Journalism,0,different field
+health-informatics,Junior Reporter (Trainee),Media & Journalism,0,different field
+health-informatics,Data Journalist (Part-time),Media & Journalism,0,different field
+health-informatics,Youth Mental Health Practitioner,Charity & Non-profit,0,"related field; other city (london), will not relocate"
+health-informatics,Fundraising Manager,Charity & Non-profit,0,"related field; other city (london), will not relocate"
+health-informatics,Community Outreach Coordinator,Charity & Non-profit,0,"related field; other city (london), will not relocate"
+health-informatics,Volunteer Coordinator (Part-time),Charity & Non-profit,0,"related field; other city (london), will not relocate; job type part_time not wanted"
+health-informatics,Digital Communications Officer,Charity & Non-profit,0,"related field; other city (london), will not relocate"
+health-informatics,Freelance Grant Writer,Charity & Non-profit,0,related field; job type freelance not wanted
+health-informatics,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,"related field; other city (london), will not relocate; job type internship not wanted"
+edtech-teacher,Senior Full-Stack Developer,Software Engineering,0,different field
+edtech-teacher,React Frontend Engineer,Software Engineering,0,different field
+edtech-teacher,Backend Python Developer,Software Engineering,0,different field
+edtech-teacher,Junior Software Engineer (Graduate),Software Engineering,0,different field
+edtech-teacher,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+edtech-teacher,iOS Developer (Swift),Mobile Development,0,different field
+edtech-teacher,Freelance React Developer,Software Engineering,0,different field
+edtech-teacher,Principal Engineer,Software Engineering,0,different field
+edtech-teacher,Software Engineering Intern (Summer),Software Engineering,0,different field
+edtech-teacher,Data Scientist,Data Science,0,different field
+edtech-teacher,Machine Learning Engineer,Data Science,0,different field
+edtech-teacher,NLP Research Engineer,Data Science,0,different field
+edtech-teacher,Data Science Intern (6 months),Data Science,0,different field
+edtech-teacher,Freelance Data Analyst,Data Science,0,different field
+edtech-teacher,Healthcare Software Engineer,Healthcare Technology,0,different field
+edtech-teacher,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+edtech-teacher,Clinical Data Analyst,Healthcare Technology,0,different field
+edtech-teacher,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+edtech-teacher,Digital Health Intern,Healthcare Technology,0,different field
+edtech-teacher,Quantitative Developer,Finance & Fintech,0,different field
+edtech-teacher,Payment Systems Engineer,Finance & Fintech,0,different field
+edtech-teacher,Blockchain Developer,Finance & Fintech,0,different field
+edtech-teacher,Finance Intern — Technology,Finance & Fintech,0,different field
+edtech-teacher,Freelance Compliance Consultant,Finance & Fintech,0,different field
+edtech-teacher,Senior UX Designer,Design & UX,0,different field
+edtech-teacher,Brand Designer,Design & UX,0,different field
+edtech-teacher,Freelance Motion Designer,Design & UX,0,different field
+edtech-teacher,Content Marketing Manager,Marketing,0,different field
+edtech-teacher,Creative Director,Design & UX,0,different field
+edtech-teacher,Senior Software Engineer (EdTech),Software Engineering,0,different field
+edtech-teacher,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+edtech-teacher,Learning Experience Designer,Education Technology,2,primary field
+edtech-teacher,Freelance Curriculum Developer (Mathematics),Education Technology,1,primary field; job type freelance not wanted
+edtech-teacher,EdTech Intern — Software Engineering,Software Engineering,0,different field
+edtech-teacher,Unity Game Developer,Gaming,0,different field
+edtech-teacher,Senior Game Designer,Gaming,0,different field
+edtech-teacher,Freelance Concept Artist,Gaming,0,different field
+edtech-teacher,Community Manager (Games),Marketing,0,different field
+edtech-teacher,Software Engineer — Energy Grid,Software Engineering,0,different field
+edtech-teacher,Sustainability Analyst,Sustainability,0,different field
+edtech-teacher,Renewable Energy Graduate Scheme,Sustainability,0,different field
+edtech-teacher,Carbon Software Analyst (Part-time),Sustainability,0,different field
+edtech-teacher,E-commerce Trading Manager,Retail & E-commerce,0,different field
+edtech-teacher,Retail Store Manager,Retail & E-commerce,0,different field
+edtech-teacher,Supply Chain Analyst,Retail & E-commerce,0,different field
+edtech-teacher,Digital Marketing Executive,Marketing,0,different field
+edtech-teacher,Part-time Sales Assistant,Retail & E-commerce,0,different field
+edtech-teacher,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+edtech-teacher,Retail Tech Developer (Shopify),Software Engineering,0,different field
+edtech-teacher,Hotel General Manager,Hospitality & Tourism,0,different field
+edtech-teacher,Head Chef,Hospitality & Tourism,0,different field
+edtech-teacher,Revenue Manager,Hospitality & Tourism,0,different field
+edtech-teacher,Front of House Supervisor,Hospitality & Tourism,0,different field
+edtech-teacher,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+edtech-teacher,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+edtech-teacher,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+edtech-teacher,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+edtech-teacher,Employment Law Associate,Legal Services,0,different field
+edtech-teacher,Legal Secretary (Part-time),Legal Services,0,different field
+edtech-teacher,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+edtech-teacher,Freelance Legal Translator (French/English),Legal Services,0,different field
+edtech-teacher,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+edtech-teacher,BIM Manager,Architecture & Construction,0,different field
+edtech-teacher,Architectural Visualiser,Architecture & Construction,0,different field
+edtech-teacher,Freelance Planning Consultant,Architecture & Construction,0,different field
+edtech-teacher,Architecture Part I Assistant,Architecture & Construction,0,different field
+edtech-teacher,Investigative Journalist,Media & Journalism,0,"related field; other city (glasgow), will not relocate"
+edtech-teacher,Documentary Producer,Media & Journalism,0,"related field; other city (glasgow), will not relocate"
+edtech-teacher,Podcast Producer,Media & Journalism,1,related field
+edtech-teacher,Freelance Videographer,Media & Journalism,0,"related field; other city (various uk locations), will not relocate; job type freelance not wanted"
+edtech-teacher,Junior Reporter (Trainee),Media & Journalism,0,"related field; seniority gap (senior vs entry); other city (glasgow), will not relocate"
+edtech-teacher,Data Journalist (Part-time),Media & Journalism,1,related field
+edtech-teacher,Youth Mental Health Practitioner,Charity & Non-profit,0,"related field; other city (london), will not relocate"
+edtech-teacher,Fundraising Manager,Charity & Non-profit,0,"related field; other city (london), will not relocate"
+edtech-teacher,Community Outreach Coordinator,Charity & Non-profit,0,"related field; seniority gap (senior vs entry); other city (london), will not relocate"
+edtech-teacher,Volunteer Coordinator (Part-time),Charity & Non-profit,0,"related field; other city (london), will not relocate"
+edtech-teacher,Digital Communications Officer,Charity & Non-profit,0,"related field; seniority gap (senior vs entry); other city (london), will not relocate"
+edtech-teacher,Freelance Grant Writer,Charity & Non-profit,0,related field; job type freelance not wanted
+edtech-teacher,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,"related field; seniority gap (senior vs entry); other city (london), will not relocate; job type internship not wanted"
+ux-designer-senior,Senior Full-Stack Developer,Software Engineering,0,"related field; other city (london), will not relocate"
+ux-designer-senior,React Frontend Engineer,Software Engineering,1,related field
+ux-designer-senior,Backend Python Developer,Software Engineering,0,"related field; other city (london), will not relocate"
+ux-designer-senior,Junior Software Engineer (Graduate),Software Engineering,0,"related field; seniority gap (senior vs entry); other city (london), will not relocate"
+ux-designer-senior,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+ux-designer-senior,iOS Developer (Swift),Mobile Development,0,different field
+ux-designer-senior,Freelance React Developer,Software Engineering,0,related field; job type freelance not wanted
+ux-designer-senior,Principal Engineer,Software Engineering,0,"related field; seniority gap (senior vs executive); other city (london), will not relocate"
+ux-designer-senior,Software Engineering Intern (Summer),Software Engineering,0,"related field; seniority gap (senior vs entry); other city (london), will not relocate; job type internship not wanted"
+ux-designer-senior,Data Scientist,Data Science,0,different field
+ux-designer-senior,Machine Learning Engineer,Data Science,0,different field
+ux-designer-senior,NLP Research Engineer,Data Science,0,different field
+ux-designer-senior,Data Science Intern (6 months),Data Science,0,different field
+ux-designer-senior,Freelance Data Analyst,Data Science,0,different field
+ux-designer-senior,Healthcare Software Engineer,Healthcare Technology,0,different field
+ux-designer-senior,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+ux-designer-senior,Clinical Data Analyst,Healthcare Technology,0,different field
+ux-designer-senior,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+ux-designer-senior,Digital Health Intern,Healthcare Technology,0,different field
+ux-designer-senior,Quantitative Developer,Finance & Fintech,0,different field
+ux-designer-senior,Payment Systems Engineer,Finance & Fintech,0,different field
+ux-designer-senior,Blockchain Developer,Finance & Fintech,0,different field
+ux-designer-senior,Finance Intern — Technology,Finance & Fintech,0,different field
+ux-designer-senior,Freelance Compliance Consultant,Finance & Fintech,0,different field
+ux-designer-senior,Senior UX Designer,Design & UX,2,primary field
+ux-designer-senior,Brand Designer,Design & UX,2,primary field
+ux-designer-senior,Freelance Motion Designer,Design & UX,1,primary field; job type freelance not wanted
+ux-designer-senior,Content Marketing Manager,Marketing,1,related field
+ux-designer-senior,Creative Director,Design & UX,1,primary field; seniority gap (senior vs executive)
+ux-designer-senior,Senior Software Engineer (EdTech),Software Engineering,1,related field
+ux-designer-senior,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+ux-designer-senior,Learning Experience Designer,Education Technology,0,different field
+ux-designer-senior,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+ux-designer-senior,EdTech Intern — Software Engineering,Software Engineering,0,"related field; seniority gap (senior vs entry); other city (cambridge), will not relocate; job type internship not wanted"
+ux-designer-senior,Unity Game Developer,Gaming,0,different field
+ux-designer-senior,Senior Game Designer,Gaming,0,different field
+ux-designer-senior,Freelance Concept Artist,Gaming,0,different field
+ux-designer-senior,Community Manager (Games),Marketing,1,related field
+ux-designer-senior,Software Engineer — Energy Grid,Software Engineering,0,"related field; other city (edinburgh), will not relocate"
+ux-designer-senior,Sustainability Analyst,Sustainability,0,different field
+ux-designer-senior,Renewable Energy Graduate Scheme,Sustainability,0,different field
+ux-designer-senior,Carbon Software Analyst (Part-time),Sustainability,0,different field
+ux-designer-senior,E-commerce Trading Manager,Retail & E-commerce,0,different field
+ux-designer-senior,Retail Store Manager,Retail & E-commerce,0,different field
+ux-designer-senior,Supply Chain Analyst,Retail & E-commerce,0,different field
+ux-designer-senior,Digital Marketing Executive,Marketing,0,"related field; seniority gap (senior vs entry); other city (leeds), will not relocate"
+ux-designer-senior,Part-time Sales Assistant,Retail & E-commerce,0,different field
+ux-designer-senior,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+ux-designer-senior,Retail Tech Developer (Shopify),Software Engineering,0,"related field; other city (leeds), will not relocate"
+ux-designer-senior,Hotel General Manager,Hospitality & Tourism,0,different field
+ux-designer-senior,Head Chef,Hospitality & Tourism,0,different field
+ux-designer-senior,Revenue Manager,Hospitality & Tourism,0,different field
+ux-designer-senior,Front of House Supervisor,Hospitality & Tourism,0,different field
+ux-designer-senior,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+ux-designer-senior,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+ux-designer-senior,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+ux-designer-senior,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+ux-designer-senior,Employment Law Associate,Legal Services,0,different field
+ux-designer-senior,Legal Secretary (Part-time),Legal Services,0,different field
+ux-designer-senior,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+ux-designer-senior,Freelance Legal Translator (French/English),Legal Services,0,different field
+ux-designer-senior,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+ux-designer-senior,BIM Manager,Architecture & Construction,0,different field
+ux-designer-senior,Architectural Visualiser,Architecture & Construction,0,different field
+ux-designer-senior,Freelance Planning Consultant,Architecture & Construction,0,different field
+ux-designer-senior,Architecture Part I Assistant,Architecture & Construction,0,different field
+ux-designer-senior,Investigative Journalist,Media & Journalism,0,different field
+ux-designer-senior,Documentary Producer,Media & Journalism,0,different field
+ux-designer-senior,Podcast Producer,Media & Journalism,0,different field
+ux-designer-senior,Freelance Videographer,Media & Journalism,0,different field
+ux-designer-senior,Junior Reporter (Trainee),Media & Journalism,0,different field
+ux-designer-senior,Data Journalist (Part-time),Media & Journalism,0,different field
+ux-designer-senior,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+ux-designer-senior,Fundraising Manager,Charity & Non-profit,0,different field
+ux-designer-senior,Community Outreach Coordinator,Charity & Non-profit,0,different field
+ux-designer-senior,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+ux-designer-senior,Digital Communications Officer,Charity & Non-profit,0,different field
+ux-designer-senior,Freelance Grant Writer,Charity & Non-profit,0,different field
+ux-designer-senior,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+graphic-designer,Senior Full-Stack Developer,Software Engineering,0,different field
+graphic-designer,React Frontend Engineer,Software Engineering,0,different field
+graphic-designer,Backend Python Developer,Software Engineering,0,different field
+graphic-designer,Junior Software Engineer (Graduate),Software Engineering,0,different field
+graphic-designer,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+graphic-designer,iOS Developer (Swift),Mobile Development,0,different field
+graphic-designer,Freelance React Developer,Software Engineering,0,different field
+graphic-designer,Principal Engineer,Software Engineering,0,different field
+graphic-designer,Software Engineering Intern (Summer),Software Engineering,0,different field
+graphic-designer,Data Scientist,Data Science,0,different field
+graphic-designer,Machine Learning Engineer,Data Science,0,different field
+graphic-designer,NLP Research Engineer,Data Science,0,different field
+graphic-designer,Data Science Intern (6 months),Data Science,0,different field
+graphic-designer,Freelance Data Analyst,Data Science,0,different field
+graphic-designer,Healthcare Software Engineer,Healthcare Technology,0,different field
+graphic-designer,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+graphic-designer,Clinical Data Analyst,Healthcare Technology,0,different field
+graphic-designer,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+graphic-designer,Digital Health Intern,Healthcare Technology,0,different field
+graphic-designer,Quantitative Developer,Finance & Fintech,0,different field
+graphic-designer,Payment Systems Engineer,Finance & Fintech,0,different field
+graphic-designer,Blockchain Developer,Finance & Fintech,0,different field
+graphic-designer,Finance Intern — Technology,Finance & Fintech,0,different field
+graphic-designer,Freelance Compliance Consultant,Finance & Fintech,0,different field
+graphic-designer,Senior UX Designer,Design & UX,2,primary field
+graphic-designer,Brand Designer,Design & UX,2,primary field
+graphic-designer,Freelance Motion Designer,Design & UX,2,primary field
+graphic-designer,Content Marketing Manager,Marketing,1,related field
+graphic-designer,Creative Director,Design & UX,1,primary field; seniority gap (mid vs executive)
+graphic-designer,Senior Software Engineer (EdTech),Software Engineering,0,different field
+graphic-designer,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+graphic-designer,Learning Experience Designer,Education Technology,0,different field
+graphic-designer,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+graphic-designer,EdTech Intern — Software Engineering,Software Engineering,0,different field
+graphic-designer,Unity Game Developer,Gaming,0,different field
+graphic-designer,Senior Game Designer,Gaming,0,different field
+graphic-designer,Freelance Concept Artist,Gaming,0,different field
+graphic-designer,Community Manager (Games),Marketing,1,related field
+graphic-designer,Software Engineer — Energy Grid,Software Engineering,0,different field
+graphic-designer,Sustainability Analyst,Sustainability,0,different field
+graphic-designer,Renewable Energy Graduate Scheme,Sustainability,0,different field
+graphic-designer,Carbon Software Analyst (Part-time),Sustainability,0,different field
+graphic-designer,E-commerce Trading Manager,Retail & E-commerce,0,different field
+graphic-designer,Retail Store Manager,Retail & E-commerce,0,different field
+graphic-designer,Supply Chain Analyst,Retail & E-commerce,0,different field
+graphic-designer,Digital Marketing Executive,Marketing,0,"related field; other city (leeds), will not relocate"
+graphic-designer,Part-time Sales Assistant,Retail & E-commerce,0,different field
+graphic-designer,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+graphic-designer,Retail Tech Developer (Shopify),Software Engineering,0,different field
+graphic-designer,Hotel General Manager,Hospitality & Tourism,0,different field
+graphic-designer,Head Chef,Hospitality & Tourism,0,different field
+graphic-designer,Revenue Manager,Hospitality & Tourism,0,different field
+graphic-designer,Front of House Supervisor,Hospitality & Tourism,0,different field
+graphic-designer,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+graphic-designer,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+graphic-designer,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+graphic-designer,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+graphic-designer,Employment Law Associate,Legal Services,0,different field
+graphic-designer,Legal Secretary (Part-time),Legal Services,0,different field
+graphic-designer,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+graphic-designer,Freelance Legal Translator (French/English),Legal Services,0,different field
+graphic-designer,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+graphic-designer,BIM Manager,Architecture & Construction,0,different field
+graphic-designer,Architectural Visualiser,Architecture & Construction,0,different field
+graphic-designer,Freelance Planning Consultant,Architecture & Construction,0,different field
+graphic-designer,Architecture Part I Assistant,Architecture & Construction,0,different field
+graphic-designer,Investigative Journalist,Media & Journalism,0,"related field; other city (glasgow), will not relocate"
+graphic-designer,Documentary Producer,Media & Journalism,0,"related field; other city (glasgow), will not relocate"
+graphic-designer,Podcast Producer,Media & Journalism,1,related field
+graphic-designer,Freelance Videographer,Media & Journalism,0,"related field; other city (various uk locations), will not relocate"
+graphic-designer,Junior Reporter (Trainee),Media & Journalism,0,"related field; other city (glasgow), will not relocate"
+graphic-designer,Data Journalist (Part-time),Media & Journalism,0,related field; job type part_time not wanted
+graphic-designer,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+graphic-designer,Fundraising Manager,Charity & Non-profit,0,different field
+graphic-designer,Community Outreach Coordinator,Charity & Non-profit,0,different field
+graphic-designer,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+graphic-designer,Digital Communications Officer,Charity & Non-profit,0,different field
+graphic-designer,Freelance Grant Writer,Charity & Non-profit,0,different field
+graphic-designer,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+digital-marketer,Senior Full-Stack Developer,Software Engineering,0,different field
+digital-marketer,React Frontend Engineer,Software Engineering,0,different field
+digital-marketer,Backend Python Developer,Software Engineering,0,different field
+digital-marketer,Junior Software Engineer (Graduate),Software Engineering,0,different field
+digital-marketer,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+digital-marketer,iOS Developer (Swift),Mobile Development,0,different field
+digital-marketer,Freelance React Developer,Software Engineering,0,different field
+digital-marketer,Principal Engineer,Software Engineering,0,different field
+digital-marketer,Software Engineering Intern (Summer),Software Engineering,0,different field
+digital-marketer,Data Scientist,Data Science,0,different field
+digital-marketer,Machine Learning Engineer,Data Science,0,different field
+digital-marketer,NLP Research Engineer,Data Science,0,different field
+digital-marketer,Data Science Intern (6 months),Data Science,0,different field
+digital-marketer,Freelance Data Analyst,Data Science,0,different field
+digital-marketer,Healthcare Software Engineer,Healthcare Technology,0,different field
+digital-marketer,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+digital-marketer,Clinical Data Analyst,Healthcare Technology,0,different field
+digital-marketer,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+digital-marketer,Digital Health Intern,Healthcare Technology,0,different field
+digital-marketer,Quantitative Developer,Finance & Fintech,0,different field
+digital-marketer,Payment Systems Engineer,Finance & Fintech,0,different field
+digital-marketer,Blockchain Developer,Finance & Fintech,0,different field
+digital-marketer,Finance Intern — Technology,Finance & Fintech,0,different field
+digital-marketer,Freelance Compliance Consultant,Finance & Fintech,0,different field
+digital-marketer,Senior UX Designer,Design & UX,0,different field
+digital-marketer,Brand Designer,Design & UX,0,different field
+digital-marketer,Freelance Motion Designer,Design & UX,0,different field
+digital-marketer,Content Marketing Manager,Marketing,1,"primary field; other city (bristol), will not relocate"
+digital-marketer,Creative Director,Design & UX,0,different field
+digital-marketer,Senior Software Engineer (EdTech),Software Engineering,0,different field
+digital-marketer,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+digital-marketer,Learning Experience Designer,Education Technology,0,different field
+digital-marketer,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+digital-marketer,EdTech Intern — Software Engineering,Software Engineering,0,different field
+digital-marketer,Unity Game Developer,Gaming,0,different field
+digital-marketer,Senior Game Designer,Gaming,0,different field
+digital-marketer,Freelance Concept Artist,Gaming,0,different field
+digital-marketer,Community Manager (Games),Marketing,2,primary field
+digital-marketer,Software Engineer — Energy Grid,Software Engineering,0,different field
+digital-marketer,Sustainability Analyst,Sustainability,0,different field
+digital-marketer,Renewable Energy Graduate Scheme,Sustainability,0,different field
+digital-marketer,Carbon Software Analyst (Part-time),Sustainability,0,different field
+digital-marketer,E-commerce Trading Manager,Retail & E-commerce,0,"related field; other city (leeds), will not relocate"
+digital-marketer,Retail Store Manager,Retail & E-commerce,0,"related field; other city (leeds), will not relocate"
+digital-marketer,Supply Chain Analyst,Retail & E-commerce,0,"related field; other city (leeds), will not relocate"
+digital-marketer,Digital Marketing Executive,Marketing,1,"primary field; other city (leeds), will not relocate"
+digital-marketer,Part-time Sales Assistant,Retail & E-commerce,0,"related field; other city (leeds), will not relocate; job type part_time not wanted"
+digital-marketer,Freelance Visual Merchandiser,Retail & E-commerce,0,"related field; other city (various uk stores), will not relocate; job type freelance not wanted"
+digital-marketer,Retail Tech Developer (Shopify),Software Engineering,0,different field
+digital-marketer,Hotel General Manager,Hospitality & Tourism,0,different field
+digital-marketer,Head Chef,Hospitality & Tourism,0,different field
+digital-marketer,Revenue Manager,Hospitality & Tourism,0,different field
+digital-marketer,Front of House Supervisor,Hospitality & Tourism,0,different field
+digital-marketer,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+digital-marketer,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+digital-marketer,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+digital-marketer,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+digital-marketer,Employment Law Associate,Legal Services,0,different field
+digital-marketer,Legal Secretary (Part-time),Legal Services,0,different field
+digital-marketer,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+digital-marketer,Freelance Legal Translator (French/English),Legal Services,0,different field
+digital-marketer,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+digital-marketer,BIM Manager,Architecture & Construction,0,different field
+digital-marketer,Architectural Visualiser,Architecture & Construction,0,different field
+digital-marketer,Freelance Planning Consultant,Architecture & Construction,0,different field
+digital-marketer,Architecture Part I Assistant,Architecture & Construction,0,different field
+digital-marketer,Investigative Journalist,Media & Journalism,0,"related field; other city (glasgow), will not relocate"
+digital-marketer,Documentary Producer,Media & Journalism,0,"related field; other city (glasgow), will not relocate"
+digital-marketer,Podcast Producer,Media & Journalism,1,related field
+digital-marketer,Freelance Videographer,Media & Journalism,0,"related field; other city (various uk locations), will not relocate; job type freelance not wanted"
+digital-marketer,Junior Reporter (Trainee),Media & Journalism,0,"related field; other city (glasgow), will not relocate"
+digital-marketer,Data Journalist (Part-time),Media & Journalism,0,related field; job type part_time not wanted
+digital-marketer,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+digital-marketer,Fundraising Manager,Charity & Non-profit,0,different field
+digital-marketer,Community Outreach Coordinator,Charity & Non-profit,0,different field
+digital-marketer,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+digital-marketer,Digital Communications Officer,Charity & Non-profit,0,different field
+digital-marketer,Freelance Grant Writer,Charity & Non-profit,0,different field
+digital-marketer,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+journalist,Senior Full-Stack Developer,Software Engineering,0,different field
+journalist,React Frontend Engineer,Software Engineering,0,different field
+journalist,Backend Python Developer,Software Engineering,0,different field
+journalist,Junior Software Engineer (Graduate),Software Engineering,0,different field
+journalist,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+journalist,iOS Developer (Swift),Mobile Development,0,different field
+journalist,Freelance React Developer,Software Engineering,0,different field
+journalist,Principal Engineer,Software Engineering,0,different field
+journalist,Software Engineering Intern (Summer),Software Engineering,0,different field
+journalist,Data Scientist,Data Science,0,different field
+journalist,Machine Learning Engineer,Data Science,0,different field
+journalist,NLP Research Engineer,Data Science,0,different field
+journalist,Data Science Intern (6 months),Data Science,0,different field
+journalist,Freelance Data Analyst,Data Science,0,different field
+journalist,Healthcare Software Engineer,Healthcare Technology,0,different field
+journalist,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+journalist,Clinical Data Analyst,Healthcare Technology,0,different field
+journalist,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+journalist,Digital Health Intern,Healthcare Technology,0,different field
+journalist,Quantitative Developer,Finance & Fintech,0,different field
+journalist,Payment Systems Engineer,Finance & Fintech,0,different field
+journalist,Blockchain Developer,Finance & Fintech,0,different field
+journalist,Finance Intern — Technology,Finance & Fintech,0,different field
+journalist,Freelance Compliance Consultant,Finance & Fintech,0,different field
+journalist,Senior UX Designer,Design & UX,0,different field
+journalist,Brand Designer,Design & UX,0,different field
+journalist,Freelance Motion Designer,Design & UX,0,different field
+journalist,Content Marketing Manager,Marketing,0,"related field; other city (bristol), will not relocate"
+journalist,Creative Director,Design & UX,0,different field
+journalist,Senior Software Engineer (EdTech),Software Engineering,0,different field
+journalist,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+journalist,Learning Experience Designer,Education Technology,0,different field
+journalist,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+journalist,EdTech Intern — Software Engineering,Software Engineering,0,different field
+journalist,Unity Game Developer,Gaming,0,different field
+journalist,Senior Game Designer,Gaming,0,different field
+journalist,Freelance Concept Artist,Gaming,0,different field
+journalist,Community Manager (Games),Marketing,1,related field
+journalist,Software Engineer — Energy Grid,Software Engineering,0,different field
+journalist,Sustainability Analyst,Sustainability,0,different field
+journalist,Renewable Energy Graduate Scheme,Sustainability,0,different field
+journalist,Carbon Software Analyst (Part-time),Sustainability,0,different field
+journalist,E-commerce Trading Manager,Retail & E-commerce,0,different field
+journalist,Retail Store Manager,Retail & E-commerce,0,different field
+journalist,Supply Chain Analyst,Retail & E-commerce,0,different field
+journalist,Digital Marketing Executive,Marketing,0,"related field; other city (leeds), will not relocate"
+journalist,Part-time Sales Assistant,Retail & E-commerce,0,different field
+journalist,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+journalist,Retail Tech Developer (Shopify),Software Engineering,0,different field
+journalist,Hotel General Manager,Hospitality & Tourism,0,different field
+journalist,Head Chef,Hospitality & Tourism,0,different field
+journalist,Revenue Manager,Hospitality & Tourism,0,different field
+journalist,Front of House Supervisor,Hospitality & Tourism,0,different field
+journalist,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+journalist,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+journalist,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+journalist,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+journalist,Employment Law Associate,Legal Services,0,different field
+journalist,Legal Secretary (Part-time),Legal Services,0,different field
+journalist,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+journalist,Freelance Legal Translator (French/English),Legal Services,0,different field
+journalist,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+journalist,BIM Manager,Architecture & Construction,0,different field
+journalist,Architectural Visualiser,Architecture & Construction,0,different field
+journalist,Freelance Planning Consultant,Architecture & Construction,0,different field
+journalist,Architecture Part I Assistant,Architecture & Construction,0,different field
+journalist,Investigative Journalist,Media & Journalism,2,primary field
+journalist,Documentary Producer,Media & Journalism,2,primary field
+journalist,Podcast Producer,Media & Journalism,2,primary field
+journalist,Freelance Videographer,Media & Journalism,1,"primary field; other city (various uk locations), will not relocate"
+journalist,Junior Reporter (Trainee),Media & Journalism,2,primary field
+journalist,Data Journalist (Part-time),Media & Journalism,1,primary field; job type part_time not wanted
+journalist,Youth Mental Health Practitioner,Charity & Non-profit,0,"related field; other city (london), will not relocate"
+journalist,Fundraising Manager,Charity & Non-profit,0,"related field; other city (london), will not relocate"
+journalist,Community Outreach Coordinator,Charity & Non-profit,0,"related field; other city (london), will not relocate"
+journalist,Volunteer Coordinator (Part-time),Charity & Non-profit,0,"related field; other city (london), will not relocate; job type part_time not wanted"
+journalist,Digital Communications Officer,Charity & Non-profit,0,"related field; other city (london), will not relocate"
+journalist,Freelance Grant Writer,Charity & Non-profit,1,related field
+journalist,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,"related field; other city (london), will not relocate; job type internship not wanted"
+solicitor,Senior Full-Stack Developer,Software Engineering,0,different field
+solicitor,React Frontend Engineer,Software Engineering,0,different field
+solicitor,Backend Python Developer,Software Engineering,0,different field
+solicitor,Junior Software Engineer (Graduate),Software Engineering,0,different field
+solicitor,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+solicitor,iOS Developer (Swift),Mobile Development,0,different field
+solicitor,Freelance React Developer,Software Engineering,0,different field
+solicitor,Principal Engineer,Software Engineering,0,different field
+solicitor,Software Engineering Intern (Summer),Software Engineering,0,different field
+solicitor,Data Scientist,Data Science,0,different field
+solicitor,Machine Learning Engineer,Data Science,0,different field
+solicitor,NLP Research Engineer,Data Science,0,different field
+solicitor,Data Science Intern (6 months),Data Science,0,different field
+solicitor,Freelance Data Analyst,Data Science,0,different field
+solicitor,Healthcare Software Engineer,Healthcare Technology,0,different field
+solicitor,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+solicitor,Clinical Data Analyst,Healthcare Technology,0,different field
+solicitor,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+solicitor,Digital Health Intern,Healthcare Technology,0,different field
+solicitor,Quantitative Developer,Finance & Fintech,1,related field
+solicitor,Payment Systems Engineer,Finance & Fintech,1,related field
+solicitor,Blockchain Developer,Finance & Fintech,1,related field
+solicitor,Finance Intern — Technology,Finance & Fintech,0,related field; seniority gap (senior vs entry); job type internship not wanted
+solicitor,Freelance Compliance Consultant,Finance & Fintech,0,related field; job type freelance not wanted
+solicitor,Senior UX Designer,Design & UX,0,different field
+solicitor,Brand Designer,Design & UX,0,different field
+solicitor,Freelance Motion Designer,Design & UX,0,different field
+solicitor,Content Marketing Manager,Marketing,0,different field
+solicitor,Creative Director,Design & UX,0,different field
+solicitor,Senior Software Engineer (EdTech),Software Engineering,0,different field
+solicitor,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+solicitor,Learning Experience Designer,Education Technology,0,different field
+solicitor,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+solicitor,EdTech Intern — Software Engineering,Software Engineering,0,different field
+solicitor,Unity Game Developer,Gaming,0,different field
+solicitor,Senior Game Designer,Gaming,0,different field
+solicitor,Freelance Concept Artist,Gaming,0,different field
+solicitor,Community Manager (Games),Marketing,0,different field
+solicitor,Software Engineer — Energy Grid,Software Engineering,0,different field
+solicitor,Sustainability Analyst,Sustainability,0,different field
+solicitor,Renewable Energy Graduate Scheme,Sustainability,0,different field
+solicitor,Carbon Software Analyst (Part-time),Sustainability,0,different field
+solicitor,E-commerce Trading Manager,Retail & E-commerce,0,different field
+solicitor,Retail Store Manager,Retail & E-commerce,0,different field
+solicitor,Supply Chain Analyst,Retail & E-commerce,0,different field
+solicitor,Digital Marketing Executive,Marketing,0,different field
+solicitor,Part-time Sales Assistant,Retail & E-commerce,0,different field
+solicitor,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+solicitor,Retail Tech Developer (Shopify),Software Engineering,0,different field
+solicitor,Hotel General Manager,Hospitality & Tourism,0,different field
+solicitor,Head Chef,Hospitality & Tourism,0,different field
+solicitor,Revenue Manager,Hospitality & Tourism,0,different field
+solicitor,Front of House Supervisor,Hospitality & Tourism,0,different field
+solicitor,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+solicitor,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+solicitor,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+solicitor,Commercial Solicitor (3–5 PQE),Legal Services,2,primary field
+solicitor,Employment Law Associate,Legal Services,1,"primary field; other city (manchester), will not relocate"
+solicitor,Legal Secretary (Part-time),Legal Services,1,primary field; job type part_time not wanted
+solicitor,Trainee Solicitor (2-Year Contract),Legal Services,0,primary field; seniority gap (senior vs entry); job type contract not wanted
+solicitor,Freelance Legal Translator (French/English),Legal Services,1,primary field; job type freelance not wanted
+solicitor,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+solicitor,BIM Manager,Architecture & Construction,0,different field
+solicitor,Architectural Visualiser,Architecture & Construction,0,different field
+solicitor,Freelance Planning Consultant,Architecture & Construction,0,different field
+solicitor,Architecture Part I Assistant,Architecture & Construction,0,different field
+solicitor,Investigative Journalist,Media & Journalism,0,different field
+solicitor,Documentary Producer,Media & Journalism,0,different field
+solicitor,Podcast Producer,Media & Journalism,0,different field
+solicitor,Freelance Videographer,Media & Journalism,0,different field
+solicitor,Junior Reporter (Trainee),Media & Journalism,0,different field
+solicitor,Data Journalist (Part-time),Media & Journalism,0,different field
+solicitor,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+solicitor,Fundraising Manager,Charity & Non-profit,0,different field
+solicitor,Community Outreach Coordinator,Charity & Non-profit,0,different field
+solicitor,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+solicitor,Digital Communications Officer,Charity & Non-profit,0,different field
+solicitor,Freelance Grant Writer,Charity & Non-profit,0,different field
+solicitor,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+architect,Senior Full-Stack Developer,Software Engineering,0,different field
+architect,React Frontend Engineer,Software Engineering,0,different field
+architect,Backend Python Developer,Software Engineering,0,different field
+architect,Junior Software Engineer (Graduate),Software Engineering,0,different field
+architect,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+architect,iOS Developer (Swift),Mobile Development,0,different field
+architect,Freelance React Developer,Software Engineering,0,different field
+architect,Principal Engineer,Software Engineering,0,different field
+architect,Software Engineering Intern (Summer),Software Engineering,0,different field
+architect,Data Scientist,Data Science,0,different field
+architect,Machine Learning Engineer,Data Science,0,different field
+architect,NLP Research Engineer,Data Science,0,different field
+architect,Data Science Intern (6 months),Data Science,0,different field
+architect,Freelance Data Analyst,Data Science,0,different field
+architect,Healthcare Software Engineer,Healthcare Technology,0,different field
+architect,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+architect,Clinical Data Analyst,Healthcare Technology,0,different field
+architect,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+architect,Digital Health Intern,Healthcare Technology,0,different field
+architect,Quantitative Developer,Finance & Fintech,0,different field
+architect,Payment Systems Engineer,Finance & Fintech,0,different field
+architect,Blockchain Developer,Finance & Fintech,0,different field
+architect,Finance Intern — Technology,Finance & Fintech,0,different field
+architect,Freelance Compliance Consultant,Finance & Fintech,0,different field
+architect,Senior UX Designer,Design & UX,0,different field
+architect,Brand Designer,Design & UX,0,different field
+architect,Freelance Motion Designer,Design & UX,0,different field
+architect,Content Marketing Manager,Marketing,0,different field
+architect,Creative Director,Design & UX,0,different field
+architect,Senior Software Engineer (EdTech),Software Engineering,0,different field
+architect,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+architect,Learning Experience Designer,Education Technology,0,different field
+architect,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+architect,EdTech Intern — Software Engineering,Software Engineering,0,different field
+architect,Unity Game Developer,Gaming,0,different field
+architect,Senior Game Designer,Gaming,0,different field
+architect,Freelance Concept Artist,Gaming,0,different field
+architect,Community Manager (Games),Marketing,0,different field
+architect,Software Engineer — Energy Grid,Software Engineering,0,different field
+architect,Sustainability Analyst,Sustainability,0,"related field; other city (edinburgh), will not relocate"
+architect,Renewable Energy Graduate Scheme,Sustainability,0,"related field; other city (edinburgh), will not relocate"
+architect,Carbon Software Analyst (Part-time),Sustainability,0,related field; job type part_time not wanted
+architect,E-commerce Trading Manager,Retail & E-commerce,0,different field
+architect,Retail Store Manager,Retail & E-commerce,0,different field
+architect,Supply Chain Analyst,Retail & E-commerce,0,different field
+architect,Digital Marketing Executive,Marketing,0,different field
+architect,Part-time Sales Assistant,Retail & E-commerce,0,different field
+architect,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+architect,Retail Tech Developer (Shopify),Software Engineering,0,different field
+architect,Hotel General Manager,Hospitality & Tourism,0,different field
+architect,Head Chef,Hospitality & Tourism,0,different field
+architect,Revenue Manager,Hospitality & Tourism,0,different field
+architect,Front of House Supervisor,Hospitality & Tourism,0,different field
+architect,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+architect,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+architect,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+architect,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+architect,Employment Law Associate,Legal Services,0,different field
+architect,Legal Secretary (Part-time),Legal Services,0,different field
+architect,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+architect,Freelance Legal Translator (French/English),Legal Services,0,different field
+architect,Architect (Part II / ARB Registered),Architecture & Construction,2,primary field
+architect,BIM Manager,Architecture & Construction,2,primary field
+architect,Architectural Visualiser,Architecture & Construction,2,primary field
+architect,Freelance Planning Consultant,Architecture & Construction,1,primary field; job type freelance not wanted
+architect,Architecture Part I Assistant,Architecture & Construction,2,primary field
+architect,Investigative Journalist,Media & Journalism,0,different field
+architect,Documentary Producer,Media & Journalism,0,different field
+architect,Podcast Producer,Media & Journalism,0,different field
+architect,Freelance Videographer,Media & Journalism,0,different field
+architect,Junior Reporter (Trainee),Media & Journalism,0,different field
+architect,Data Journalist (Part-time),Media & Journalism,0,different field
+architect,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+architect,Fundraising Manager,Charity & Non-profit,0,different field
+architect,Community Outreach Coordinator,Charity & Non-profit,0,different field
+architect,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+architect,Digital Communications Officer,Charity & Non-profit,0,different field
+architect,Freelance Grant Writer,Charity & Non-profit,0,different field
+architect,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+hotel-manager,Senior Full-Stack Developer,Software Engineering,0,different field
+hotel-manager,React Frontend Engineer,Software Engineering,0,different field
+hotel-manager,Backend Python Developer,Software Engineering,0,different field
+hotel-manager,Junior Software Engineer (Graduate),Software Engineering,0,different field
+hotel-manager,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+hotel-manager,iOS Developer (Swift),Mobile Development,0,different field
+hotel-manager,Freelance React Developer,Software Engineering,0,different field
+hotel-manager,Principal Engineer,Software Engineering,0,different field
+hotel-manager,Software Engineering Intern (Summer),Software Engineering,0,different field
+hotel-manager,Data Scientist,Data Science,0,different field
+hotel-manager,Machine Learning Engineer,Data Science,0,different field
+hotel-manager,NLP Research Engineer,Data Science,0,different field
+hotel-manager,Data Science Intern (6 months),Data Science,0,different field
+hotel-manager,Freelance Data Analyst,Data Science,0,different field
+hotel-manager,Healthcare Software Engineer,Healthcare Technology,0,different field
+hotel-manager,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+hotel-manager,Clinical Data Analyst,Healthcare Technology,0,different field
+hotel-manager,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+hotel-manager,Digital Health Intern,Healthcare Technology,0,different field
+hotel-manager,Quantitative Developer,Finance & Fintech,0,different field
+hotel-manager,Payment Systems Engineer,Finance & Fintech,0,different field
+hotel-manager,Blockchain Developer,Finance & Fintech,0,different field
+hotel-manager,Finance Intern — Technology,Finance & Fintech,0,different field
+hotel-manager,Freelance Compliance Consultant,Finance & Fintech,0,different field
+hotel-manager,Senior UX Designer,Design & UX,0,different field
+hotel-manager,Brand Designer,Design & UX,0,different field
+hotel-manager,Freelance Motion Designer,Design & UX,0,different field
+hotel-manager,Content Marketing Manager,Marketing,0,different field
+hotel-manager,Creative Director,Design & UX,0,different field
+hotel-manager,Senior Software Engineer (EdTech),Software Engineering,0,different field
+hotel-manager,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+hotel-manager,Learning Experience Designer,Education Technology,0,different field
+hotel-manager,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+hotel-manager,EdTech Intern — Software Engineering,Software Engineering,0,different field
+hotel-manager,Unity Game Developer,Gaming,0,different field
+hotel-manager,Senior Game Designer,Gaming,0,different field
+hotel-manager,Freelance Concept Artist,Gaming,0,different field
+hotel-manager,Community Manager (Games),Marketing,0,different field
+hotel-manager,Software Engineer — Energy Grid,Software Engineering,0,different field
+hotel-manager,Sustainability Analyst,Sustainability,0,different field
+hotel-manager,Renewable Energy Graduate Scheme,Sustainability,0,different field
+hotel-manager,Carbon Software Analyst (Part-time),Sustainability,0,different field
+hotel-manager,E-commerce Trading Manager,Retail & E-commerce,0,related field; seniority gap (lead vs mid)
+hotel-manager,Retail Store Manager,Retail & E-commerce,0,related field; seniority gap (lead vs mid)
+hotel-manager,Supply Chain Analyst,Retail & E-commerce,0,related field; seniority gap (lead vs mid)
+hotel-manager,Digital Marketing Executive,Marketing,0,different field
+hotel-manager,Part-time Sales Assistant,Retail & E-commerce,0,related field; seniority gap (lead vs entry); job type part_time not wanted
+hotel-manager,Freelance Visual Merchandiser,Retail & E-commerce,0,related field; seniority gap (lead vs mid); job type freelance not wanted
+hotel-manager,Retail Tech Developer (Shopify),Software Engineering,0,different field
+hotel-manager,Hotel General Manager,Hospitality & Tourism,2,primary field
+hotel-manager,Head Chef,Hospitality & Tourism,2,primary field
+hotel-manager,Revenue Manager,Hospitality & Tourism,1,primary field; seniority gap (lead vs mid)
+hotel-manager,Front of House Supervisor,Hospitality & Tourism,1,primary field; seniority gap (lead vs mid)
+hotel-manager,Events Coordinator (Part-time),Hospitality & Tourism,0,primary field; seniority gap (lead vs entry); job type part_time not wanted
+hotel-manager,Hospitality Intern (Summer),Hospitality & Tourism,0,primary field; seniority gap (lead vs entry); job type internship not wanted
+hotel-manager,Freelance Wedding Photographer,Hospitality & Tourism,0,primary field; seniority gap (lead vs mid); job type freelance not wanted
+hotel-manager,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+hotel-manager,Employment Law Associate,Legal Services,0,different field
+hotel-manager,Legal Secretary (Part-time),Legal Services,0,different field
+hotel-manager,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+hotel-manager,Freelance Legal Translator (French/English),Legal Services,0,different field
+hotel-manager,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+hotel-manager,BIM Manager,Architecture & Construction,0,different field
+hotel-manager,Architectural Visualiser,Architecture & Construction,0,different field
+hotel-manager,Freelance Planning Consultant,Architecture & Construction,0,different field
+hotel-manager,Architecture Part I Assistant,Architecture & Construction,0,different field
+hotel-manager,Investigative Journalist,Media & Journalism,0,different field
+hotel-manager,Documentary Producer,Media & Journalism,0,different field
+hotel-manager,Podcast Producer,Media & Journalism,0,different field
+hotel-manager,Freelance Videographer,Media & Journalism,0,different field
+hotel-manager,Junior Reporter (Trainee),Media & Journalism,0,different field
+hotel-manager,Data Journalist (Part-time),Media & Journalism,0,different field
+hotel-manager,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+hotel-manager,Fundraising Manager,Charity & Non-profit,0,different field
+hotel-manager,Community Outreach Coordinator,Charity & Non-profit,0,different field
+hotel-manager,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+hotel-manager,Digital Communications Officer,Charity & Non-profit,0,different field
+hotel-manager,Freelance Grant Writer,Charity & Non-profit,0,different field
+hotel-manager,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+retail-assistant,Senior Full-Stack Developer,Software Engineering,0,different field
+retail-assistant,React Frontend Engineer,Software Engineering,0,different field
+retail-assistant,Backend Python Developer,Software Engineering,0,different field
+retail-assistant,Junior Software Engineer (Graduate),Software Engineering,0,different field
+retail-assistant,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+retail-assistant,iOS Developer (Swift),Mobile Development,0,different field
+retail-assistant,Freelance React Developer,Software Engineering,0,different field
+retail-assistant,Principal Engineer,Software Engineering,0,different field
+retail-assistant,Software Engineering Intern (Summer),Software Engineering,0,different field
+retail-assistant,Data Scientist,Data Science,0,different field
+retail-assistant,Machine Learning Engineer,Data Science,0,different field
+retail-assistant,NLP Research Engineer,Data Science,0,different field
+retail-assistant,Data Science Intern (6 months),Data Science,0,different field
+retail-assistant,Freelance Data Analyst,Data Science,0,different field
+retail-assistant,Healthcare Software Engineer,Healthcare Technology,0,different field
+retail-assistant,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+retail-assistant,Clinical Data Analyst,Healthcare Technology,0,different field
+retail-assistant,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+retail-assistant,Digital Health Intern,Healthcare Technology,0,different field
+retail-assistant,Quantitative Developer,Finance & Fintech,0,different field
+retail-assistant,Payment Systems Engineer,Finance & Fintech,0,different field
+retail-assistant,Blockchain Developer,Finance & Fintech,0,different field
+retail-assistant,Finance Intern — Technology,Finance & Fintech,0,different field
+retail-assistant,Freelance Compliance Consultant,Finance & Fintech,0,different field
+retail-assistant,Senior UX Designer,Design & UX,0,different field
+retail-assistant,Brand Designer,Design & UX,0,different field
+retail-assistant,Freelance Motion Designer,Design & UX,0,different field
+retail-assistant,Content Marketing Manager,Marketing,0,different field
+retail-assistant,Creative Director,Design & UX,0,different field
+retail-assistant,Senior Software Engineer (EdTech),Software Engineering,0,different field
+retail-assistant,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+retail-assistant,Learning Experience Designer,Education Technology,0,different field
+retail-assistant,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+retail-assistant,EdTech Intern — Software Engineering,Software Engineering,0,different field
+retail-assistant,Unity Game Developer,Gaming,0,different field
+retail-assistant,Senior Game Designer,Gaming,0,different field
+retail-assistant,Freelance Concept Artist,Gaming,0,different field
+retail-assistant,Community Manager (Games),Marketing,0,different field
+retail-assistant,Software Engineer — Energy Grid,Software Engineering,0,different field
+retail-assistant,Sustainability Analyst,Sustainability,0,different field
+retail-assistant,Renewable Energy Graduate Scheme,Sustainability,0,different field
+retail-assistant,Carbon Software Analyst (Part-time),Sustainability,0,different field
+retail-assistant,E-commerce Trading Manager,Retail & E-commerce,1,primary field; job type full_time not wanted
+retail-assistant,Retail Store Manager,Retail & E-commerce,1,primary field; job type full_time not wanted
+retail-assistant,Supply Chain Analyst,Retail & E-commerce,1,primary field; job type full_time not wanted
+retail-assistant,Digital Marketing Executive,Marketing,0,different field
+retail-assistant,Part-time Sales Assistant,Retail & E-commerce,2,primary field
+retail-assistant,Freelance Visual Merchandiser,Retail & E-commerce,0,"primary field; other city (various uk stores), will not relocate; job type freelance not wanted"
+retail-assistant,Retail Tech Developer (Shopify),Software Engineering,0,different field
+retail-assistant,Hotel General Manager,Hospitality & Tourism,0,"related field; seniority gap (entry vs senior); other city (london), will not relocate; job type full_time not wanted"
+retail-assistant,Head Chef,Hospitality & Tourism,0,"related field; seniority gap (entry vs senior); other city (london), will not relocate; job type full_time not wanted"
+retail-assistant,Revenue Manager,Hospitality & Tourism,0,"related field; other city (london), will not relocate; job type full_time not wanted"
+retail-assistant,Front of House Supervisor,Hospitality & Tourism,0,"related field; other city (edinburgh), will not relocate; job type full_time not wanted"
+retail-assistant,Events Coordinator (Part-time),Hospitality & Tourism,0,"related field; other city (manchester), will not relocate"
+retail-assistant,Hospitality Intern (Summer),Hospitality & Tourism,0,"related field; other city (london), will not relocate; job type internship not wanted"
+retail-assistant,Freelance Wedding Photographer,Hospitality & Tourism,0,"related field; other city (various uk hotels), will not relocate; job type freelance not wanted"
+retail-assistant,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+retail-assistant,Employment Law Associate,Legal Services,0,different field
+retail-assistant,Legal Secretary (Part-time),Legal Services,0,different field
+retail-assistant,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+retail-assistant,Freelance Legal Translator (French/English),Legal Services,0,different field
+retail-assistant,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+retail-assistant,BIM Manager,Architecture & Construction,0,different field
+retail-assistant,Architectural Visualiser,Architecture & Construction,0,different field
+retail-assistant,Freelance Planning Consultant,Architecture & Construction,0,different field
+retail-assistant,Architecture Part I Assistant,Architecture & Construction,0,different field
+retail-assistant,Investigative Journalist,Media & Journalism,0,different field
+retail-assistant,Documentary Producer,Media & Journalism,0,different field
+retail-assistant,Podcast Producer,Media & Journalism,0,different field
+retail-assistant,Freelance Videographer,Media & Journalism,0,different field
+retail-assistant,Junior Reporter (Trainee),Media & Journalism,0,different field
+retail-assistant,Data Journalist (Part-time),Media & Journalism,0,different field
+retail-assistant,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+retail-assistant,Fundraising Manager,Charity & Non-profit,0,different field
+retail-assistant,Community Outreach Coordinator,Charity & Non-profit,0,different field
+retail-assistant,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+retail-assistant,Digital Communications Officer,Charity & Non-profit,0,different field
+retail-assistant,Freelance Grant Writer,Charity & Non-profit,0,different field
+retail-assistant,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field
+sustainability-analyst,Senior Full-Stack Developer,Software Engineering,0,different field
+sustainability-analyst,React Frontend Engineer,Software Engineering,0,different field
+sustainability-analyst,Backend Python Developer,Software Engineering,0,different field
+sustainability-analyst,Junior Software Engineer (Graduate),Software Engineering,0,different field
+sustainability-analyst,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+sustainability-analyst,iOS Developer (Swift),Mobile Development,0,different field
+sustainability-analyst,Freelance React Developer,Software Engineering,0,different field
+sustainability-analyst,Principal Engineer,Software Engineering,0,different field
+sustainability-analyst,Software Engineering Intern (Summer),Software Engineering,0,different field
+sustainability-analyst,Data Scientist,Data Science,0,different field
+sustainability-analyst,Machine Learning Engineer,Data Science,0,different field
+sustainability-analyst,NLP Research Engineer,Data Science,0,different field
+sustainability-analyst,Data Science Intern (6 months),Data Science,0,different field
+sustainability-analyst,Freelance Data Analyst,Data Science,0,different field
+sustainability-analyst,Healthcare Software Engineer,Healthcare Technology,0,different field
+sustainability-analyst,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+sustainability-analyst,Clinical Data Analyst,Healthcare Technology,0,different field
+sustainability-analyst,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+sustainability-analyst,Digital Health Intern,Healthcare Technology,0,different field
+sustainability-analyst,Quantitative Developer,Finance & Fintech,0,different field
+sustainability-analyst,Payment Systems Engineer,Finance & Fintech,0,different field
+sustainability-analyst,Blockchain Developer,Finance & Fintech,0,different field
+sustainability-analyst,Finance Intern — Technology,Finance & Fintech,0,different field
+sustainability-analyst,Freelance Compliance Consultant,Finance & Fintech,0,different field
+sustainability-analyst,Senior UX Designer,Design & UX,0,different field
+sustainability-analyst,Brand Designer,Design & UX,0,different field
+sustainability-analyst,Freelance Motion Designer,Design & UX,0,different field
+sustainability-analyst,Content Marketing Manager,Marketing,0,different field
+sustainability-analyst,Creative Director,Design & UX,0,different field
+sustainability-analyst,Senior Software Engineer (EdTech),Software Engineering,0,different field
+sustainability-analyst,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+sustainability-analyst,Learning Experience Designer,Education Technology,0,different field
+sustainability-analyst,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+sustainability-analyst,EdTech Intern — Software Engineering,Software Engineering,0,different field
+sustainability-analyst,Unity Game Developer,Gaming,0,different field
+sustainability-analyst,Senior Game Designer,Gaming,0,different field
+sustainability-analyst,Freelance Concept Artist,Gaming,0,different field
+sustainability-analyst,Community Manager (Games),Marketing,0,different field
+sustainability-analyst,Software Engineer — Energy Grid,Software Engineering,0,different field
+sustainability-analyst,Sustainability Analyst,Sustainability,2,primary field
+sustainability-analyst,Renewable Energy Graduate Scheme,Sustainability,2,primary field
+sustainability-analyst,Carbon Software Analyst (Part-time),Sustainability,1,primary field; job type part_time not wanted
+sustainability-analyst,E-commerce Trading Manager,Retail & E-commerce,0,different field
+sustainability-analyst,Retail Store Manager,Retail & E-commerce,0,different field
+sustainability-analyst,Supply Chain Analyst,Retail & E-commerce,0,different field
+sustainability-analyst,Digital Marketing Executive,Marketing,0,different field
+sustainability-analyst,Part-time Sales Assistant,Retail & E-commerce,0,different field
+sustainability-analyst,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+sustainability-analyst,Retail Tech Developer (Shopify),Software Engineering,0,different field
+sustainability-analyst,Hotel General Manager,Hospitality & Tourism,0,different field
+sustainability-analyst,Head Chef,Hospitality & Tourism,0,different field
+sustainability-analyst,Revenue Manager,Hospitality & Tourism,0,different field
+sustainability-analyst,Front of House Supervisor,Hospitality & Tourism,0,different field
+sustainability-analyst,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+sustainability-analyst,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+sustainability-analyst,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+sustainability-analyst,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+sustainability-analyst,Employment Law Associate,Legal Services,0,different field
+sustainability-analyst,Legal Secretary (Part-time),Legal Services,0,different field
+sustainability-analyst,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+sustainability-analyst,Freelance Legal Translator (French/English),Legal Services,0,different field
+sustainability-analyst,Architect (Part II / ARB Registered),Architecture & Construction,0,"related field; other city (london), will not relocate"
+sustainability-analyst,BIM Manager,Architecture & Construction,0,"related field; other city (london), will not relocate"
+sustainability-analyst,Architectural Visualiser,Architecture & Construction,0,"related field; other city (london), will not relocate"
+sustainability-analyst,Freelance Planning Consultant,Architecture & Construction,0,"related field; other city (london), will not relocate; job type freelance not wanted"
+sustainability-analyst,Architecture Part I Assistant,Architecture & Construction,0,"related field; other city (london), will not relocate"
+sustainability-analyst,Investigative Journalist,Media & Journalism,0,different field
+sustainability-analyst,Documentary Producer,Media & Journalism,0,different field
+sustainability-analyst,Podcast Producer,Media & Journalism,0,different field
+sustainability-analyst,Freelance Videographer,Media & Journalism,0,different field
+sustainability-analyst,Junior Reporter (Trainee),Media & Journalism,0,different field
+sustainability-analyst,Data Journalist (Part-time),Media & Journalism,0,different field
+sustainability-analyst,Youth Mental Health Practitioner,Charity & Non-profit,0,"related field; other city (london), will not relocate"
+sustainability-analyst,Fundraising Manager,Charity & Non-profit,0,"related field; other city (london), will not relocate"
+sustainability-analyst,Community Outreach Coordinator,Charity & Non-profit,0,"related field; other city (london), will not relocate"
+sustainability-analyst,Volunteer Coordinator (Part-time),Charity & Non-profit,0,"related field; other city (london), will not relocate; job type part_time not wanted"
+sustainability-analyst,Digital Communications Officer,Charity & Non-profit,0,"related field; other city (london), will not relocate"
+sustainability-analyst,Freelance Grant Writer,Charity & Non-profit,0,related field; job type freelance not wanted
+sustainability-analyst,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,"related field; other city (london), will not relocate; job type internship not wanted"
+charity-fundraiser,Senior Full-Stack Developer,Software Engineering,0,different field
+charity-fundraiser,React Frontend Engineer,Software Engineering,0,different field
+charity-fundraiser,Backend Python Developer,Software Engineering,0,different field
+charity-fundraiser,Junior Software Engineer (Graduate),Software Engineering,0,different field
+charity-fundraiser,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+charity-fundraiser,iOS Developer (Swift),Mobile Development,0,different field
+charity-fundraiser,Freelance React Developer,Software Engineering,0,different field
+charity-fundraiser,Principal Engineer,Software Engineering,0,different field
+charity-fundraiser,Software Engineering Intern (Summer),Software Engineering,0,different field
+charity-fundraiser,Data Scientist,Data Science,0,different field
+charity-fundraiser,Machine Learning Engineer,Data Science,0,different field
+charity-fundraiser,NLP Research Engineer,Data Science,0,different field
+charity-fundraiser,Data Science Intern (6 months),Data Science,0,different field
+charity-fundraiser,Freelance Data Analyst,Data Science,0,different field
+charity-fundraiser,Healthcare Software Engineer,Healthcare Technology,0,different field
+charity-fundraiser,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+charity-fundraiser,Clinical Data Analyst,Healthcare Technology,0,different field
+charity-fundraiser,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+charity-fundraiser,Digital Health Intern,Healthcare Technology,0,different field
+charity-fundraiser,Quantitative Developer,Finance & Fintech,0,different field
+charity-fundraiser,Payment Systems Engineer,Finance & Fintech,0,different field
+charity-fundraiser,Blockchain Developer,Finance & Fintech,0,different field
+charity-fundraiser,Finance Intern — Technology,Finance & Fintech,0,different field
+charity-fundraiser,Freelance Compliance Consultant,Finance & Fintech,0,different field
+charity-fundraiser,Senior UX Designer,Design & UX,0,different field
+charity-fundraiser,Brand Designer,Design & UX,0,different field
+charity-fundraiser,Freelance Motion Designer,Design & UX,0,different field
+charity-fundraiser,Content Marketing Manager,Marketing,0,"related field; other city (bristol), will not relocate"
+charity-fundraiser,Creative Director,Design & UX,0,different field
+charity-fundraiser,Senior Software Engineer (EdTech),Software Engineering,0,different field
+charity-fundraiser,AI / ML Engineer — Personalised Learning,Data Science,0,different field
+charity-fundraiser,Learning Experience Designer,Education Technology,0,"related field; other city (cambridge), will not relocate"
+charity-fundraiser,Freelance Curriculum Developer (Mathematics),Education Technology,0,related field; job type freelance not wanted
+charity-fundraiser,EdTech Intern — Software Engineering,Software Engineering,0,different field
+charity-fundraiser,Unity Game Developer,Gaming,0,different field
+charity-fundraiser,Senior Game Designer,Gaming,0,different field
+charity-fundraiser,Freelance Concept Artist,Gaming,0,different field
+charity-fundraiser,Community Manager (Games),Marketing,1,related field
+charity-fundraiser,Software Engineer — Energy Grid,Software Engineering,0,different field
+charity-fundraiser,Sustainability Analyst,Sustainability,0,different field
+charity-fundraiser,Renewable Energy Graduate Scheme,Sustainability,0,different field
+charity-fundraiser,Carbon Software Analyst (Part-time),Sustainability,0,different field
+charity-fundraiser,E-commerce Trading Manager,Retail & E-commerce,0,different field
+charity-fundraiser,Retail Store Manager,Retail & E-commerce,0,different field
+charity-fundraiser,Supply Chain Analyst,Retail & E-commerce,0,different field
+charity-fundraiser,Digital Marketing Executive,Marketing,0,"related field; other city (leeds), will not relocate"
+charity-fundraiser,Part-time Sales Assistant,Retail & E-commerce,0,different field
+charity-fundraiser,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+charity-fundraiser,Retail Tech Developer (Shopify),Software Engineering,0,different field
+charity-fundraiser,Hotel General Manager,Hospitality & Tourism,0,different field
+charity-fundraiser,Head Chef,Hospitality & Tourism,0,different field
+charity-fundraiser,Revenue Manager,Hospitality & Tourism,0,different field
+charity-fundraiser,Front of House Supervisor,Hospitality & Tourism,0,different field
+charity-fundraiser,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+charity-fundraiser,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+charity-fundraiser,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+charity-fundraiser,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+charity-fundraiser,Employment Law Associate,Legal Services,0,different field
+charity-fundraiser,Legal Secretary (Part-time),Legal Services,0,different field
+charity-fundraiser,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+charity-fundraiser,Freelance Legal Translator (French/English),Legal Services,0,different field
+charity-fundraiser,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+charity-fundraiser,BIM Manager,Architecture & Construction,0,different field
+charity-fundraiser,Architectural Visualiser,Architecture & Construction,0,different field
+charity-fundraiser,Freelance Planning Consultant,Architecture & Construction,0,different field
+charity-fundraiser,Architecture Part I Assistant,Architecture & Construction,0,different field
+charity-fundraiser,Investigative Journalist,Media & Journalism,0,different field
+charity-fundraiser,Documentary Producer,Media & Journalism,0,different field
+charity-fundraiser,Podcast Producer,Media & Journalism,0,different field
+charity-fundraiser,Freelance Videographer,Media & Journalism,0,different field
+charity-fundraiser,Junior Reporter (Trainee),Media & Journalism,0,different field
+charity-fundraiser,Data Journalist (Part-time),Media & Journalism,0,different field
+charity-fundraiser,Youth Mental Health Practitioner,Charity & Non-profit,2,primary field
+charity-fundraiser,Fundraising Manager,Charity & Non-profit,2,primary field
+charity-fundraiser,Community Outreach Coordinator,Charity & Non-profit,2,primary field
+charity-fundraiser,Volunteer Coordinator (Part-time),Charity & Non-profit,2,primary field
+charity-fundraiser,Digital Communications Officer,Charity & Non-profit,2,primary field
+charity-fundraiser,Freelance Grant Writer,Charity & Non-profit,1,primary field; job type freelance not wanted
+charity-fundraiser,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,1,primary field; job type internship not wanted
+sparse-profile,Senior Full-Stack Developer,Software Engineering,2,primary field
+sparse-profile,React Frontend Engineer,Software Engineering,2,primary field
+sparse-profile,Backend Python Developer,Software Engineering,2,primary field
+sparse-profile,Junior Software Engineer (Graduate),Software Engineering,2,primary field
+sparse-profile,DevOps / Platform Engineer,DevOps & Infrastructure,0,different field
+sparse-profile,iOS Developer (Swift),Mobile Development,0,different field
+sparse-profile,Freelance React Developer,Software Engineering,2,primary field
+sparse-profile,Principal Engineer,Software Engineering,1,primary field; seniority gap (mid vs executive)
+sparse-profile,Software Engineering Intern (Summer),Software Engineering,2,primary field
+sparse-profile,Data Scientist,Data Science,1,related field
+sparse-profile,Machine Learning Engineer,Data Science,1,related field
+sparse-profile,NLP Research Engineer,Data Science,1,related field
+sparse-profile,Data Science Intern (6 months),Data Science,1,related field
+sparse-profile,Freelance Data Analyst,Data Science,1,related field
+sparse-profile,Healthcare Software Engineer,Healthcare Technology,0,different field
+sparse-profile,Medical Imaging AI Engineer,Healthcare Technology,0,different field
+sparse-profile,Clinical Data Analyst,Healthcare Technology,0,different field
+sparse-profile,NHS Digital Consultant (Contract),Healthcare Technology,0,different field
+sparse-profile,Digital Health Intern,Healthcare Technology,0,different field
+sparse-profile,Quantitative Developer,Finance & Fintech,0,different field
+sparse-profile,Payment Systems Engineer,Finance & Fintech,0,different field
+sparse-profile,Blockchain Developer,Finance & Fintech,0,different field
+sparse-profile,Finance Intern — Technology,Finance & Fintech,0,different field
+sparse-profile,Freelance Compliance Consultant,Finance & Fintech,0,different field
+sparse-profile,Senior UX Designer,Design & UX,0,different field
+sparse-profile,Brand Designer,Design & UX,0,different field
+sparse-profile,Freelance Motion Designer,Design & UX,0,different field
+sparse-profile,Content Marketing Manager,Marketing,0,different field
+sparse-profile,Creative Director,Design & UX,0,different field
+sparse-profile,Senior Software Engineer (EdTech),Software Engineering,2,primary field
+sparse-profile,AI / ML Engineer — Personalised Learning,Data Science,1,related field
+sparse-profile,Learning Experience Designer,Education Technology,0,different field
+sparse-profile,Freelance Curriculum Developer (Mathematics),Education Technology,0,different field
+sparse-profile,EdTech Intern — Software Engineering,Software Engineering,2,primary field
+sparse-profile,Unity Game Developer,Gaming,0,different field
+sparse-profile,Senior Game Designer,Gaming,0,different field
+sparse-profile,Freelance Concept Artist,Gaming,0,different field
+sparse-profile,Community Manager (Games),Marketing,0,different field
+sparse-profile,Software Engineer — Energy Grid,Software Engineering,2,primary field
+sparse-profile,Sustainability Analyst,Sustainability,0,different field
+sparse-profile,Renewable Energy Graduate Scheme,Sustainability,0,different field
+sparse-profile,Carbon Software Analyst (Part-time),Sustainability,0,different field
+sparse-profile,E-commerce Trading Manager,Retail & E-commerce,0,different field
+sparse-profile,Retail Store Manager,Retail & E-commerce,0,different field
+sparse-profile,Supply Chain Analyst,Retail & E-commerce,0,different field
+sparse-profile,Digital Marketing Executive,Marketing,0,different field
+sparse-profile,Part-time Sales Assistant,Retail & E-commerce,0,different field
+sparse-profile,Freelance Visual Merchandiser,Retail & E-commerce,0,different field
+sparse-profile,Retail Tech Developer (Shopify),Software Engineering,2,primary field
+sparse-profile,Hotel General Manager,Hospitality & Tourism,0,different field
+sparse-profile,Head Chef,Hospitality & Tourism,0,different field
+sparse-profile,Revenue Manager,Hospitality & Tourism,0,different field
+sparse-profile,Front of House Supervisor,Hospitality & Tourism,0,different field
+sparse-profile,Events Coordinator (Part-time),Hospitality & Tourism,0,different field
+sparse-profile,Hospitality Intern (Summer),Hospitality & Tourism,0,different field
+sparse-profile,Freelance Wedding Photographer,Hospitality & Tourism,0,different field
+sparse-profile,Commercial Solicitor (3–5 PQE),Legal Services,0,different field
+sparse-profile,Employment Law Associate,Legal Services,0,different field
+sparse-profile,Legal Secretary (Part-time),Legal Services,0,different field
+sparse-profile,Trainee Solicitor (2-Year Contract),Legal Services,0,different field
+sparse-profile,Freelance Legal Translator (French/English),Legal Services,0,different field
+sparse-profile,Architect (Part II / ARB Registered),Architecture & Construction,0,different field
+sparse-profile,BIM Manager,Architecture & Construction,0,different field
+sparse-profile,Architectural Visualiser,Architecture & Construction,0,different field
+sparse-profile,Freelance Planning Consultant,Architecture & Construction,0,different field
+sparse-profile,Architecture Part I Assistant,Architecture & Construction,0,different field
+sparse-profile,Investigative Journalist,Media & Journalism,0,different field
+sparse-profile,Documentary Producer,Media & Journalism,0,different field
+sparse-profile,Podcast Producer,Media & Journalism,0,different field
+sparse-profile,Freelance Videographer,Media & Journalism,0,different field
+sparse-profile,Junior Reporter (Trainee),Media & Journalism,0,different field
+sparse-profile,Data Journalist (Part-time),Media & Journalism,0,different field
+sparse-profile,Youth Mental Health Practitioner,Charity & Non-profit,0,different field
+sparse-profile,Fundraising Manager,Charity & Non-profit,0,different field
+sparse-profile,Community Outreach Coordinator,Charity & Non-profit,0,different field
+sparse-profile,Volunteer Coordinator (Part-time),Charity & Non-profit,0,different field
+sparse-profile,Digital Communications Officer,Charity & Non-profit,0,different field
+sparse-profile,Freelance Grant Writer,Charity & Non-profit,0,different field
+sparse-profile,Therapy Intern (Post-Graduate Placement),Charity & Non-profit,0,different field

@@ -72,7 +72,7 @@ api.interceptors.response.use(
         await axios.post(
           `${BASE_URL}/auth/token/refresh/`,
           {},
-          { withCredentials: true },
+          { withCredentials: true, headers: { "X-CSRFToken": getCsrfToken() } },
         );
         processQueue(null);
         return api(original);

@@ -4,6 +4,12 @@ import { useAuth } from '../contexts/AuthContext'
 import { Zap, Eye, EyeOff, AlertCircle, ArrowRight } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { safeRedirectPath } from '../utils/safeRedirect'
+import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '../utils/demoLogins'
+
+// Building with VITE_SHOW_DEMO_LOGINS=false removes the demo panel (and the
+// demo account details) from the built site. Kept as a plain comparison so the
+// build tool can strip the panel out completely.
+const SHOW_DEMO_LOGINS = import.meta.env.VITE_SHOW_DEMO_LOGINS !== 'false'
 
 export default function Login() {
   const { login } = useAuth()
@@ -70,18 +76,20 @@ export default function Login() {
                 : <span className="flex items-center gap-2">Sign In <ArrowRight className="w-4 h-4"/></span>}
             </button>
           </form>
-          <div className="mt-5 pt-5 border-t text-center" style={{borderColor:'var(--border)'}}>
-            <p className="text-xs mb-3" style={{color:'var(--text-3)'}}>Demo credentials</p>
-            <div className="flex flex-col gap-1.5">
-              {[['priya.sharma@email.com','Candidate (best AI demo)'],['hr@techcorp.com','Recruiter']].map(([email,role])=>(
-                <button key={email} type="button" onClick={()=>setForm({email,password:'demo1234'})}
-                  className="text-xs px-3 py-2 rounded-lg transition-all text-left"
-                  style={{background:'var(--surface-2)',color:'var(--text-2)',border:'1px solid var(--border)'}}>
-                  <span className="font-semibold">{email}</span> <span style={{color:'var(--text-3)'}}>/ demo1234 — {role}</span>
-                </button>
-              ))}
+          {SHOW_DEMO_LOGINS && (
+            <div className="mt-5 pt-5 border-t text-center" style={{borderColor:'var(--border)'}}>
+              <p className="text-xs font-semibold mb-1" style={{color:'var(--text-2)'}}>Demo accounts</p>
+              <p className="text-xs mb-3" style={{color:'var(--text-3)'}}>Sample data only. Select one to fill in the form.</p>
+              <div className="flex flex-col gap-1.5">
+                {DEMO_ACCOUNTS.map(({ email, role }) => (
+                  <button key={email} type="button" onClick={()=>setForm({ email, password: DEMO_PASSWORD })}                    className="text-xs px-3 py-2 rounded-lg transition-all text-left"
+                    style={{background:'var(--surface-2)',color:'var(--text-2)',border:'1px solid var(--border)'}}>
+                    <span className="font-semibold">{role}</span> <span style={{color:'var(--text-3)'}}>· {email} / {DEMO_PASSWORD}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
         <p className="text-center text-sm mt-6" style={{color:'var(--text-2)'}}>
           No account? <Link to="/register" className="font-bold" style={{color:'var(--primary-text)'}}>Create one free →</Link>

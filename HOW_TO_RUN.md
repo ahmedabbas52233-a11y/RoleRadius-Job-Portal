@@ -1,7 +1,7 @@
 # How to run RoleRadius from this package
 
 Ahmad Abbas Hussain, final-year Computing project, Arden University.
-Source repository: https://github.com/ahmedabbas52233-a11y/RoleRadius-Job-Portal (version 1.5.0)
+Source repository: https://github.com/ahmedabbas52233-a11y/RoleRadius-Job-Portal (version 1.5.1)
 
 This package holds the complete source code. It does not include installed
 packages (`node_modules`, the Python virtual environment), the build output,
@@ -64,6 +64,9 @@ password `demo1234`.
 | `tom.walker@email.com` | Candidate |
 | `hr@techcorp.com` | Recruiter (TechCorp, has applicants to review) |
 
+The sign-in page lists the candidate and recruiter demo accounts; select one
+to fill in the form. They only work when the demo data is loaded.
+
 Emails such as verification and password-reset links are printed in the
 backend terminal instead of being sent.
 
@@ -76,6 +79,18 @@ python manage.py test
 cd ../frontend
 npm test
 ```
+
+## Matching evaluation
+
+```
+cd backend
+python manage.py evaluate_matching
+```
+
+This ranks the demo jobs for 24 fictional candidates and compares RoleRadius
+with simpler methods. It doesn't change the database. The results and the
+method are in `docs/evaluation/`. Add `--charts` to redraw the charts (needs
+`pip install matplotlib`).
 
 ## Running with Docker instead
 
@@ -90,3 +105,4 @@ automatically.
 - `CHANGELOG.md`: what changed in each version.
 - `docs/screenshots/`: screenshots of every main page.
 - `docs/FEATURE_CHECKLIST.md`: each promised feature with the tests that cover it.
+- `docs/evaluation/`: the matching evaluation, its method and results.

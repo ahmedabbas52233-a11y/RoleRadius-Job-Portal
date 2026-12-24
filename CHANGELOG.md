@@ -6,6 +6,62 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.5.1] — 2026-12-23
+
+### Changed
+
+- **Demo accounts on the sign-in page can be turned off.** They are still
+  shown by default, so the project is quick to try, but building the
+  frontend with `VITE_SHOW_DEMO_LOGINS=false` hides them for a public
+  deployment. The panel now reads "Demo accounts, sample data only" and lists
+  the role first.
+- **New job-alert tests** (`backend/jobs/tests_alerts.py`), plus
+  `HOW_TO_RUN.md` and `docs/FEATURE_CHECKLIST.md` for markers.
+
+### Security
+
+- **Refresh tokens now rotate.** Each refresh blacklists the token that was
+  used and issues a new one, as the `ROTATE_REFRESH_TOKENS` setting always
+  intended; before, the same refresh token stayed valid for its full 7 days.
+  A deactivated account can no longer refresh.
+- **Sign-out now revokes the session on the server.** The refresh cookie's
+  path was `/api/auth/token/refresh/`, so browsers never sent it to
+  `/api/auth/logout/` and it was never blacklisted. It is now `/api/auth/`.
+  Sign-out also works after the access token has expired.
+- **CSRF check enforced for cookie-authenticated changes.** DRF exempts API
+  views from Django's CSRF middleware, and the cookie authentication did not
+  check it, so the `X-CSRFToken` header the app sent was ignored (and empty,
+  because no CSRF cookie was issued). Now the token is issued at sign-in,
+  sign-up and on loading the current user, and checked on every POST, PUT,
+  PATCH and DELETE authenticated by the cookie. `SameSite=Lax` remains the
+  first layer.
+- `SECURITY.md` brought up to date (CSP and upload content checks were
+  already in place; the "XSS filter" header was not).
+- 14 new tests: `RefreshRotationAndLogoutTests` and `CookieCsrfTests`.
+
+### Added
+
+- **Offline matching evaluation** (`python manage.py evaluate_matching`).
+  24 fictional candidates are ranked against the 79 demo jobs, and each pair
+  is graded by written rules. The hybrid engine is compared with text-only,
+  skills-only, keyword-search and random rankings, using precision@5 and
+  @10, nDCG@10, MRR, bootstrap confidence intervals and a Wilcoxon test.
+  An ablation and a text-weight sensitivity check are included. Results and
+  method are in `docs/evaluation/`; 13 new tests are in
+  `matching/tests_evaluation.py`. Nothing is written to the database.
+- `make_job_vectorizer()` in `matching/engine.py` holds the TF-IDF settings,
+  so the evaluation uses exactly the engine's settings.
+
+### Dependencies
+
+- Kept scikit-learn 1.7.2 (1.10 needs Python 3.12 or newer and gave
+  identical match scores) and the Django 5.2 type stubs.
+- Frontend build tools updated to Vite 8, `@vitejs/plugin-react` 6 and
+  Vitest 5 to clear Dependabot alerts. The vendor chunks moved to
+  `build.rolldownOptions` code splitting, as Vite 8 requires.
+
+---
+
 ## [1.5.0] — 2026-12-17
 
 ### Security

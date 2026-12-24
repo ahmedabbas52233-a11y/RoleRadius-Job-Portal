@@ -254,7 +254,7 @@ FRONTEND_URL        = os.getenv('FRONTEND_URL', 'http://localhost:5173')
 SPECTACULAR_SETTINGS = {
     'TITLE': 'RoleRadius API',
     'DESCRIPTION': 'AI-powered job portal — TF-IDF matching, candidate/recruiter flows',
-    'VERSION': '1.5.0',
+    'VERSION': '1.5.1',
     'SERVE_INCLUDE_SCHEMA': False,
     'COMPONENT_SPLIT_REQUEST': True,
 }

@@ -9,6 +9,9 @@ COPY . .
 
 ARG VITE_API_URL=/api
 ENV VITE_API_URL=$VITE_API_URL
+# Set to false to hide the demo accounts on the sign-in page
+ARG VITE_SHOW_DEMO_LOGINS=true
+ENV VITE_SHOW_DEMO_LOGINS=$VITE_SHOW_DEMO_LOGINS
 
 RUN npm run build
 

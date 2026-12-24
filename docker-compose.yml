@@ -68,6 +68,7 @@ services:
       dockerfile: Dockerfile
       args:
         VITE_API_URL: /api
+        VITE_SHOW_DEMO_LOGINS: 'true'
     restart: unless-stopped
     ports:
       - '80:80'
